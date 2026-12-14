@@ -60,3 +60,8 @@ looked at once. A candidate that passes goes to a forward test, not to real mone
 The F-score timing line was reworded to say what was meant: fiscal year end at least 4 months
 before formation, as in Piotroski, and filed by the formation date. No data had been loaded.
 ROA uses year-end assets in both years so only two annual reports are needed.
+
+## Neighbor settings (added 2026-12-14, before data)
+
+Test 7 (neighbors keep 70% of Sharpe) uses: PEAD holding 40 and 80 trading days;
+F-score threshold 7+ and 9 only. Robustness only, never used to choose.
