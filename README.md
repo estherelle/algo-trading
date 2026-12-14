@@ -4,8 +4,11 @@ Backtests and, later, signal code for a small long-only Robinhood agentic (MCP) 
 The edge is meant to be the strategy; everything else uses standard tools
 (see [docs/RESEARCH.md](docs/RESEARCH.md)).
 
-**Status (2026-12-14): no strategy passes.** Out of sample (2018 to now), none beat SPY
-buy-and-hold on return or on Sharpe. Details: [backtest/RESULTS.md](backtest/RESULTS.md).
+**Status (2026-12-14): no strategy passes after 17 trials.** Run 1 (plan strategies):
+[backtest/RESULTS.md](backtest/RESULTS.md). Run 2 (published "beat SPY" strategies, including
+leveraged-ETF trend rules): [backtest/RESULTS_run2.md](backtest/RESULTS_run2.md). With 9 years
+of out-of-sample data, a real edge would need to beat SPY by roughly 5% a year to be told
+apart from luck; nothing tested comes close once tested on unseen data.
 
 Backtesting only. No code here places orders; the owner places every live order in the
 Robinhood app with trade approvals on. Rules for Claude sessions: [CLAUDE.md](CLAUDE.md).
@@ -24,6 +27,7 @@ python evaluate.py | tee evaluation.txt                       # applies the pass
 
 - `backtest/backtest.py`: data download, strategy signals, daily simulation engine
 - `backtest/evaluate.py`: pass/fail tests from the handoff doc
+- `backtest/candidates.py`, `validate_1985.py`: run 2 candidates and the 1985-2003 check
 - `backtest/RESULTS.md`, `results.txt`, `evaluation.txt`: run 1 output
 - `docs/RESEARCH.md`: how others do this, and which tools we reuse
 - `docs/run-log.md`: every backtest trial

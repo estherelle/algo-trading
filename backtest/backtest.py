@@ -276,8 +276,10 @@ def w_meanrev(close, entry=10, max_days=10):
 
 # ---------- engine ----------
 
-def run(close, open_, target, fill="close", cost_mult=1.0):
-    """Daily simulation. target at t is traded at t+1 (close or open). Returns equity series."""
+def run(close, open_, target, fill="close", cost_mult=1.0, rebal=None):
+    """Daily simulation. target at t is traded at t+1 (close or open). Returns equity series.
+    rebal: optional set of signal dates on which to trade back to target even if the target
+    weights did not change (fixed-weight mixes). Default None: trade only on a change."""
     cols = close.columns
     cost = pd.Series({c: COST_BPS.get(c, DEFAULT_COST) / 1e4 * cost_mult for c in cols})
     px_c = close.ffill()
@@ -289,12 +291,13 @@ def run(close, open_, target, fill="close", cost_mult=1.0):
     priced = ~((tgt > 0) & px_c.isna()).any(axis=1) & close[CASH].notna().cummax()
     start = tgt.index[(tgt.sum(axis=1) > 0.99) & priced][0]
     eq, units = START_CAPITAL, pd.Series(0.0, index=cols)
-    out, last_w, traded = {}, None, 0.0
+    out, last_w, traded, prev_d = {}, None, 0.0, None
     for d in tgt.loc[start:].index:
         w = tgt.loc[d]
         px_fill = (px_o if fill == "open" else px_c).loc[d]
         val_at_fill = (units * px_fill).fillna(0).sum() if units.any() else eq
-        if last_w is None or not w.equals(last_w):
+        due = rebal is not None and prev_d in rebal
+        if last_w is None or due or not w.equals(last_w):
             new_units = (w * val_at_fill / px_fill).fillna(0.0)
             notional = ((new_units - units).abs() * px_fill).fillna(0).sum()
             fee = ((new_units - units).abs() * px_fill * cost).fillna(0).sum()
@@ -305,6 +308,7 @@ def run(close, open_, target, fill="close", cost_mult=1.0):
         if eq <= 0:
             raise RuntimeError(f"equity fell to {eq} on {d.date()}: a held asset has no price")
         out[d] = eq
+        prev_d = d
     s = pd.Series(out)
     s.attrs["turnover"] = traded / START_CAPITAL / max((s.index[-1] - s.index[0]).days / 365.25, 1e-9)
     return s

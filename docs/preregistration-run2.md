@@ -40,3 +40,13 @@ for a leveraged ETF: 10 bp (20 bp in the double-cost run).
 
 Run 2 results will be reported for every candidate, pass or fail. If one passes, it does not
 go live: next is the paid-data re-run, the `bt` cross-check, and the shadow period in the plan.
+
+## Addendum, written after run 2 results and before this test was run
+
+Candidate 13 (3x Nasdaq-100 with a 200-day filter) was the only one to beat SPY on return and
+Sharpe out of sample, but it carries a hindsight flag. Validation on unseen history, not a new
+trial: the same rule on the Nasdaq-100 price index (^NDX) and the S&P 500 (^GSPC, for LRS 3x)
+from 1985-10 to 2003-07, before our main data window, covering the 2000-2002 crash. Cash earns
+the 13-week T-bill rate (^IRX). Price indexes leave out dividends, which understates buy-and-hold
+by about 1-2% a year and the leveraged funds by 2-6%. Pass: Sharpe above buy-and-hold of the
+same index and max drawdown no worse than buy-and-hold's. No parameter changes.
