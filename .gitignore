@@ -7,3 +7,4 @@ backtest/equity_curves.csv
 backtest/stderr*.txt
 .env
 backtest/equity_curves_run2.csv
+backtest/equity_curves_run3.csv

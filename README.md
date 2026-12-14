@@ -23,12 +23,33 @@ python backtest.py --download --source yahoo > results.txt   # ~2 min; caches ./
 python evaluate.py | tee evaluation.txt                       # applies the pass/fail rules
 ```
 
+## Forward test (paper)
+
+`python forward/shadow.py` logs each month-end signal for the vol-target 2x SPY and 10-month
+trend strategies and tracks a paper $1,000 against SPY. It runs after each US close in GitHub
+Actions once the repo is on GitHub. Current state: [forward/STATUS.md](forward/STATUS.md).
+Rules: [docs/forward-test.md](docs/forward-test.md).
+
+## Run 3: small-company strategies (waiting for data)
+
+Earnings drift and Piotroski F-score on small US stocks, pre-registered in
+[docs/preregistration-run3.md](docs/preregistration-run3.md). Needs Sharadar data from
+Nasdaq Data Link, which includes delisted companies:
+
+```bash
+python -m smallcap.test_synthetic        # checks: no look-ahead, delisting haircut, planted effect
+python -m smallcap.data download         # needs the Nasdaq Data Link key (X-Api-Token)
+python -m smallcap.run3 > backtest/results_run3.txt
+```
+
 ## Layout
 
 - `backtest/backtest.py`: data download, strategy signals, daily simulation engine
 - `backtest/evaluate.py`: pass/fail tests from the handoff doc
 - `backtest/candidates.py`, `validate_1985.py`: run 2 candidates and the 1985-2003 check
 - `backtest/RESULTS.md`, `results.txt`, `evaluation.txt`: run 1 output
+- `smallcap/`: run 3 data loader, strategies, simulator and checks
+- `forward/`: paper forward test
 - `docs/RESEARCH.md`: how others do this, and which tools we reuse
 - `docs/run-log.md`: every backtest trial
 
