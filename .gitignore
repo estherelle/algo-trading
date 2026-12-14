@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+# price cache: re-download with `python backtest.py --download --source yahoo`
+backtest/data/
+backtest/equity_curves.csv
+backtest/stderr*.txt
+.env
