@@ -29,7 +29,7 @@ that close was under $5 (likely distress; Shumway 1997), otherwise at the last c
 | # | Name | Rule | Source |
 |---|---|---|---|
 | 18 | Small-cap earnings drift (PEAD) | Standardized unexpected earnings (SUE) = (quarterly EPS minus EPS four quarters earlier) / standard deviation of that difference over the previous 8 quarters (at least 6). Each day, buy small stocks whose new filing puts SUE in the top 10% of the prior year's small-cap SUEs, at the next close; hold 60 trading days. At most 20 positions; when full, skip new signals | Bernard and Thomas (1989); Foster, Olsen and Shevlin (1984) |
-| 19 | Small-cap quality value (F-score) | At each June month-end: take small stocks in the top 20% by book-to-market (latest annual filing at least 4 months old), keep those with Piotroski F-score 8 or 9, equal weight, hold 12 months. If fewer than 5 qualify, the rest stays in SHY | Piotroski (2000) |
+| 19 | Small-cap quality value (F-score) | At each June month-end: take small stocks in the top 20% by book-to-market, using the latest annual report whose fiscal year ended at least 4 months earlier and that was filed by the formation date (Piotroski's timing), keep those with Piotroski F-score 8 or 9, equal weight, hold 12 months. If fewer than 5 qualify, the rest stays in SHY | Piotroski (2000) |
 
 F-score: 9 binary signals from the latest two annual filings: ROA > 0, operating cash flow > 0,
 ROA rising, cash flow > net income, long-term debt / assets falling, current ratio rising,
@@ -54,3 +54,9 @@ looked at once. A candidate that passes goes to a forward test, not to real mone
 - Piotroski (2000); Krauss, Krueger and Beerstecher (2015) find the F-score signal weakened;
   Walkshaeusl (2020) international evidence.
 - Shumway (1997), "The Delisting Bias in CRSP Data".
+
+## Clarification before data (2026-12-14)
+
+The F-score timing line was reworded to say what was meant: fiscal year end at least 4 months
+before formation, as in Piotroski, and filed by the formation date. No data had been loaded.
+ROA uses year-end assets in both years so only two annual reports are needed.
