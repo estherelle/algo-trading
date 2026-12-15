@@ -62,3 +62,12 @@ each ETF began, to show the gap between the paper portfolio and something tradab
 A pass shows the idea held up for decades after it was published, in big stocks, after
 assumed costs. It does not test a specific ETF's rules; that gap is what the ETF comparison
 and the forward test are for.
+
+## Note on column names (after download, before any return was printed)
+
+The files label the corner portfolios differently from the table above: in the 25 size-momentum
+file ME5 PRIOR5 is "BIG HiPRIOR" (ME4 PRIOR5 is "ME4 PRIOR5"); in the 25 size-variance file
+ME5 VAR1 is "BIG LoVAR". Value-weighted monthly sections are used. Files are from the 202610
+CRSP database (data to October 2026). The variance file says its portfolios are re-formed
+every month-end; the turnover assumption above is kept as written, and the break-even cost is
+reported so a higher real turnover can be judged.
