@@ -206,3 +206,38 @@ on large caps after 2010 (Martineau 2022) suggests it may be gone. Expect a kill
   least 50); buy at the next close; hold 60 trading days; 20 slots of 5%; idle money in SHY.
 - Same costs, windows (train 2020-2022, test 2023 on), neighbors (hold 30 and 90) and pass
   rule as runs 12-13.
+
+## Run 15 pre-registration: small/mid-cap earnings-reaction drift (trial #31), before any data was downloaded
+
+Owner's instruction (2026-12-15): the long-only S&P 500 universe is closed after 30 trials.
+Three new universes, one at a time, same kill rules; this is the first. Free data only: daily
+prices and volume, SEC filing dates, earnings-release dates. No EPS.
+
+Idea: run 14's earnings-reaction drift, in smaller companies, where analyst coverage is thin
+and the research finds drift lasts longer (Chordia et al. 2009; Brandt et al. 2008).
+
+- **Universe (a free stand-in for the Russell 2000).** Companies in the SEC records with a
+  Nasdaq or NYSE listing. On the last trading day of each May, market value = latest SEC
+  shares outstanding (dei:EntityCommonStockSharesOutstanding, filed on or before that day)
+  x that day's unadjusted close; ranks 1,001 to 3,000 form the universe from July 1 to the
+  next June 30 (Russell's own rank-day and reconstitution timing). At each event the stock
+  must also close at $3 or more with 20-day average dollar volume of $1 million or more.
+- **Events:** every 8-K with item 2.02 (earnings release) of a universe company, from
+  mid-2018 (SEC submissions data).
+- **Reaction:** the stock's return minus IWM's from the close of the last trading day before
+  the filing date to the close of the first trading day after it.
+- **Entry:** reaction above the 90th percentile of universe reactions in the previous 365
+  days (at least 50); buy at the next close; 20 slots of 5%; idle money in SHY. Thresholds use
+  only past data (walk-forward).
+- **Holds:** 60 trading days (main), 30 and 90.
+- **Costs:** 0.05% per side plus 0.20% slippage for small caps (0.25% per side). Also reported:
+  the owner's base 0.07% per side.
+- **Pass rule:** train 2020-2022 and test 2023 on. Test Sharpe above SPY's for all three holds
+  (30, 60, 90); the 60-day hold's test max drawdown smaller than SPY's at the same volatility;
+  the 60-day hold's train Sharpe not below SPY's. IWM is reported alongside.
+- **Survivorship bias (known before running).** Free daily prices exist only for companies
+  still listed; small caps that failed or were bought out since 2020 are missing, so the
+  backtest never holds a stock that later delisted, which flatters it. The size of the gap is
+  measured and reported (share of companies with an earnings 8-K in 2020 that have no price
+  data). A pass is provisional: it must be re-run with delisted names (Tiingo, next month's
+  free quota of 500 symbols) before any paper trading.
