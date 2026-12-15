@@ -172,3 +172,16 @@ and run 4's renames. 93.8% of member-months from 2020 are linked; the rest are f
 (mostly bought out). They are left out. If #28 passes, the result is re-run with those
 companies linked by name (Tiingo company names matched to SEC names) before any
 recommendation; if it fails, the 6% cannot turn a clear failure into a pass and is only noted.
+
+## Run 13 pre-registration: the tradable-for-free version of #28 (before running)
+
+Found after run 12, while planning its paper tracking: run 12 acted on the 8-K release date
+using EPS from the 10-Q's XBRL data, which a free automated pipeline only gets when the 10-Q
+is filed (usually 2-5 weeks later). The number was public in the press release, so run 12 is
+fair as a test of the market, but a free system can't trade it on that day.
+
+- **#29 Earnings drift, entered at the 10-Q filing.** Identical to #28 except the event date
+  is the date the EPS value was first filed in XBRL (the 10-Q or 10-K). Research prior: the
+  drift is strongest in the first days after the release, so a later entry should be weaker.
+- One new trial (29 in all). Same universe, costs, windows, neighbors (hold 30 and 90) and
+  pass rule as run 12.
