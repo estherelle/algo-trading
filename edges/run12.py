@@ -103,7 +103,9 @@ def entries(ev, P, hold):
 
 def main():
     ev = events()
+    global N_TRIALS
     if "--at-10q" in sys.argv:   # run 13: act when the EPS value is first filed in XBRL
+        N_TRIALS = 29
         ev = ev.assign(date=ev["filed"], src="10-Q/10-K filed").sort_values("date")
     ev = ev[ev.date >= "2018-01-01"]
     print(f"{len(ev)} S&P 500 earnings events from 2018 ({ev.src.value_counts().to_dict()}); "
