@@ -241,3 +241,48 @@ and the research finds drift lasts longer (Chordia et al. 2009; Brandt et al. 20
   measured and reported (share of companies with an earnings 8-K in 2020 that have no price
   data). A pass is provisional: it must be re-run with delisted names (Tiingo, next month's
   free quota of 500 symbols) before any paper trading.
+
+## Run 16 pre-registration: SPY after volatility spikes (trial #32), before any VIX data was downloaded
+
+Owner's instruction (2026-12-15): universe #2 of 3, after run 15 (#31) was killed. No stock
+picking: trade SPY only, on VIX or SPY volatility spikes. Free data: Yahoo daily ^VIX, SPY
+(dividend-adjusted) and ^IRX.
+
+Edge (who loses, and why it can last): after a sharp rise in fear, investors who must cut risk
+(volatility-targeting funds, risk-parity funds, margin calls, nervous retail holders) sell SPY
+whatever its price, and option sellers demand a large premium for crash insurance. Buyers who
+can hold through the stress are paid for providing liquidity. Big funds cannot fully arbitrage
+it because their own risk limits bind at the same moment. Research: Whaley (2000, 2009) on VIX
+as a fear gauge that mean-reverts; Connors and Alvarez (2009), "VIX stretches"; Nagel (2012),
+returns to supplying liquidity rise with the VIX.
+
+- **#32 signal:** the VIX closes at least 5% above its own 10-day simple moving average on 2
+  consecutive trading days (Connors and Alvarez's 5% stretch; the owner's 2 days). The VIX
+  closes after SPY, so SPY is bought at the **next** day's close. The position is held for a
+  fixed number of trading days and sold at the close; a signal during an open position is
+  ignored (it does not extend the hold). Out of SPY, the money earns the 13-week T-bill rate.
+- **Holds:** 60 trading days (main), 30 and 90.
+- **Neighbor (gate):** the original 3-day stretch (Connors and Alvarez), hold 60: its test
+  Sharpe minus SPY's must have the same sign as #32's.
+- **Costs:** 0.05% per side plus 0.02% slippage at the close. Also reported at double costs.
+- **Windows:** train 2020-2022, test 2023 to the latest data. No parameter is fitted (the 5%,
+  10 days and 2 days are fixed now), so walk-forward needs no refitting: every signal uses only
+  closes known before the order. Also reported, not gated: 1998-2019 (the full free history).
+- **Pass rule (same as run 15):** test Sharpe above SPY's for all three holds; the 60-day
+  hold's test max drawdown smaller than SPY's at the same volatility; the 60-day hold's train
+  Sharpe not below SPY's; the neighbor has the same sign. Reported alongside: number of trades,
+  win rate, per-trade t, and the Sharpe-difference p-value against a Bonferroni bar of 0.05/32.
+
+Attacking it before it runs:
+1. **Few trades.** With a 60-day hold there are at most about 4 trades a year, so maybe 10-15 in
+   the test window. A pass on so few trades would be weak evidence; the 1998-2019 history is
+   reported so the reader can see whether it held for two decades, and a pass still needs 60
+   paper trades.
+2. **It may just be "own SPY most of the time".** A long hold after frequent signals can leave
+   the money in SPY most days, which cannot beat SPY on Sharpe by much. Time in the market is
+   reported.
+3. **Catching a falling knife.** In 2008 and 2020 the VIX stayed stretched for weeks while SPY
+   kept falling. The drawdown test catches this; there is no stop-loss (that would be a new,
+   untested rule).
+4. **Look-ahead.** Avoided by buying at the next close after the VIX close that completes the
+   signal.
