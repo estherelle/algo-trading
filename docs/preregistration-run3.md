@@ -65,3 +65,21 @@ ROA uses year-end assets in both years so only two annual reports are needed.
 
 Test 7 (neighbors keep 70% of Sharpe) uses: PEAD holding 40 and 80 trading days;
 F-score threshold 7+ and 9 only. Robustness only, never used to choose.
+
+## Amendment 1: free-data route (2026-12-15, before any run 3 data was downloaded)
+
+The owner chose to try free data before paying for Sharadar. Changes, all made before data:
+
+- Fundamentals: SEC EDGAR XBRL (data.sec.gov companyfacts), using each value's `filed` date
+  and only the first filing of each value (no restatements). Companies are found through the
+  XBRL frames for basic EPS, which include companies that later stopped filing.
+- Machine-readable small-company filings start mid-2011, and 10-Q/10-K comparatives reach one
+  year back. The development period is therefore about 2013-2017 instead of 2000-2017; the
+  out-of-sample period (2018 on) is unchanged.
+- Fourth-quarter EPS is not in a 10-Q: it is annual EPS minus the three quarters, dated by the
+  10-K filing date.
+- Market cap = latest cover-page shares outstanding (dei:EntityCommonStockSharesOutstanding,
+  as of its filing date) x unadjusted close.
+- Prices: Tiingo end-of-day (free account), if it covers delisted stocks. If the free data
+  cannot be linked to at least 80% of companies that stopped filing, the free route is
+  abandoned as survivorship-biased, and nothing is reported from it.
