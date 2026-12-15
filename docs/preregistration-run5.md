@@ -33,3 +33,14 @@ Run 2's tests 1-5 and 7 unchanged. Test 6 (luck) depends on the claim, fixed her
 Reason for the split: the original goal counts a risk-adjusted win (higher Sharpe, smaller
 drawdown) as valid, and a test on excess return over SPY cannot detect that kind of win.
 It is fixed before data so it cannot be chosen to fit a result.
+
+## Implementation notes (written with the code, before any run 4 or run 5 result)
+
+- Trading happens only when a target changes: #19 at quarter-ends, #20 and #21 at month-ends.
+  Between those dates holdings drift with prices; nothing is rebalanced back to target.
+- #20: the six cohorts are recombined at each month-end into one target (the usual
+  Jegadeesh-Titman overlapping-portfolio method), so a name in two cohorts gets 2/300.
+- #19 needs at least 200 daily returns in the 252-day window; #21 averages month-end to
+  month-end returns. If fewer names than the target count qualify, #19 and #21 hold SHY.
+- The code (bigcap/run5.py) was checked on simulated prices only: weights sum to 1 and
+  changing prices after a date never changes results before it (no look-ahead).
