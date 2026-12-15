@@ -286,3 +286,37 @@ Attacking it before it runs:
    untested rule).
 4. **Look-ahead.** Avoided by buying at the next close after the VIX close that completes the
    signal.
+
+## Run 17 pre-registration: buying SPY's overnight gap-downs (trial #33), before running
+
+Owner's instruction (2026-12-15): universe #3 of 3, after run 16 (#32) was killed. Trade only
+SPY's overnight gap, price data only (Yahoo daily SPY open and close, ^IRX).
+
+Long only and no shorting, so a "fade" can only mean buying gaps down; fading gaps up would
+need a short sale. **Overlap disclosed:** the same-day version (buy the open after a gap of 1%
+or more down, sell that close) is trial #25 in run 9, killed on 2018-2022 and 2023 on. Its
+test-window result was therefore already seen. It is reported again here for context and is
+not the trial. What is new is the owner's 30/60/90-day holds and the new windows.
+
+Edge (who loses): sellers at the open (overnight futures liquidations, market-on-open orders,
+holders reacting to overnight news) sell SPY below fair value and pay buyers who take the
+other side; a big gap down also marks short-term oversold conditions. Research: Branch and Ma
+(2012) and Berkman et al. (2012) on overnight-versus-intraday reversal; Lou, Polk and Skouras
+(2019) on overnight and intraday clienteles.
+
+- **#33 signal:** SPY opens at least 1% below the previous close (run 9's threshold).
+  Buy at that open (0.05% fee plus 0.05% slippage at the open). Hold 60 trading days, counting
+  the gap day as day 1, and sell at the close (0.05% plus 0.02%). A gap during an open position
+  is ignored. Out of SPY, the money earns the 13-week T-bill rate.
+- **Holds:** 60 (main), 30 and 90. Same-day (hold 1, trial #25) reported for context.
+- **Neighbors (gate):** gaps of 0.5% and 1.5%, hold 60: each one's test Sharpe minus SPY's
+  must have the same sign as #33's.
+- **Windows and pass rule:** the same as run 16. Train 2020-2022, test 2023 on. Test Sharpe above
+  SPY's for all three holds; the 60-day hold's test max drawdown smaller than SPY's at the
+  same volatility; its train Sharpe not below SPY's; neighbors agree. Double costs, trades,
+  win rate, time in SPY and the p-value against a bar of 0.05/33 are reported. 1998-2019 is
+  reported, not gated.
+
+Attacking it before it runs: the same weaknesses as #32 (few trades with long holds, mostly
+owning SPY anyway, falling knives in 2008 and 2020). Yahoo's adjusted opens before about 2000
+are less reliable, which matters only for the ungated history.
