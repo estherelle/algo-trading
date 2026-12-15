@@ -12,6 +12,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 5 (not run) | 2026-12-15 | bigcap/run5.py | same as run 4 | low volatility, 52-week high, same-month seasonality (docs/preregistration-run5.md) | Not run: same data, same coverage stop. Not counted as trials |
 | 6 (trials 18-19) | 2026-12-15 | bigcap/run6.py | Ken French library (CRSP, 1927-2026 monthly), Yahoo for ETFs | big-company momentum and low variance, judged after publication (docs/preregistration-run6.md) | Neither passes: momentum matches the market (Sharpe 0.61 vs 0.60, p = 0.41); low variance same Sharpe, smaller drawdown, lower return, fails in-sample and luck tests. See backtest/RESULTS_run6.md |
 | 7 (trial 20) | 2026-12-15 | bigcap/run7.py | Ken French library | big-company value + momentum 50/50, judged from 1998 (docs/preregistration-run7.md) | Fails drawdown and luck tests: +0.9% a year over the market, excess Sharpe 0.16. See backtest/RESULTS_run7.md |
+| 8 (trial 21) | 2026-12-15 | bigcap/run8.py | Ken French library | small-company value, judged from July 1992 (docs/preregistration-run8.md); one assertion fix before any output | Fails Sharpe, drawdown and luck tests: +2.1% a year over the market with more risk; trailed badly since 2018. See backtest/RESULTS_run8.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

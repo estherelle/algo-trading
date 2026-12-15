@@ -1,0 +1,27 @@
+Data end 2026-10-31; in-sample 1926-07-31 to 1992-06-30; out-of-sample from 1992-07-01
+                     CAGR %  Vol %  Sharpe  MaxDD %  Months
+candidate             12.44  19.94    0.57   -61.38   412.0
+candidate 2x cost     12.00  19.94    0.55   -61.66   412.0
+market                11.06  15.12    0.61   -50.31   412.0
+candidate in-sample   14.53  31.26    0.46   -88.84   792.0
+market in-sample       9.97  19.79    0.40   -83.65   792.0
+candidate 2018 on      9.50  23.88    0.39   -47.16   106.0
+market 2018 on        13.89  16.87    0.71   -24.83   106.0
+neighbor ME1 BM5      14.93  21.43    0.64   -66.89   412.0
+neighbor ME2 BM5      11.91  22.20    0.51   -65.52   412.0
+Calendar-year returns % (candidate - market): {1992: '16.9 (+5.7)', 1993: '25.7 (+14.5)', 1994: '1.0 (+1.2)', 1995: '32.9 (-3.9)', 1996: '24.6 (+3.4)', 1997: '39.1 (+7.8)', 1998: '-4.2 (-28.5)', 1999: '8.3 (-16.9)', 2000: '23.8 (+35.3)', 2001: '22.9 (+34.1)', 2002: '-9.4 (+11.7)', 2003: '63.4 (+31.7)', 2004: '18.2 (+6.2)', 2005: '8.8 (+2.7)', 2006: '21.2 (+5.8)', 2007: '-14.2 (-19.9)', 2008: '-34.0 (+2.6)', 2009: '30.5 (+1.9)', 2010: '25.7 (+8.3)', 2011: '-8.1 (-8.6)', 2012: '21.0 (+4.7)', 2013: '42.3 (+7.1)', 2014: '3.3 (-8.4)', 2015: '-10.1 (-10.3)', 2016: '36.0 (+22.4)', 2017: '8.7 (-13.7)', 2018: '-13.0 (-8.0)', 2019: '14.3 (-16.3)', 2020: '3.8 (-20.3)', 2021: '41.9 (+18.0)', 2022: '-6.4 (+13.4)', 2023: '12.1 (-14.7)', 2024: '8.9 (-16.2)', 2025: '12.0 (-5.6)', 2026: '19.1 (+8.3)'}
+Break-even cost: 252 bp per side
+
+21 Small-company value [return]: excess return 2.12% a year, excess Sharpe 0.18 a year, DSR 0.000, Sharpe-difference p 0.6518; neighbors {'neighbor ME1 BM5': np.float64(0.643285061287577), 'neighbor ME2 BM5': np.float64(0.511473312343977)}
+    FAIL  Sharpe >= 0.5 and >= market
+    FAIL  Max drawdown smaller than market
+    pass  2x-cost Sharpe >= 0.3
+    pass  In-sample Sharpe > 0 and > market
+    pass  >= 60% positive years
+    FAIL  Luck test (deflated Sharpe)
+    pass  Neighbors keep 70% of Sharpe
+    fails 3 of 7
+
+== Reported, not tested: small-value ETFs vs SPY since each began ==
+IJS from 2000-08-31: {'IJS': {'CAGR %': np.float64(9.28), 'Vol %': np.float64(20.33), 'Sharpe': np.float64(0.45), 'MaxDD %': np.float64(-54.14), 'Months': 317}, 'SPY': {'CAGR %': np.float64(8.07), 'Vol %': np.float64(15.1), 'Sharpe': np.float64(0.47), 'MaxDD %': np.float64(-50.78), 'Months': 317}}
+VBR from 2004-02-29: {'VBR': {'CAGR %': np.float64(9.21), 'Vol %': np.float64(19.0), 'Sharpe': np.float64(0.47), 'MaxDD %': np.float64(-55.88), 'Months': 275}, 'SPY': {'CAGR %': np.float64(10.22), 'Vol %': np.float64(14.57), 'Sharpe': np.float64(0.62), 'MaxDD %': np.float64(-50.78), 'Months': 275}}
