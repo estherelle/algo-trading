@@ -185,3 +185,24 @@ fair as a test of the market, but a free system can't trade it on that day.
   drift is strongest in the first days after the release, so a later entry should be weaker.
 - One new trial (29 in all). Same universe, costs, windows, neighbors (hold 30 and 90) and
   pass rule as run 12.
+
+## Run 14 pre-registration: drift after the earnings-day price reaction (before running)
+
+One new trial (#30; 30 in all). The version of earnings drift that free data can trade on
+release day: no EPS needed, only the 8-K item 2.02 filing date (on data.sec.gov the same
+day) and prices.
+
+Source: Brandt, Kishore, Santa-Clara and Venkatachalam (2008, "Earnings announcements are
+full of surprises"): drift after large earnings-announcement returns is at least as strong as
+drift after EPS surprises; Chan, Jegadeesh and Lakonishok (1996). Who loses: investors who
+underreact to the news; why it isn't arbitraged away in large caps: unclear, and the research
+on large caps after 2010 (Martineau 2022) suggests it may be gone. Expect a kill.
+
+- **#30 Earnings-reaction drift.** Events: every 8-K with item 2.02 of an S&P 500 member
+  (point-in-time), 2019 on. Day d = the filing date. Reaction = the stock's return minus SPY's
+  from the close of the last trading day before d to the close of the first trading day after
+  d (covers releases before the open and after the close). Signal at that close if the
+  reaction is above the 90th percentile of S&P 500 reactions in the previous 365 days (at
+  least 50); buy at the next close; hold 60 trading days; 20 slots of 5%; idle money in SHY.
+- Same costs, windows (train 2020-2022, test 2023 on), neighbors (hold 30 and 90) and pass
+  rule as runs 12-13.
