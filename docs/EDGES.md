@@ -87,3 +87,22 @@ goes in (the forward test).
    60 paper trades before real money.
 6. **Data errors.** Yahoo's early SPY opens (1993-1998) are less reliable. Fix: the gate uses
    only 2018 on.
+
+## Run 10 pre-registration: pre-FOMC drift (#3), before the FOMC dates were downloaded
+
+One new trial (#26; 26 in all). Same costs, windows and pass rule as run 9.
+
+- **#26 Pre-FOMC.** Buy SPY at the close of the trading day before each scheduled FOMC
+  announcement; sell at the close of the announcement day (Lucca and Moench 2015 measure
+  2 p.m. to 2 p.m.; with daily data the nearest version is close to close, which also holds
+  the announcement reaction). Only scheduled meetings with a statement; unscheduled
+  meetings are excluded because they can't be known in advance.
+- Neighbor: also hold the day before (two days).
+- Dates: the Federal Reserve's FOMC calendar pages (federalreserve.gov), the announcement
+  day being the last day of each scheduled meeting. The history window starts in 1994, when
+  the Fed began announcing decisions the same day.
+- Who loses: no clear loser; the papers read it as pay for bearing the risk of the decision.
+  Why it might survive: 8 days a year is too little for large funds to bother. Why it might
+  not: later studies (e.g. Kurov, Wolfe and Gilbert 2021) find it much weaker after 2015.
+  With about 31 trades in the test window, a pass would still need 60 paper trades (about
+  7 years) before real money.
