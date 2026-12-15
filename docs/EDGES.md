@@ -165,3 +165,10 @@ has disappeared in large caps. Expect a kill.
 - Neighbors: hold 30 and 90 trading days.
 - Pass rule as run 9. Companies whose SEC record has no ticker (mostly ones bought out
   before today) can't be linked to EPS and are left out: a small bias toward survivors.
+
+Run 12 note (after linking, before any return): S&P 500 members are linked to SEC company
+numbers through the SEC records, the current Wikipedia list (CIK column, via fja05680/sp500)
+and run 4's renames. 93.8% of member-months from 2020 are linked; the rest are former members
+(mostly bought out). They are left out. If #28 passes, the result is re-run with those
+companies linked by name (Tiingo company names matched to SEC names) before any
+recommendation; if it fails, the 6% cannot turn a clear failure into a pass and is only noted.
