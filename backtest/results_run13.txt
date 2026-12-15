@@ -1,0 +1,23 @@
+12651 S&P 500 earnings events from 2018 ({'10-Q/10-K filed': 12651}); per year: {2018: 1379, 2019: 1430, 2020: 1509, 2021: 1443, 2022: 1344, 2023: 1378, 2024: 1389, 2025: 1419, 2026: 1360}
+
+== train 2020-2022 ==
+                                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                        7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+28 Earnings drift, hold 60              5.436  23.806   0.309    0.284  -37.452               -32.317        -0.079             0.631
+28 Earnings drift, hold 30 (neighbor)  -2.955  19.548  -0.095   -0.082  -36.463               -27.122        -0.482             0.931
+28 Earnings drift, hold 90 (neighbor)   2.283  20.799   0.176    0.158  -33.922               -28.675        -0.212             0.782
+
+== test 2023 on ==
+                                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                       17.705  15.413   0.845    0.829  -18.755                   NaN           NaN               NaN
+28 Earnings drift, hold 60             16.680  12.003   0.974    0.971  -11.368               -14.746         0.129             0.358
+28 Earnings drift, hold 30 (neighbor)  10.625   8.801   0.685    0.703  -10.652               -10.848        -0.160             0.645
+28 Earnings drift, hold 90 (neighbor)  15.325  11.231   0.929    0.925  -12.121               -13.819         0.084             0.405
+
+Signals / positions entered (2019 on): {60: (1145, 531), 30: (1145, 643), 90: (1145, 328)}
+
+28 Earnings drift (hold 60): KILL; test p 0.3583 (multiple-testing bar 0.0017)
+    pass  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    FAIL  neighbors same sign in test

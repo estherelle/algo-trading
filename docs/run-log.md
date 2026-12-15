@@ -17,6 +17,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 10 (trial 26) | 2026-12-15 | edges/run10.py | Yahoo SPY; FOMC dates from federalreserve.gov | pre-FOMC drift (docs/EDGES.md run 10); date-parser fixes (cross-month meetings, 2003 duplicate) before any return | Killed: FOMC-day edge t = 3.3 in 1994-2017, gone since 2018 (t = 0.6, then -1.0). See backtest/RESULTS_run10.md |
 | 11 (trial 27) | 2026-12-15 | edges/run11.py, edges/massive_fetch.py | Massive (Polygon) free SPY 30-minute bars, Dec 2024 - Dec 2026 | intraday momentum (docs/EDGES.md run 11) | Killed: signal slightly negative even before costs in both years. See backtest/RESULTS_run11.md |
 | 12 (trial 28) | 2026-12-15 | edges/run12.py, edges/sec_8k.py | SEC XBRL EPS + 8-K item 2.02 dates; run 4 prices; S&P 500 members 2020 on (93.8% linked) | large-cap earnings drift (docs/EDGES.md run 12) | Killed by the neighbor check (hold 30 trails SPY); main rule beat SPY in the test window (Sharpe 1.10 vs 0.85, worst loss -9% vs -19%) but p = 0.25. See backtest/RESULTS_run12.md |
+| 13 (trial 29) | 2026-12-15 | edges/run12.py --at-10q | as run 12 | earnings drift entered when the 10-Q is filed (the version free data can trade) | Killed: trails SPY in 2020-2022, neighbor trails in 2023 on. See backtest/RESULTS_run13.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted
