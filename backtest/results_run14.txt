@@ -1,0 +1,25 @@
+16175 earnings releases of S&P 500 members from mid-2018; per year {2018: 856, 2019: 1738, 2020: 1860, 2021: 1839, 2022: 1897, 2023: 1946, 2024: 1988, 2025: 2009, 2026: 2042}
+
+== train 2020-2022 ==
+                                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                        7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+30 Reaction drift, hold 60             -0.358  26.024   0.087    0.083  -33.863               -34.922        -0.301             0.907
+30 Reaction drift, hold 30 (neighbor)   3.499  21.709   0.231    0.228  -33.174               -29.791        -0.156             0.691
+30 Reaction drift, hold 90 (neighbor)   0.340  23.325   0.098    0.093  -37.070               -31.743        -0.290             0.907
+
+== test 2023 on ==
+                                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                       17.665  15.415   0.843    0.827  -18.755                   NaN           NaN               NaN
+30 Reaction drift, hold 60             11.975  16.840   0.491    0.481  -22.535               -20.386        -0.352             0.899
+30 Reaction drift, hold 30 (neighbor)   8.509  11.802   0.373    0.372  -12.441               -14.504        -0.470             0.878
+30 Reaction drift, hold 90 (neighbor)  12.723  14.415   0.594    0.583  -23.900               -17.595        -0.249             0.798
+
+Signals / positions entered (2019 on): {60: (1593, 604), 30: (1593, 796), 90: (1593, 379)}
+
+30 Reaction drift (hold 60): KILL; test p 0.8992 (multiple-testing bar 0.0017)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbors same sign in test
+
+[exited with code 0]
