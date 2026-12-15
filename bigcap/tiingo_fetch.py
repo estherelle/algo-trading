@@ -27,7 +27,9 @@ def main():
     todo = [t for t in pd.read_csv(NEED)["ticker"] if not os.path.exists(f"{OUT}/{t}.csv")
             and not os.path.exists(f"{OUT}/{t}.missing")]
     print(f"{len(todo)} to fetch", file=sys.stderr, flush=True)
-    for i, t in enumerate(todo):
+    i = 0
+    while i < len(todo):
+        t = todo[i]
         start = time.time()
         try:
             txt = fetch(t.replace(".", "-"))
@@ -42,12 +44,13 @@ def main():
             elif e.code == 429 or "limit" in body.lower():
                 print(f"rate limited at {t}: {body}", file=sys.stderr, flush=True)
                 time.sleep(3600)
-                continue
+                continue  # retry the same ticker
             else:
                 print(f"{t}: HTTP {e.code} {body}", file=sys.stderr, flush=True)
         except Exception as e:
             print(f"{t}: {e}", file=sys.stderr, flush=True)
-        print(f"{i + 1}/{len(todo)} {t}", file=sys.stderr, flush=True)
+        i += 1
+        print(f"{i}/{len(todo)} {t}", file=sys.stderr, flush=True)
         time.sleep(max(0, 3600 / PER_HOUR - (time.time() - start)))
 
 
