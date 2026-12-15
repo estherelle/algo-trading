@@ -137,3 +137,31 @@ free plan serves SPY minute bars from about 2024-12-16, so the data covers about
   fills. (2) Two years is short; fix: report the per-trade t-statistic and treat a pass as a
   candidate for paper trading only. (3) Dividend days distort the overnight part of the
   signal; fixed as above.
+
+## Run 12 pre-registration: post-earnings drift in S&P 500 stocks (#5), before the earnings dates were downloaded
+
+One new trial (#28; 28 in all). Free prices cover at least 95% of S&P 500 members from 2020
+(run 4's coverage check, which printed no returns), so the large-cap version can be tested
+for 2020 on. The mid-cap version (the stronger one in the research) still can't.
+
+Research prior, stated before running: Chordia et al. (2009) find the drift concentrated in
+illiquid stocks; Martineau (2022, "Rest in Peace Post-Earnings Announcement Drift") finds it
+has disappeared in large caps. Expect a kill.
+
+- **#28 Large-cap earnings drift.** Universe: S&P 500 members on the announcement date
+  (point-in-time list), prices from run 4's loader (Yahoo + Tiingo, renames, delisting rule).
+- Earnings date: the first 8-K with item 2.02 ("Results of Operations") filed from the
+  quarter's end to 90 days after it (SEC submissions data); if none, the 10-Q filing date.
+- Surprise (SUE): quarterly basic EPS from SEC XBRL (3-month periods, first value filed, not
+  restatements) minus the same quarter a year earlier, divided by the standard deviation of
+  the previous 8 such changes (at least 6). Quarters with no 3-month EPS in XBRL (usually
+  Q4, which is reported only for the full year) are skipped.
+- Entry: SUE above the 90th percentile of S&P 500 SUEs in the previous 365 days (at least
+  50 of them). Signal on the last trading day on or before the 8-K date; buy at the next
+  trading day's close (so a release after the close is acted on a day later). Hold 60
+  trading days. 20 slots of 5% each; a signal is skipped when all are full; idle money in SHY.
+  (Run 3's pre-registered rule, moved to large caps.)
+- Costs: 0.05% per side plus 0.02% slippage. Windows: train 2020-2022, test 2023 on.
+- Neighbors: hold 30 and 90 trading days.
+- Pass rule as run 9. Companies whose SEC record has no ticker (mostly ones bought out
+  before today) can't be linked to EPS and are left out: a small bias toward survivors.
