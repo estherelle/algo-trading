@@ -27,7 +27,7 @@ def main():
                          (0.5 * bm6["BIG HiBM"] + 0.5 * mom6["BIG HiPRIOR"], 1.5, "1998-01-01")]:
         x = (net(r, turn, COST_SIDE) - mkt).loc[oos:end].dropna()
         prev.append(x.mean() / x.std())
-    assert len(prev) == N_TRIALS - 1
+    assert len(prev) == N_TRIALS - 2  # same count convention as runs 2, 6 and 7
 
     r = bm6["SMALL HiBM"].loc[:end].dropna()
     start = r.index[0]
