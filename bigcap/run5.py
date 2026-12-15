@@ -94,8 +94,11 @@ def main():
     idx = etf.index[etf.index >= "1998-01-01"]
     A, R = A.reindex(idx), R.reindex(idx)
     me = sorted(b.month_ends(idx))[:-1]
-    cov, tot, _ = r4.coverage(A, mem, me)
-    print(f"member-month coverage {cov:.1%} of {tot}")
+    got = r4.choose_start(A, mem, me)
+    if got is None:
+        sys.exit("No start year in 2003-2012 has 95% coverage in every later year: stopping without results.")
+    cov, tot, _ = got
+    print(f"test window from {r4.START.date()}; member-month coverage {cov:.1%} of {tot}")
     if cov < 0.95:
         sys.exit("Coverage below the pre-registered 95%: stopping without results.")
     A = r4.apply_delisting(A, R, idx[-1])

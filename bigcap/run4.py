@@ -56,9 +56,40 @@ def load_prices():
             df = pd.read_csv(p, parse_dates=["date"]).set_index("date")
             df.index = df.index.tz_localize(None) if df.index.tz is not None else df.index
             adj[t], raw[t], src[t] = df["adjClose"], df["close"], "tiingo"
+    for x, y in renames(set(adj)).items():
+        if y in adj:
+            adj[x], raw[x], src[x] = adj[y], raw[y], f"renamed to {y}"
     A = pd.DataFrame(adj).sort_index()
     R = pd.DataFrame(raw).reindex_like(A)
     return A, R, src
+
+
+def _norm(name):
+    w = "".join(ch if ch.isalnum() else " " for ch in str(name).upper()).split()
+    drop = {"INC", "CORP", "CORPORATION", "CO", "COMPANY", "COMPANIES", "LTD", "PLC", "THE"}
+    return " ".join(x for x in w if x not in drop)
+
+
+def renames(have):
+    """Run 4 amendment 1, rule 1: tickers with no prices that left the index within 3 days of
+    exactly one ticker joining, whose Tiingo company name matches that ticker's SEC name."""
+    mem = pd.read_csv(f"{D}/sp500_ticker_start_end.csv", parse_dates=["start_date", "end_date"])
+    sec = pd.read_csv(os.path.join(HERE, "..", "data", "sec", "companies.csv"))
+    names = {}
+    for _, r in sec.iterrows():
+        for t in str(r.tickers).split("|"):
+            names.setdefault(t.replace("-", "."), set()).update(
+                _norm(n) for n in [r["name"]] + str(r.former_names).split("|") if n != "nan")
+    out = {}
+    for _, r in mem.dropna(subset=["end_date"]).iterrows():
+        meta = f"{D}/tiingo/{r.ticker}.meta.json"
+        if r.ticker in have or not os.path.exists(meta):
+            continue
+        y = mem[(mem.start_date - r.end_date).abs() <= pd.Timedelta(days=3)]
+        x_name = _norm(json.load(open(meta)).get("name", ""))
+        if len(y) == 1 and x_name and x_name in names.get(y.ticker.iloc[0], set()):
+            out[r.ticker] = y.ticker.iloc[0]
+    return out
 
 
 def apply_delisting(A, R, data_end):
@@ -96,6 +127,32 @@ def coverage(A, mem, me):
     return hit / tot, tot, missing
 
 
+def coverage_by_year(A, mem, me):
+    hit, tot = {}, {}
+    for d in me:
+        for t in members_at(mem, d):
+            tot[d.year] = tot.get(d.year, 0) + 1
+            hit[d.year] = hit.get(d.year, 0) + (t in A.columns and pd.notna(A.at[d, t]))
+    return pd.Series({y: hit[y] / tot[y] for y in tot}).sort_index()
+
+
+def choose_start(A, mem, me):
+    """Run 4 amendment 1, rule 2: start of the test window from coverage only."""
+    global START
+    cov, tot, missing = coverage(A, mem, me)
+    by_year = coverage_by_year(A, mem, [d for d in me if d >= pd.Timestamp("2003-01-01")])
+    print("coverage by year:", by_year.round(3).to_dict())
+    if cov < 0.95:
+        ok = by_year >= 0.95
+        bad = ok.index[~ok]
+        y = (bad.max() + 1) if len(bad) else by_year.index.min()
+        if y > 2012:
+            return None
+        START = pd.Timestamp(f"{y}-01-01")
+        cov, tot, missing = coverage(A, mem, me)
+    return cov, tot, missing
+
+
 def w_momentum(A, spy, mem, me, top=10, filt=True):
     m = A.loc[sorted(me)]
     s = spy.reindex(m.index)
@@ -128,7 +185,11 @@ def main():
     idx = etf.index[etf.index >= "1998-01-01"]
     A, R = A.reindex(idx), R.reindex(idx)
     me = sorted(b.month_ends(idx))[:-1]  # drop the current, unfinished month
-    cov, tot, missing = coverage(A, mem, me)
+    got = choose_start(A, mem, me)
+    if got is None:
+        sys.exit("No start year in 2003-2012 has 95% coverage in every later year: stopping without results.")
+    cov, tot, missing = got
+    print("renamed:", {t: v for t, v in src.items() if v.startswith("renamed")})
     worst = sorted(missing.items(), key=lambda x: -x[1])[:15]
     print(f"prices: {sum(v == 'yahoo' for v in src.values())} Yahoo, {sum(v == 'tiingo' for v in src.values())} Tiingo; "
           f"member-month coverage from {START.date()}: {cov:.1%} of {tot}; most-missing: {worst}")
