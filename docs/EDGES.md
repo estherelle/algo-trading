@@ -34,9 +34,11 @@ Four new trials (#22-#25; 25 trials in all). Parameters come from the papers, no
 All trade SPY (adjusted for dividends); when out of SPY the money earns the 13-week T-bill
 rate (^IRX). Signals use only the calendar or prices known at the time of the order.
 
-- **#22 Turn of month.** Buy SPY at the close of the last trading day of each month; sell at
-  the close of the 3rd trading day of the next month (days -1 to +3, Lakonishok and Smidt
-  1988; McConnell and Xu 2008). Kill if, in the test window, its Sharpe isn't above SPY's
+- **#22 Turn of month.** Buy SPY at the close of the second-to-last trading day of each month;
+  sell at the close of the 3rd trading day of the next month, so the returns of days -1, +1,
+  +2 and +3 are held (Lakonishok and Smidt 1988; McConnell and Xu 2008). (Corrected before any
+  run: the first draft said "buy at the close of the last trading day", which would have held
+  only days +1 to +3 and contradicted the papers' window.) Kill if, in the test window, its Sharpe isn't above SPY's
   or its max drawdown isn't smaller than SPY's at the same volatility.
 - **#23 Overnight.** Buy SPY at every close, sell at the next open. Kill on the same terms.
 - **#24 Pre-holiday.** Buy SPY at the close two trading days before an NYSE full-day holiday
@@ -73,8 +75,9 @@ goes in (the forward test).
    at the open plus 0.05% slippage, and the result is also reported filling at the first
    price after the open is known, approximated by doubling slippage to 0.10%.
 2. **Overfitting.** The windows (days -1 to +3, 1% gap, the day before a holiday) are the
-   papers' own, not tuned here. Fix: report neighbors (turn of month -2 to +3 and -1 to +2;
-   gap 0.5% and 1.5%; two days before holidays) and require the result not to flip sign.
+   papers' own, not tuned here. Fix: report neighbors (turn of month days -2 to +3 and -1 to +2;
+   gap 0.5% and 1.5%; two days before holidays) and require each neighbor's test-window Sharpe minus SPY's to have the same sign as the
+   candidate's.
 3. **Survivorship bias.** SPY and the S&P 500 index exist throughout; no stock selection, so
    this bias does not apply. The index's own membership changes are inside its returns.
 4. **Costs too low for opens.** SPY's opening spread is wider than its closing spread. Fix:
