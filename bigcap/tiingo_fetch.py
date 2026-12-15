@@ -22,6 +22,40 @@ def fetch(t):
         return r.read().decode()
 
 
+def rename_candidates():
+    """Missing tickers that left the index within 3 days of exactly one ticker joining."""
+    mem = pd.read_csv(os.path.join(HERE, "..", "data", "sp500", "sp500_ticker_start_end.csv"),
+                      parse_dates=["start_date", "end_date"])
+    out = {}
+    for _, r in mem.dropna(subset=["end_date"]).iterrows():
+        if not os.path.exists(f"{OUT}/{r.ticker}.missing"):
+            continue
+        y = mem[(mem.start_date - r.end_date).abs() <= pd.Timedelta(days=3)]
+        if len(y) == 1:
+            out[r.ticker] = y.ticker.iloc[0]
+    return out
+
+
+def fetch_meta():
+    """Tiingo company names for rename candidates (run 4 amendment 1)."""
+    todo = [t for t in rename_candidates() if not os.path.exists(f"{OUT}/{t}.meta.json")]
+    print(f"{len(todo)} names to fetch", file=sys.stderr, flush=True)
+    key = os.environ.get("TIINGO_API_KEY", "proxy-injected")
+    for i, t in enumerate(todo):
+        start = time.time()
+        try:
+            req = urllib.request.Request(f"https://api.tiingo.com/tiingo/daily/{t.replace('.', '-')}",
+                                         headers={"Authorization": f"Token {key}"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                open(f"{OUT}/{t}.meta.json", "w").write(r.read().decode())
+        except urllib.error.HTTPError as e:
+            open(f"{OUT}/{t}.meta.json", "w").write(json.dumps({"error": e.code}))
+        except Exception as e:
+            print(f"{t}: {e}", file=sys.stderr, flush=True)
+        print(f"meta {i + 1}/{len(todo)} {t}", file=sys.stderr, flush=True)
+        time.sleep(max(0, 3600 / PER_HOUR - (time.time() - start)))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     todo = [t for t in pd.read_csv(NEED)["ticker"] if not os.path.exists(f"{OUT}/{t}.csv")
@@ -56,3 +90,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    fetch_meta()
