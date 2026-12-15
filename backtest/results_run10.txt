@@ -1,0 +1,28 @@
+231 announcement days in SPY's history; not trading days: []
+
+== history 1994-2017 (1994-01-01 to 2017-12-31) ==
+                                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Trades   Win %  Avg trade %  t (trades)  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                            7.087  19.458   0.352    0.340  -55.189     NaN     NaN          NaN         NaN                   NaN           NaN               NaN
+26 Pre-FOMC (announcement day)              3.423   3.373   0.455    0.098   -4.739   160.0  53.750        0.199       2.133               -10.175         0.103             0.360
+   neighbor day before + announcement day   4.441   5.440   0.479    0.137  -12.214   160.0  61.875        0.336       2.552               -17.180         0.127             0.319
+Announcement-day mean 0.339% (n 160) vs other days 0.025%; t = 3.31
+
+== train 2018-2022 (2018-01-01 to 2022-12-31) ==
+                                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Trades   Win %  Avg trade %  t (trades)  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                            9.321  21.543   0.463    0.431  -33.717     NaN     NaN          NaN         NaN                   NaN           NaN               NaN
+26 Pre-FOMC (announcement day)              1.381   3.528   0.048    0.010   -4.402    39.0  41.026        0.027       0.131                -6.083        -0.415             0.764
+   neighbor day before + announcement day   2.094   4.239   0.212    0.067   -5.622    39.0  51.282        0.127       0.481                -7.291        -0.252             0.671
+Announcement-day mean 0.167% (n 39) vs other days 0.041%; t = 0.61
+
+== test 2023 on (2023-01-01 to 2026-12-15) ==
+                                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Trades   Win %  Avg trade %  t (trades)  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                           17.838  15.410   0.853    0.837  -18.755     NaN     NaN          NaN         NaN                   NaN           NaN               NaN
+26 Pre-FOMC (announcement day)              2.270   2.982  -0.728   -0.120   -3.553    32.0  34.375       -0.249      -1.372                -3.419        -1.581             0.993
+   neighbor day before + announcement day   2.734   3.729  -0.454   -0.109   -5.113    32.0  46.875       -0.172      -0.688                -4.398        -1.307             0.982
+Announcement-day mean -0.109% (n 32) vs other days 0.076%; t = -1.00
+
+26 Pre-FOMC (announcement day): KILL; test p 0.9931 (multiple-testing bar 0.0019)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor same sign in test
