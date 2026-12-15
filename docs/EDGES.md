@@ -106,3 +106,34 @@ One new trial (#26; 26 in all). Same costs, windows and pass rule as run 9.
   not: later studies (e.g. Kurov, Wolfe and Gilbert 2021) find it much weaker after 2015.
   With about 31 trades in the test window, a pass would still need 60 paper trades (about
   7 years) before real money.
+
+## Run 11 pre-registration: intraday momentum (#9), before the intraday data was downloaded
+
+One new trial (#27; 27 in all). Checked first, with counts only: Massive's (formerly Polygon)
+free plan serves SPY minute bars from about 2024-12-16, so the data covers about two years.
+
+- **#27 Intraday momentum** (Gao, Han, Li and Zhou 2018, "Market intraday momentum", Journal
+  of Financial Economics; Baltussen, Da, Lammers and Martens 2021 link it to option dealers'
+  hedging). Signal: SPY's return from the previous day's 4 p.m. close to 10 a.m. (dividends
+  added back on ex-dividend days). If positive, buy SPY at 3:30 p.m. and sell at 4 p.m.;
+  otherwise stay in cash that day. Long only, so the paper's short side is dropped.
+- Who loses: traders who must trade near the close regardless of price (leveraged-ETF
+  rebalancing, dealers hedging gamma, late-informed traders). Why big funds don't arbitrage
+  it: the last half hour has limited capacity, and the effect is small per day.
+- Prices: closes of 30-minute bars (regular hours): 10:00 = close of the 9:30-10:00 bar,
+  3:30 = close of the 3:00-3:30 bar, 4:00 = close of the 3:30-4:00 bar.
+- Windows: there are only two years, so the first year (to 2025-12-15) is the train window
+  and the second year is the test window. Nothing is fitted in either.
+- Costs: 0.05% per side plus 0.02% slippage (0.14% per round trip). Also reported, not used
+  for the verdict: results before costs and the break-even cost per side, since Robinhood
+  charges no commission and SPY's spread is about 0.002%.
+- Neighbors: signal from the 9:30 open to 10:00 instead; and signal from 3:00 to 3:30
+  (the paper's second predictor).
+- Pass rule as run 9: test Sharpe above SPY's, test max drawdown smaller than SPY's at the
+  same volatility, train Sharpe not below SPY's, neighbors same sign. A pass needs 60 paper
+  trades (about 3 months) before money.
+- Attack in advance: (1) 30-minute bar closes are the last trade in the bar, not an
+  executable 3:30 price; fix: slippage, and a pass would be confirmed in paper trading at real
+  fills. (2) Two years is short; fix: report the per-trade t-statistic and treat a pass as a
+  candidate for paper trading only. (3) Dividend days distort the overnight part of the
+  signal; fixed as above.
