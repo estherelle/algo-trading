@@ -57,3 +57,8 @@ fall under 95% from 2003. Two data rules are added, for runs 4 and 5 alike:
 The window rule uses coverage only (which prices exist), never returns. Known remaining bias:
 the missing ~5% are mostly companies that were bought or failed, so results may still lean
 slightly toward survivors. This will be stated with the results.
+
+Data check (same day, no returns seen): 36 tickers were in the index twice. For one, TT, the
+2002-2008 spell was American Standard (later Trane Inc.), but Yahoo's TT history belongs to
+Ingersoll Rand (today's Trane Technologies). That spell gets the wrong company's prices. It is
+one stock; it is left as is and will be listed with the results rather than patched by hand.
