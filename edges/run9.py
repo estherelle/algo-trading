@@ -66,6 +66,7 @@ def strategies(o, c, cash):
         r[end] -= C_CLOSE     # sold at this close
         tid = start.cumsum()[on]
         trades = (1 + r[on]).groupby(tid).prod() - 1
+        trades.index = idx[end.values]   # label each trade by its exit date
         out[name] = (r, trades)
 
     def tom(first_back, last_fwd):
