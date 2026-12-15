@@ -9,3 +9,5 @@ backtest/stderr*.txt
 backtest/equity_curves_run2.csv
 backtest/equity_curves_run3.csv
 data/sec/
+data/sp500/tiingo/
+data/sp500/yahoo_coverage.csv
