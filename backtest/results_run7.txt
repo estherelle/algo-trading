@@ -1,0 +1,25 @@
+Data end 2026-10-31; in-sample 1927-01-31 to 1997-12-31; out-of-sample from 1998-01-01
+                               CAGR %  Vol %  Sharpe  MaxDD %  Months
+candidate                       10.32  16.76    0.55   -54.37   346.0
+candidate 2x cost               10.00  16.76    0.53   -54.56   346.0
+market                           9.49  15.86    0.52   -50.31   346.0
+value half alone (net 50%/yr)   10.06  19.83    0.48   -61.83   346.0
+candidate in-sample             13.95  22.04    0.53   -84.13   852.0
+market in-sample                10.62  19.28    0.43   -83.65   852.0
+candidate 2018 on               14.44  18.60    0.68   -27.83   106.0
+market 2018 on                  13.89  16.87    0.71   -24.83   106.0
+neighbor ME5 BM5 + ME5 PRIOR5   10.75  18.46    0.53   -50.36   346.0
+neighbor ME4 BM5 + ME4 PRIOR5   10.23  19.16    0.50   -62.97   346.0
+Correlation of value and momentum halves' excess over market (out of sample): -0.25
+Calendar-year returns % (candidate - market): {1998: '27.9 (+3.6)', 1999: '20.5 (-4.8)', 2000: '6.0 (+17.6)', 2001: '-5.2 (+6.0)', 2002: '-21.5 (-0.4)', 2003: '27.6 (-4.1)', 2004: '14.7 (+2.7)', 2005: '14.9 (+8.8)', 2006: '15.4 (-0.0)', 2007: '7.8 (+2.1)', 2008: '-37.1 (-0.5)', 2009: '17.7 (-11.0)', 2010: '16.0 (-1.4)', 2011: '-7.3 (-7.8)', 2012: '21.6 (+5.3)', 2013: '37.8 (+2.7)', 2014: '11.4 (-0.4)', 2015: '-1.7 (-1.9)', 2016: '14.8 (+1.2)', 2017: '21.2 (-1.1)', 2018: '-8.2 (-3.2)', 2019: '27.6 (-3.0)', 2020: '11.6 (-12.5)', 2021: '24.2 (+0.2)', 2022: '-5.2 (+14.7)', 2023: '16.0 (-10.7)', 2024: '26.3 (+1.2)', 2025: '20.6 (+3.1)', 2026: '21.2 (+10.4)'}
+Break-even cost: 41 bp per side
+
+20 Big-company value + momentum [return]: excess return 0.92% a year, excess Sharpe 0.16 a year, DSR 0.001, Sharpe-difference p 0.3348; neighbors {'neighbor ME5 BM5 + ME5 PRIOR5': np.float64(0.5336647035001626), 'neighbor ME4 BM5 + ME4 PRIOR5': np.float64(0.4976018531866674)}
+    pass  Sharpe >= 0.5 and >= market
+    FAIL  Max drawdown smaller than market
+    pass  2x-cost Sharpe >= 0.3
+    pass  In-sample Sharpe > 0 and > market
+    pass  >= 60% positive years
+    FAIL  Luck test (deflated Sharpe)
+    pass  Neighbors keep 70% of Sharpe
+    fails 2 of 7
