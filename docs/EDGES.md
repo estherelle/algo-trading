@@ -1,0 +1,86 @@
+# Edges first: 10 structural reasons a retail algo could have an edge
+
+Date: 2026-12-15. Written at the owner's request ("define the edge, not the strategy"),
+before any of the tests below were run. Account limits that decide what is usable:
+$1,000, Robinhood cash account, long only, no margin, no shorting, fractional shares.
+
+An edge needs three things: someone who loses to it, a reason big funds can't simply trade
+it away, and data that could prove it false.
+
+| # | Inefficiency | Who is on the other side, losing | Why big funds don't arbitrage it away | Data that would prove or disprove it | Testable free here? | Usable with $1k long-only? |
+|---|---|---|---|---|---|---|
+| 1 | **Turn-of-month flows**: returns bunch up from the last trading day of a month to the 3rd of the next (Ariel 1987; Lakonishok and Smidt 1988; McConnell and Xu 2008; Etula et al. 2020 "Dash for Cash") | Price-insensitive flows: payroll and 401(k) money arriving at month start, funds selling for cash at month end. They pay for liquidity at predictable times | It is a payment for carrying market risk on those days, so it is not free money; also each episode is small and there are only 12 per year | Daily index returns by trading day of month, 1950-2026; disproved if turn-of-month days earn no more than other days after 2017 | Yes (daily closes) | Yes: hold SPY about 4 days a month, T-bills the rest |
+| 2 | **Overnight vs intraday**: most of the US market's gain has come between the close and the next open (Cliff, Cooper and Gulen 2008; Lou, Polk and Skouras 2019) | Intraday traders and institutions who trade during the day and pay the intraday discount | Two trades a day: spreads and impact eat it for large funds; it may be a payment for holding overnight risk | Open and close prices, 1993-2026; disproved if close-to-open returns after costs are not above zero | Yes (daily open and close) | Yes, but 500 trades a year; costs decide it |
+| 3 | **Pre-FOMC drift**: the S&P 500 rose about 0.5% in the 24 hours before scheduled Fed announcements (Lucca and Moench 2015) | No clear loser: likely a payment for bearing the risk of the decision | Only 8 days a year; later studies find it weaker after publication | FOMC dates plus daily returns | Needs a list of FOMC dates (federalreserve.gov is not on this environment's allowed hosts) | Yes |
+| 4 | **Pre-holiday effect**: the trading day before US market holidays has earned several times a normal day (Ariel 1990) | Weak story: short covering and mood before holidays; no clear structural loser | Only about 9 days a year | Exchange holiday calendar plus daily returns since 1950 | Yes | Yes |
+| 5 | **Post-earnings drift**: prices keep moving in the direction of an earnings surprise for weeks (Bernard and Thomas 1989) | Investors who underreact to earnings news | Strongest in small and mid caps, where trading costs and position-size limits stop big funds | Earnings surprises (SEC EPS) plus prices of every mid cap that existed, dead ones included | No: free prices miss most delisted mid caps (runs 3-5) | Partly (fractional shares) |
+| 6 | **Opening-auction overreaction**: after a big overnight drop, the index tends to recover during the day | Market-on-open sellers reacting to overnight news, forced de-risking at the open | Small, a few days a year, and intraday | Open and close prices; disproved if gap-down days don't close above their open after costs | Yes (daily open and close) | Yes |
+| 7 | **Volatility risk premium**: options cost more than the moves they insure against; selling puts has earned it (Carr and Wu 2009; CBOE PutWrite index) | Hedgers buying portfolio insurance | It is a payment for crash risk, and the capital needed is large | CBOE PUT index vs S&P 500 | Yes, roughly (index level) | **No**: a cash-secured SPY put needs about $60,000 of cash |
+| 8 | **0DTE dealer gamma hedging**: dealers hedging same-day options may push prices in a predictable direction during the day (Baltussen et al. 2021) | Dealers, or the traders they hedge against | Needs live options positioning data, intraday execution and speed | Intraday option open interest and greeks | **No**: no free history of options positioning | No (options approval, speed) |
+| 9 | **Intraday momentum**: the first half hour predicts the last half hour (Gao, Han, Li and Zhou 2018), partly from leveraged-ETF rebalancing at the close | Leveraged-ETF rebalancing and late traders who must trade near the close | Capacity limited to the closing period; intraday only | 30-minute bars over many years | **No**: Yahoo keeps only 60 days of 30-minute bars | Maybe, with a broker that trades intraday |
+| 10 | **Index additions**: stocks added to the S&P 500 used to jump as index funds bought them | Index funds buying at the close of the effective day | It has been largely arbitraged away: Greenwood and Sammon (2022), "The Disappearing Index Effect" | Addition dates (have them) plus prices | Yes | Yes, but the research says the effect is mostly gone |
+
+Not on the list on purpose: pairs between SPY, QQQ and IWM. A long-only account can only switch
+between them, and there's no strong published evidence of a structural reason for those ratios
+to mean-revert (QQQ/SPY trended for a decade). Macro-release sector rotation (CPI, FOMC) has
+no free history of release-day sector reactions beyond what #3 covers.
+
+## Run 9 pre-registration: the four edges testable now (#1, #2, #4, #6)
+
+Four new trials (#22-#25; 25 trials in all). Parameters come from the papers, not from data.
+
+### Falsifiable hypotheses
+
+All trade SPY (adjusted for dividends); when out of SPY the money earns the 13-week T-bill
+rate (^IRX). Signals use only the calendar or prices known at the time of the order.
+
+- **#22 Turn of month.** Buy SPY at the close of the last trading day of each month; sell at
+  the close of the 3rd trading day of the next month (days -1 to +3, Lakonishok and Smidt
+  1988; McConnell and Xu 2008). Kill if, in the test window, its Sharpe isn't above SPY's
+  or its max drawdown isn't smaller than SPY's at the same volatility.
+- **#23 Overnight.** Buy SPY at every close, sell at the next open. Kill on the same terms.
+- **#24 Pre-holiday.** Buy SPY at the close two trading days before an NYSE full-day holiday
+  (or before a weekday closure); sell at the close of the last trading day before it, so
+  that one day's return is held. Kill on the same terms.
+- **#25 Gap-down reversion.** When SPY opens at least 1% below the previous close, buy at the
+  open and sell at that day's close. Kill on the same terms.
+
+### Windows and costs (the owner's specification)
+
+- Train 2018-2022, test 2023 to the latest data. No parameter is fitted in the train window;
+  it is a second out-of-sample check. Also reported: 1993-2017 (SPY's history; for #22 and
+  #24 also 1950-2017 on the S&P 500 price index, closes only).
+- Costs: 0.05% per side plus slippage of 0.02% per side at the close and 0.05% at the open.
+- Position size: fixed 100% of the account when in a trade; the benchmark is SPY scaled to the
+  same volatility (SPY plus T-bills) as well as plain SPY. Volatility targeting is not used:
+  with one asset and 4 days a month it would add a tuned parameter without changing Sharpe.
+
+### Pass rule (fixed now)
+
+PASS = in the test window (2023 on): Sharpe above SPY's, and max drawdown smaller than that
+of SPY scaled to the candidate's volatility; and in the train window (2018-2022) Sharpe not
+below SPY's. Reported with every result: Sortino, win rate, number of trades, and a
+multiple-testing check (Sharpe-difference p-value with Bonferroni for 25 trials). Earlier
+runs used a stricter luck bar; this run uses the owner's rule as the gate and reports the
+stricter one alongside. A pass then needs paper trading for at least 60 trades before money
+goes in (the forward test).
+
+### Attacking each idea before it runs (how the backtest could fool us, and the fix)
+
+1. **Look-ahead.** #24 needs to know a holiday is coming: the NYSE publishes its holiday
+   calendar a year ahead, so this is known in advance. #25 uses the open price to decide and
+   fills at that same open: a market-on-open order can't see the open first. Fix: #25 buys
+   at the open plus 0.05% slippage, and the result is also reported filling at the first
+   price after the open is known, approximated by doubling slippage to 0.10%.
+2. **Overfitting.** The windows (days -1 to +3, 1% gap, the day before a holiday) are the
+   papers' own, not tuned here. Fix: report neighbors (turn of month -2 to +3 and -1 to +2;
+   gap 0.5% and 1.5%; two days before holidays) and require the result not to flip sign.
+3. **Survivorship bias.** SPY and the S&P 500 index exist throughout; no stock selection, so
+   this bias does not apply. The index's own membership changes are inside its returns.
+4. **Costs too low for opens.** SPY's opening spread is wider than its closing spread. Fix:
+   0.05% slippage at opens, and break-even cost reported for each candidate.
+5. **Few trades, so luck.** #22 gives about 48 trades in the 4-year test window, #24 about 36.
+   Fix: report the per-trade t-statistic and the long-history results; and a pass still needs
+   60 paper trades before real money.
+6. **Data errors.** Yahoo's early SPY opens (1993-1998) are less reliable. Fix: the gate uses
+   only 2018 on.
