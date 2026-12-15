@@ -1,0 +1,45 @@
+Data: SPY 1998-01-02 to 2026-12-15; VIX days missing after ffill: 0
+
+== history 1998-2019 (not gated) ==
+                                            CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Trades   Win %  Avg trade %  t (trades)  In SPY %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                             7.205  19.110   0.361    0.348  -55.189     NaN     NaN          NaN         NaN       NaN                   NaN           NaN               NaN
+#32 VIX stretch 2 days, hold 60              8.647  17.691   0.451    0.391  -51.406    75.0  69.333        2.336       2.571    80.786               -52.024         0.090             0.138
+#32 VIX stretch 2 days, hold 60 [2x costs]   8.132  17.691   0.424    0.368  -51.678    75.0  68.000        2.193       2.417    80.786               -52.025         0.063             0.223
+#32 VIX stretch 2 days, hold 30              5.362  16.995   0.282    0.220  -55.287   122.0  64.754        1.030       1.876    66.376               -50.413        -0.080             0.785
+#32 VIX stretch 2 days, hold 30 [2x costs]   4.544  16.998   0.236    0.185  -55.972   122.0  64.754        0.889       1.621    66.376               -50.419        -0.125             0.893
+#32 VIX stretch 2 days, hold 90              6.562  18.161   0.337    0.303  -48.793    54.0  62.963        2.658       2.177    87.027               -53.091        -0.024             0.639
+#32 VIX stretch 2 days, hold 90 [2x costs]   6.197  18.163   0.319    0.286  -49.080    54.0  62.963        2.515       2.062    87.027               -53.095        -0.043             0.737
+neighbor: 3 days, hold 60                    6.192  16.972   0.328    0.269  -48.143    68.0  72.059        2.096       2.028    73.453               -50.359        -0.033             0.628
+neighbor: 3 days, hold 60 [2x costs]         5.732  16.975   0.303    0.248  -48.435    68.0  72.059        1.953       1.892    73.453               -50.364        -0.059             0.719
+
+== train 2020-2022 ==
+                                            CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Trades   Win %  Avg trade %  t (trades)  In SPY %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                             7.618  24.990   0.388    0.367  -33.717     NaN     NaN          NaN         NaN       NaN                   NaN           NaN               NaN
+#32 VIX stretch 2 days, hold 60              4.467  22.433   0.273    0.230  -33.717     9.0  77.778        4.358       1.727    79.365               -30.670        -0.115             0.670
+#32 VIX stretch 2 days, hold 60 [2x costs]   3.981  22.429   0.252    0.213  -33.717     9.0  77.778        4.212       1.671    79.365               -30.666        -0.136             0.699
+#32 VIX stretch 2 days, hold 30              4.980  22.491   0.294    0.243  -26.805    18.0  61.111        1.195       0.611    71.032               -30.741        -0.094             0.642
+#32 VIX stretch 2 days, hold 30 [2x costs]   4.103  22.484   0.256    0.212  -26.906    18.0  61.111        1.054       0.539    71.032               -30.732        -0.131             0.695
+#32 VIX stretch 2 days, hold 90              5.407  24.187   0.307    0.281  -33.717     7.0  57.143        4.548       1.369    93.386               -32.770        -0.081             0.710
+#32 VIX stretch 2 days, hold 90 [2x costs]   5.063  24.185   0.293    0.269  -33.717     7.0  57.143        4.402       1.327    93.386               -32.768        -0.095             0.741
+neighbor: 3 days, hold 60                   12.124  23.422   0.573    0.508  -31.531    10.0  80.000        3.995       1.741    85.053               -31.860         0.185             0.183
+neighbor: 3 days, hold 60 [2x costs]        11.575  23.423   0.552    0.489  -31.626    10.0  80.000        3.850       1.680    85.053               -31.861         0.164             0.211
+
+== test 2023 on ==
+                                            CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Trades   Win %  Avg trade %  t (trades)  In SPY %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                            17.516  15.424   0.834    0.818  -18.755     NaN     NaN          NaN         NaN       NaN                   NaN           NaN               NaN
+#32 VIX stretch 2 days, hold 60             15.249  14.341   0.750    0.657  -17.185    14.0  71.429        3.923       2.837    78.730               -17.499        -0.084             0.672
+#32 VIX stretch 2 days, hold 60 [2x costs]  14.697  14.339   0.717    0.627  -17.301    14.0  71.429        3.783       2.742    78.730               -17.497        -0.118             0.732
+#32 VIX stretch 2 days, hold 30             12.593  13.078   0.632    0.506  -22.558    25.0  68.000        1.661       1.585    74.194               -16.016        -0.203             0.766
+#32 VIX stretch 2 days, hold 30 [2x costs]  11.596  13.087   0.563    0.451  -22.778    25.0  68.000        1.522       1.454    74.194               -16.026        -0.271             0.834
+#32 VIX stretch 2 days, hold 90             11.991  14.820   0.537    0.490  -18.064    10.0  90.000        4.496       2.489    85.786               -18.057        -0.297             0.981
+#32 VIX stretch 2 days, hold 90 [2x costs]  11.593  14.823   0.513    0.467  -18.180    10.0  90.000        4.356       2.422    85.786               -18.060        -0.321             0.988
+neighbor: 3 days, hold 60                   13.301  13.980   0.644    0.540  -17.785    13.0  76.923        3.561       2.763    72.581               -17.077        -0.190             0.807
+neighbor: 3 days, hold 60 [2x costs]        12.818  13.984   0.613    0.514  -17.901    13.0  69.231        3.427       2.668    72.581               -17.081        -0.221             0.843
+
+32 SPY after VIX spikes: KILL; test p 0.6715 (multiple-testing bar 0.0016)
+    FAIL  test Sharpe above SPY, hold 30
+    FAIL  test Sharpe above SPY, hold 60
+    FAIL  test Sharpe above SPY, hold 90
+    pass  test MaxDD (hold 60) smaller than SPY at same vol
+    FAIL  train Sharpe (hold 60) not below SPY
+    pass  neighbor (3 days, hold 60) same sign

@@ -4,7 +4,7 @@ Backtests and, later, signal code for a small long-only Robinhood agentic (MCP) 
 The edge is meant to be the strategy; everything else uses standard tools
 (see [docs/RESEARCH.md](docs/RESEARCH.md)).
 
-**Status (2026-12-15): no strategy passes after 31 trials.** Run 1 (plan strategies):
+**Status (2026-12-15): no strategy passes after 32 trials.** Run 1 (plan strategies):
 [backtest/RESULTS.md](backtest/RESULTS.md). Run 2 (published "beat SPY" strategies, including
 leveraged-ETF trend rules): [backtest/RESULTS_run2.md](backtest/RESULTS_run2.md). Runs 4-5
 (S&P 500 stock picking) could not be run: free prices cover too few of the companies that
@@ -21,7 +21,8 @@ all killed ([backtest/RESULTS_run9.md](backtest/RESULTS_run9.md)). Run 10: pre-F
 so far, killed by its neighbor check ([backtest/RESULTS_run12.md](backtest/RESULTS_run12.md)); its free-data-tradable version (run 13)
 is weaker and also killed ([backtest/RESULTS_run13.md](backtest/RESULTS_run13.md)). Run 14: drift after the earnings-day
 price reaction killed ([backtest/RESULTS_run14.md](backtest/RESULTS_run14.md)). Run 15: the same idea in
-small/mid caps killed ([backtest/RESULTS_run15.md](backtest/RESULTS_run15.md)).
+small/mid caps killed ([backtest/RESULTS_run15.md](backtest/RESULTS_run15.md)). Run 16: SPY after VIX
+spikes killed ([backtest/RESULTS_run16.md](backtest/RESULTS_run16.md)).
 With 9 years of out-of-sample data, a real edge would need to beat SPY by roughly 5% a year to
 be told apart from luck; nothing tested comes close once tested on unseen data.
 
