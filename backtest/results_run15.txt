@@ -1,0 +1,42 @@
+rank day 2018-05-31: 2271 companies with market value; universe 1271; cap range $0M-$2,834M
+rank day 2019-05-31: 2390 companies with market value; universe 1390; cap range $0M-$2,687M
+rank day 2020-05-29: 2498 companies with market value; universe 1498; cap range $0M-$2,678M
+rank day 2021-05-28: 2689 companies with market value; universe 1689; cap range $5M-$5,127M
+rank day 2022-05-31: 2930 companies with market value; universe 1930; cap range $0M-$4,527M
+rank day 2023-05-31: 3047 companies with market value; universe 2000; cap range $16M-$3,752M
+rank day 2024-05-31: 3188 companies with market value; universe 2000; cap range $37M-$4,103M
+rank day 2025-05-30: 3320 companies with market value; universe 2000; cap range $49M-$3,894M
+rank day 2026-05-29: 3466 companies with market value; universe 2000; cap range $73M-$4,435M
+107513 earnings 8-Ks of listed companies from mid-2018; in universe at the time: 55989
+Survivorship gap (upper bound): of 5340 companies that filed quarterly EPS in 2020, 2513 (47%) have no current Nasdaq/NYSE listing with Yahoo prices
+
+== train 2020-2022 ==
+                                                   CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                    7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+IWM buy and hold                                    3.014  31.138   0.227    0.217  -41.072                   NaN           NaN               NaN
+31 Small/mid reaction drift, hold 60               14.011  36.490   0.522    0.493  -49.533               -46.293         0.134             0.363
+31 Small/mid reaction drift, hold 60 [0.07%/side]  15.538  36.497   0.559    0.528  -49.350               -46.300         0.171             0.328
+31 Small/mid reaction drift, hold 30                6.904  32.235   0.345    0.332  -43.228               -41.851        -0.043             0.540
+31 Small/mid reaction drift, hold 30 [0.07%/side]   9.387  32.223   0.416    0.401  -43.094               -41.839         0.028             0.474
+31 Small/mid reaction drift, hold 90                8.678  34.384   0.392    0.375  -41.565               -44.125         0.004             0.496
+31 Small/mid reaction drift, hold 90 [0.07%/side]   9.603  34.379   0.417    0.399  -41.481               -44.120         0.029             0.472
+
+== test 2023 on ==
+                                                   CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                   17.516  15.424   0.834    0.818  -18.755                   NaN           NaN               NaN
+IWM buy and hold                                   11.562  20.803   0.415    0.418  -27.503                   NaN           NaN               NaN
+31 Small/mid reaction drift, hold 60               14.244  26.426   0.467    0.486  -33.803               -30.707        -0.367             0.816
+31 Small/mid reaction drift, hold 60 [0.07%/side]  15.856  26.431   0.520    0.542  -33.202               -30.711        -0.314             0.779
+31 Small/mid reaction drift, hold 30               -3.690  25.949  -0.187   -0.192  -33.842               -30.218        -1.022             0.994
+31 Small/mid reaction drift, hold 30 [0.07%/side]  -1.282  25.953  -0.092   -0.095  -32.027               -30.222        -0.927             0.988
+31 Small/mid reaction drift, hold 90               11.480  30.922   0.361    0.372  -33.333               -35.182        -0.473             0.875
+31 Small/mid reaction drift, hold 90 [0.07%/side]  12.501  30.923   0.391    0.402  -32.982               -35.183        -0.444             0.860
+
+Signals / positions entered: {'60': (3740, 618), '60 [0.07%/side]': (3740, 619), '30': (3740, 1046), '30 [0.07%/side]': (3740, 1046), '90': (3740, 410), '90 [0.07%/side]': (3740, 410)}
+
+31 Small/mid earnings-reaction drift: KILL; test p 0.8158 (multiple-testing bar 0.0016)
+    FAIL  test Sharpe above SPY, hold 30
+    FAIL  test Sharpe above SPY, hold 60
+    FAIL  test Sharpe above SPY, hold 90
+    FAIL  test MaxDD (hold 60) smaller than SPY at same vol
+    pass  train Sharpe (hold 60) not below SPY

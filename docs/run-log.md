@@ -19,6 +19,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 12 (trial 28) | 2026-12-15 | edges/run12.py, edges/sec_8k.py | SEC XBRL EPS + 8-K item 2.02 dates; run 4 prices; S&P 500 members 2020 on (93.8% linked) | large-cap earnings drift (docs/EDGES.md run 12) | Killed by the neighbor check (hold 30 trails SPY); main rule beat SPY in the test window (Sharpe 1.10 vs 0.85, worst loss -9% vs -19%) but p = 0.25. See backtest/RESULTS_run12.md |
 | 13 (trial 29) | 2026-12-15 | edges/run12.py --at-10q | as run 12 | earnings drift entered when the 10-Q is filed (the version free data can trade) | Killed: trails SPY in 2020-2022, neighbor trails in 2023 on. See backtest/RESULTS_run13.md |
 | 14 (trial 30) | 2026-12-15 | edges/run14.py | SEC 8-K item 2.02 dates, run 4 prices | drift after the earnings-day price reaction (docs/EDGES.md run 14) | Killed: trails SPY in both windows. See backtest/RESULTS_run14.md |
+| 15 (trial 31) | 2026-12-15 | edges/run15.py | Yahoo small/mid prices, SEC shares and 8-K item 2.02 dates | small/mid-cap earnings-reaction drift (docs/EDGES.md run 15) | Killed: trails SPY after 2023 at all three holds. See backtest/RESULTS_run15.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

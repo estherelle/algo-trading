@@ -67,8 +67,8 @@ def entries(ev, A, R, V, iwm, U, hold):
     idx = A.index
     dvol = (R * V).rolling(20, min_periods=15).mean()
     col = {t: i for i, t in enumerate(A.columns)}
-    Av, Rv, Dv = A.values, R.values, dvol.values
-    out, hist = [], []
+    Av, Rv, Dv, Iv = A.values, R.values, dvol.values, iwm.values
+    cand = []  # (day, ticker, reaction) in date order
     for r in ev.itertuples():
         i = idx.searchsorted(r.date)
         lo, hi = i - 1, i + 1 if (i < len(idx) and idx[i] == r.date) else i
@@ -80,11 +80,18 @@ def entries(ev, A, R, V, iwm, U, hold):
         p0, p1 = Av[lo, j], Av[hi, j]
         if not (np.isfinite(p0) and np.isfinite(p1)) or not (Rv[hi, j] >= 3 and Dv[hi, j] >= 1e6):
             continue
-        react = p1 / p0 - iwm.iloc[hi] / iwm.iloc[lo]
-        window = [s for k, s in hist if d - pd.Timedelta(days=365) <= k < d]
-        if len(window) >= 50 and react > np.quantile(window, 0.9):
-            out.append((d, r.ticker, hold))
-        hist.append((d, react))
+        cand.append((d, r.ticker, p1 / p0 - Iv[hi] / Iv[lo]))
+    # same rule as before (window = earlier reactions with d - 365 days <= day < d), via sorted lookup
+    ds = np.array([c[0] for c in cand], dtype="datetime64[ns]")
+    rs = np.array([c[2] for c in cand])
+    assert (np.diff(ds.astype("int64")) >= 0).all()
+    year = np.timedelta64(365, "D")
+    out = []
+    for n, (d, t, react) in enumerate(cand):
+        dn = ds[n]
+        a, z = np.searchsorted(ds[:n], dn - year, "left"), np.searchsorted(ds[:n], dn, "left")
+        if z - a >= 50 and react > np.quantile(rs[a:z], 0.9):
+            out.append((d, t, hold))
     return out
 
 
