@@ -82,7 +82,8 @@ It is tradable in a cash account (SPY and a T-bill ETF; VIX and VIX3M are publis
 result in this project. From 2023 on: 16.7% a year, Sharpe 0.92 vs SPY 0.85, worst loss -13.9% vs
 -18.8%. It also beat SPY in 2020-2022 (0.46 vs 0.39). But both neighbor thresholds trailed SPY, it
 trailed SPY in 2013-2019 (0.75 vs 0.96), p 0.43, and it was chosen after seeing its parts' results.
-Tradable with a quarterly 13F rebuild plus a daily VIX check. It needs a forward record first.
+Tradable with a quarterly 13F rebuild plus a daily VIX check. It needs a forward record first: paper
+ledger since 2026-12-16 (forward/bestideas_paper.py, forward/BESTIDEAS_STATUS.md), gate 252 trading days.
 
 **#85 SPHQ + VIX filter (killed).**
 

@@ -1313,3 +1313,11 @@ paper ledger with a closed-trade or time gate before any live use.
 **Update after trial #85:** 13F best ideas with the VIX filter (#84) passed the test Sharpe, test
 drawdown and train checks but failed the neighbor check (it passes Rule B). SPHQ with the VIX filter
 (#85) was killed (backtest/RESULTS_run61.md).
+
+**Forward ledger for #84 (2026-12-16).** As with #35's Rule B pass, #84 gets a paper ledger:
+forward/bestideas_paper.py, run by the daily scheduled task through forward/pead_paper.py.
+- Holdings are rebuilt from each new quarterly 13F data set for current S&P 500 members. SEC
+  publishes the data sets 2-6 weeks after the backtest's day-46 formation, a disclosed lag.
+- The basket is held on days after VIX / VIX3M closed below 1, BIL otherwise.
+- Gate: 252 trading days. Then Sharpe above SPY's and a smaller worst loss than SPY's at the same
+  volatility. Nothing is traded before that, and only by the owner.
