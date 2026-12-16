@@ -1212,3 +1212,33 @@ market.
 
 **Update after trial #78:** VIX term-structure timing (#77, failed only the test Sharpe, 0.83 vs 0.85)
 and aggregate insider buying (#78) were killed (backtest/RESULTS_run54.md).
+
+## Runs 56-57 pre-registration (trials #79-#80), before running
+
+**Run 56, FOMC cycle (#79).** Cieslak, Morse and Vissing-Jorgensen (2019, "Stock returns over the FOMC
+cycle", JF): since 1994 the US equity premium has been earned almost entirely in even weeks of the
+FOMC cycle (weeks 0, 2, 4 and 6 after each scheduled meeting). They tie this to systematic informal
+Fed communication. Who loses: no clear loser (a risk or information story). Not tested before: run
+10 (#26) tested only the day before announcements.
+- **Cycle:** day 0 is each scheduled announcement day (run 10's dates). Even weeks are trading days
+  -1 to 3, 9 to 13, 19 to 23 and 29 to 33 counted from the latest meeting (day -1 is the day before
+  the next meeting).
+- **Rule:** hold SPY on even-week days, T-bills on others. 0.07% per side per switch.
+- **Neighbors (gate):** the same windows shifted one trading day earlier, and one day later.
+- **Pass rule:** the owner's full rule; 1994-2019 reported, not gated. p against 0.05/80.
+- **Known before running:** about half the days are held, with some 30 switches a year (about 4% a
+  year in costs).
+
+**Run 57, aggregate short interest (#80).** Rapach, Ringgenberg and Zhou (2016, "Short interest and
+aggregate stock returns", JFE): high aggregate short interest predicts low market returns, the
+strongest predictor in their study. Who loses: investors trading against informed short sellers.
+Not tested before: run 30 (#49-#50) used short interest to pick stocks.
+- **Index:** at each FINRA settlement date (twice a month, from 2018), the equal-weighted mean of
+  log(short interest / shares outstanding) across point-in-time S&P 500 members (shares from SEC
+  filings, data/sec/shares.csv, latest filed within 400 days).
+- **Rule:** hold SPY until the next settlement date when the index is at or below its mean over the
+  previous 12 months; T-bills otherwise. The signal is used from the first close after the
+  settlement date plus 8 trading days (FINRA publishes about 7 business days later). 0.07% per side
+  per switch.
+- **Neighbors (gate):** 6-month and 24-month means. **Pass rule:** the owner's full rule; p against
+  0.05/80.
