@@ -1,0 +1,60 @@
+############################## run 52: weekly reversal, S&P 500 (#75) ##############################
+
+== 75 weekly reversal: history 2003-2019 (not gated) ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       10.076  17.888   0.555    0.526  -55.189                   NaN           NaN               NaN
+#75 50 biggest losers  14.572  27.362   0.587    0.590  -66.886               -73.357         0.031             0.397
+neighbor 25            17.178  31.456   0.619    0.639  -64.792               -79.100         0.064             0.328
+neighbor 100           12.502  24.138   0.556    0.544  -65.643               -67.991         0.001             0.497
+
+== 75 weekly reversal: train 2020-2022 ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold        7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#75 50 biggest losers   8.981  39.416   0.398    0.394  -59.680               -49.205         0.010             0.488
+neighbor 25             4.715  44.038   0.312    0.306  -66.383               -53.574        -0.076             0.583
+neighbor 100           12.868  35.634   0.497    0.491  -53.309               -45.418         0.109             0.351
+
+== 75 weekly reversal: test 2023 on ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#75 50 biggest losers  12.330  23.093   0.425    0.429  -25.805               -27.237        -0.426             0.897
+neighbor 25            15.850  25.758   0.526    0.536  -26.220               -30.021        -0.325             0.813
+neighbor 100            9.746  19.956   0.342    0.347  -23.825               -23.853        -0.509             0.948
+
+75 weekly reversal: KILL; test p 0.8970 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor 25 same sign
+    pass  neighbor 100 same sign
+
+############################## run 53: country momentum (#76) ##############################
+first formation 1997-05-30; months held since 2020: EWT 35, EWW 25, EWY 23, SPY 22, EWO 21, EWP 18, EWI 13, EWN 13, EWZ 13, EWC 11
+
+== 76 country momentum: history 1998-2019 (not gated) ==
+                             CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              7.542  19.091   0.377    0.362  -55.189                   NaN           NaN               NaN
+#76 12-1 months, top 3        6.203  24.452   0.291    0.276  -67.576               -65.739        -0.086             0.715
+neighbor 6-1 months, top 3    7.445  24.718   0.338    0.324  -66.825               -66.206        -0.039             0.601
+neighbor 12-1 months, top 5   6.432  22.940   0.304    0.287  -65.512               -62.983        -0.073             0.702
+
+== 76 country momentum: train 2020-2022 ==
+                             CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#76 12-1 months, top 3        4.738  24.039   0.281    0.264  -30.378               -32.595        -0.107             0.638
+neighbor 6-1 months, top 3    0.937  25.444   0.134    0.123  -36.786               -34.249        -0.253             0.768
+neighbor 12-1 months, top 5   2.825  23.627   0.204    0.186  -32.376               -32.104        -0.184             0.752
+
+== 76 country momentum: test 2023 on ==
+                             CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold             17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#76 12-1 months, top 3       15.386  24.174   0.529    0.507  -29.693               -28.376        -0.323             0.791
+neighbor 6-1 months, top 3   20.411  24.434   0.700    0.664  -30.147               -28.648        -0.151             0.648
+neighbor 12-1 months, top 5  14.639  20.598   0.550    0.524  -24.795               -24.555        -0.301             0.798
+
+76 country momentum: KILL; test p 0.7907 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor 6-1 months, top 3 same sign
+    pass  neighbor 12-1 months, top 5 same sign

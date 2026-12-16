@@ -1180,3 +1180,6 @@ before: #45-#48 used a two-asset dual momentum (SPY vs EFA), not a cross-section
   weight for the next month. 0.07% per side on turnover. Traded at the month-end close.
 - **Neighbors (gate):** 6-month-minus-1 lookback; top 5. **Pass rule:** the owner's full rule; 1998-2019
   reported, not gated. p against 0.05/76.
+
+**Update after trial #76:** weekly reversal (#75) and country momentum (#76) were killed
+(backtest/RESULTS_run52.md).

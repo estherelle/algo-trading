@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #74)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #76)
 
-**No strategy has passed the owner's full rule in 74 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 76 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -64,6 +64,8 @@ but with a deeper drawdown, and it trailed SPY in 2020-2022 and in 2007-2019.
 
 **#72-#74 (killed):** dividend initiations (test Sharpe 0.28), post-split drift (0.51) and SPY in
 option-expiration week (-0.25).
+
+**#75-#76 (killed):** weekly reversal in S&P 500 stocks (test Sharpe 0.43) and country momentum (0.53).
 
 ## Data sources that would open genuinely new trials (none bought)
 
