@@ -1156,3 +1156,27 @@ p against 0.05/74.
 
 **Update after trial #74:** dividend initiations (#72), post-split drift (#73) and option-expiration
 week (#74) were killed (backtest/RESULTS_run49.md, RESULTS_run50.md, RESULTS_run51.md).
+
+## Runs 52-53 pre-registration (trials #75-#76), before running
+
+**Run 52, weekly reversal in S&P 500 stocks (#75).** Jegadeesh (1990) and Lehmann (1990): last week's
+losers beat last week's winners next week. Nagel (2012, "Evaporating liquidity"): the reversal is
+pay for providing liquidity, largest when markets are stressed. Who loses: traders who demand
+immediacy. Not tested before (runs 9 and 17 tested gap reversals in SPY itself, not across stocks).
+Rule: at each Friday close, buy the 50 point-in-time S&P 500 members with the lowest return over
+the past 5 trading days; hold one week, equal weight. 0.07% per side on turnover. Run 47's data
+rules apply (gap cut, delisting rule). Neighbors (gate): 25 and 100 stocks. Pass rule: the owner's
+full rule; 2003-2019 reported, not gated. p against 0.05/76. Known before running: weekly turnover
+near 100% costs about 7% a year at 0.07% per side.
+
+**Run 53, country momentum (#76).** Asness, Moskowitz and Pedersen (2013, "Value and momentum
+everywhere"): country equity indexes with high past 12-month returns (skipping the last month) beat
+those with low returns. Who loses: investors who underreact to country-level news. Not tested
+before: #45-#48 used a two-asset dual momentum (SPY vs EFA), not a cross-section of countries.
+- **Universe:** SPY plus iShares country ETFs, each once it has 13 months of prices: EWA, EWC, EWD,
+  EWG, EWH, EWI, EWJ, EWK, EWL, EWM, EWN, EWO, EWP, EWQ, EWS, EWU, EWW (1996), EWY, EWZ, EWT (2000),
+  EZA (2003). Yahoo adjusted closes.
+- **Rule:** at each month end, rank by total return from 12 months to 1 month ago; hold the top 3 equal
+  weight for the next month. 0.07% per side on turnover. Traded at the month-end close.
+- **Neighbors (gate):** 6-month-minus-1 lookback; top 5. **Pass rule:** the owner's full rule; 1998-2019
+  reported, not gated. p against 0.05/76.
