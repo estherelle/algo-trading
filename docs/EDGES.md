@@ -918,3 +918,18 @@ may be weak in large stocks that are always visible. Not tested before in this p
 - **Known before running:** the paper's effect is largest in small stocks. Volume shocks often
   come with earnings news, so this overlaps with run 14's earnings-reaction drift (#30, killed).
   Shares outstanding change over time but slowly, so share volume is used without scaling.
+
+## Search status (2026-12-16, after trial #63)
+
+The owner's third plan is complete, and three more free-data families with published evidence
+were tested: the dividend month premium (#61), industry momentum with sector ETFs (#62) and the
+high-volume return premium (#63). All were killed. The pattern is the same as before: most beat
+or matched SPY in 2020-2022 and trailed it from 2023 on.
+
+Free ideas not yet tested, and why:
+- 13F "best ideas" (Cohen, Polk and Silli 2010): SEC Form 13F data sets are free from 2013, but
+  holdings come by CUSIP with no ticker. The CUSIP-to-ticker mapping would be built by name
+  matching, which is error-prone. It is a large build.
+- Industry return seasonality (Heston and Sadka 2008; Keloharju, Linnainmaa and Nyberg 2016): needs
+  10-20 years of same-calendar-month history per sector. The sector ETFs start in 1998-2018, so the
+  signal would come from French industries that do not map cleanly onto the ETFs.
