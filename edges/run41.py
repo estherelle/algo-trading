@@ -21,7 +21,7 @@ MAIN = "#64 best idea, weighted by managers"
 
 def load_rows():
     """One file at a time (memory): each quarter's timely filings sit in a single file."""
-    for f in sorted(glob.glob(os.path.join(ff.OUT, "rows_*.csv.gz"))):
+    for f in sorted(f for f in glob.glob(os.path.join(ff.OUT, "rows_*.csv.gz")) if "rows_sm_" not in f):
         df = pd.read_csv(f, usecols=["period", "acc", "cusip", "name", "title", "value", "shares"],
                          dtype={"cusip": str, "acc": str, "name": str, "title": str}, parse_dates=["period"])
         yield df.drop_duplicates(["acc", "cusip", "value", "shares"])
@@ -120,6 +120,8 @@ def main():
                 r.loc[rr.index] = rr.values
             prev = wt
         rets[k] = r
+    if os.environ.get("RUN41_SAVE"):                       # run 61: cache the daily returns
+        pd.DataFrame(rets).to_csv(os.environ["RUN41_SAVE"])
     pd.set_option("display.width", 250)
     v = {}
     for wname, (a, z) in {"history mid-2013 to 2019 (not gated)": HIST, "train 2020-2022": TRAIN,

@@ -1,0 +1,64 @@
+
+############################## #84 13F best ideas + VIX filter ##############################
+
+== 84 13F best ideas + VIX filter: history 2013-2019 (not gated) ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       13.170  12.924   0.958    0.899  -19.349                   NaN           NaN               NaN
+#84 VIX/VIX3M below 1   8.887  11.149   0.746    0.689  -17.015               -16.808        -0.213             0.818
+neighbor below 0.95     6.374   9.509   0.611    0.537  -14.449               -14.404        -0.348             0.872
+neighbor below 1.05    11.754  12.126   0.909    0.835  -17.575               -18.214        -0.049             0.608
+
+== 84 13F best ideas + VIX filter: train 2020-2022 ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold        7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#84 VIX/VIX3M below 1   7.987  19.088   0.457    0.423  -28.783               -26.546         0.069             0.438
+neighbor below 0.95     5.464  16.601   0.356    0.306  -27.645               -23.374        -0.032             0.525
+neighbor below 1.05    12.850  20.615   0.651    0.623  -23.543               -28.448         0.263             0.253
+
+== 84 13F best ideas + VIX filter: test 2023 on ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       17.823  15.425   0.851    0.835  -18.755                   NaN           NaN               NaN
+#84 VIX/VIX3M below 1  16.678  12.902   0.915    0.879  -13.867               -15.807         0.064             0.426
+neighbor below 0.95    13.278  11.844   0.736    0.671  -14.956               -14.546        -0.116             0.617
+neighbor below 1.05    15.647  14.136   0.784    0.742  -17.606               -17.259        -0.067             0.594
+
+84 13F best ideas + VIX filter: KILL; test p 0.4258 (multiple-testing bar 0.0006)
+    pass  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    FAIL  neighbor below 0.95 same sign
+    FAIL  neighbor below 1.05 same sign
+    unfiltered base, train: Sharpe 0.424, MaxDD -33.2%
+    unfiltered base, test: Sharpe 0.911, MaxDD -20.8%
+
+############################## #85 SPHQ + VIX filter ##############################
+
+== 85 SPHQ + VIX filter: history 2006-2019 (not gated) ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold        9.575  19.015   0.523    0.494  -55.189                   NaN           NaN               NaN
+#85 VIX/VIX3M below 1   7.489  13.523   0.527    0.481  -29.720               -41.936         0.004             0.493
+neighbor below 0.95     6.920  10.908   0.576    0.493  -18.675               -34.707         0.053             0.424
+neighbor below 1.05     8.935  15.434   0.567    0.519  -44.889               -46.839         0.044             0.418
+
+== 85 SPHQ + VIX filter: train 2020-2022 ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold        7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#85 VIX/VIX3M below 1   5.775  17.886   0.360    0.330  -30.427               -25.023        -0.028             0.525
+neighbor below 0.95     3.976  15.542   0.278    0.238  -27.422               -21.997        -0.110             0.585
+neighbor below 1.05     9.208  19.586   0.508    0.480  -25.042               -27.170         0.120             0.383
+
+== 85 SPHQ + VIX filter: test 2023 on ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       17.823  15.425   0.851    0.835  -18.755                   NaN           NaN               NaN
+#85 VIX/VIX3M below 1  14.215  12.642   0.762    0.744  -15.846               -15.498        -0.089             0.593
+neighbor below 0.95    10.432  11.488   0.533    0.492  -17.590               -14.118        -0.318             0.774
+neighbor below 1.05    15.092  13.483   0.779    0.767  -14.845               -16.492        -0.072             0.586
+
+85 SPHQ + VIX filter: KILL; test p 0.5931 (multiple-testing bar 0.0006)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor below 0.95 same sign
+    pass  neighbor below 1.05 same sign
+    unfiltered base, train: Sharpe 0.397, MaxDD -31.6%
+    unfiltered base, test: Sharpe 0.883, MaxDD -16.6%

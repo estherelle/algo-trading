@@ -1309,3 +1309,7 @@ paper ledger with a closed-trade or time gate before any live use.
 - **Neighbors (gate), both:** thresholds 0.95 and 1.05.
 - **Pass rule, both:** the owner's full rule (train 2020-2022, test 2023 on); history reported, not
   gated. p against 0.05/85.
+
+**Update after trial #85:** 13F best ideas with the VIX filter (#84) passed the test Sharpe, test
+drawdown and train checks but failed the neighbor check (it passes Rule B). SPHQ with the VIX filter
+(#85) was killed (backtest/RESULTS_run61.md).

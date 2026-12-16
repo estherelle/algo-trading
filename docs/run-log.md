@@ -65,6 +65,8 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 58 (trial 81) | 2026-12-16 | edges/run58.py | run 15 prices and SEC shares (proxy ranks) | Russell 1000-to-2000 movers, July-December hold (docs/EDGES.md run 58) | Killed: test Sharpe -0.09 vs 0.85; train 0.35 vs 0.39. See backtest/RESULTS_run58.md |
 | 59 (trial 82) | 2026-12-16 | edges/run59.py | Yahoo SPY, SH, ^IRX | SPY or SH (inverse ETF) by 12-month trend (docs/EDGES.md runs 59-60) | Killed: test Sharpe 0.39 vs 0.85; train 0.07 vs 0.39. See backtest/RESULTS_run59.md |
 | 60 (trial 83) | 2026-12-16 | edges/run59.py | Yahoo SVXY, ^VIX, ^VIX3M, SPY, ^IRX | SVXY when VIX/VIX3M below 1, T-bills otherwise (docs/EDGES.md runs 59-60) | Killed: test Sharpe 0.45 vs 0.85 at 29% volatility. See backtest/RESULTS_run59.md |
+| 61 (trial 84) | 2026-12-16 | edges/run61.py (run41.py RUN41_SAVE cache; file-pattern fix) | run 41 daily returns; Yahoo ^VIX, ^VIX3M, ^IRX, SPY | 13F best ideas held only when VIX/VIX3M below 1 (near-miss combination, disclosed; docs/EDGES.md runs 61-62) | Killed on neighbors (0.74, 0.78); passed test Sharpe 0.92 vs 0.85, test drawdown and train; passes Rule B. See backtest/RESULTS_run61.md |
+| 62 (trial 85) | 2026-12-16 | edges/run61.py | Yahoo SPHQ, ^VIX, ^VIX3M, ^IRX, SPY | SPHQ held only when VIX/VIX3M below 1 (near-miss combination, disclosed) | Killed: test Sharpe 0.76 vs 0.85; train 0.36 vs 0.39. See backtest/RESULTS_run61.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

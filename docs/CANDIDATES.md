@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #83)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #85)
 
-**No strategy has passed the owner's full rule in 83 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 85 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -77,6 +77,14 @@ It is tradable in a cash account (SPY and a T-bill ETF; VIX and VIX3M are publis
 **#79-#80 (killed):** the FOMC cycle (test Sharpe 0.09) and aggregate short interest (-0.05).
 
 **#81 Russell 1000-to-2000 movers (killed):** test Sharpe -0.09.
+
+**#84 13F best ideas + VIX term-structure filter (killed on neighbors; passes Rule B):** the closest
+result in this project. From 2023 on: 16.7% a year, Sharpe 0.92 vs SPY 0.85, worst loss -13.9% vs
+-18.8%. It also beat SPY in 2020-2022 (0.46 vs 0.39). But both neighbor thresholds trailed SPY, it
+trailed SPY in 2013-2019 (0.75 vs 0.96), p 0.43, and it was chosen after seeing its parts' results.
+Tradable with a quarterly 13F rebuild plus a daily VIX check. It needs a forward record first.
+
+**#85 SPHQ + VIX filter (killed).**
 
 **#82-#83 (killed):** trend with an inverse ETF (test Sharpe 0.39) and short volatility via SVXY (0.45, at 29% volatility).
 
