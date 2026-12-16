@@ -1122,3 +1122,34 @@ The first run's numbers are kept in backtest/results_run47_v1.txt, for the recor
 
 **Update after trial #71:** S&P 500 deletions (#70) and the spin-off ETF (#71) were killed
 (backtest/RESULTS_run47.md).
+
+## Runs 49-51 pre-registration (trials #72-#74), before running or downloading split dates
+
+**Run 49, dividend initiations (#72).** Michaely, Thaler and Womack (1995, "Price reactions to dividend
+initiations and omissions"): firms that start paying dividends beat the market by about 7% over the
+next year. Who loses: investors who underreact to the signal management gives. Not tested before.
+- **Events:** an ex-dividend day (adjusted/raw close step of 0.02% to 15%, as in run 38) with none
+  in the previous 730 calendar days and at least 730 days of prices before it. Universe: S&P 500
+  members (run 4 prices, from 2002) and run 15's small/mid universe (prices from 2018, so events
+  only from 2020) on the event day.
+- **Entry:** close of the first trading day after the ex-date. **Hold** 12 months. Equal weight over
+  open positions, rebalanced only at entries and exits, T-bills when none are open. Run 47's data
+  rules apply: series cut at gaps over 20 trading days, run 4's delisting rule, and a price of
+  zero or less is a total loss. Costs 0.25% per side.
+- **Neighbors (gate):** 6-month and 24-month holds. **Pass rule:** the owner's full rule; p against
+  0.05/74.
+
+**Run 50, post-split drift (#73).** Ikenberry, Rankine and Stice (1996) and Desai and Jain (1997):
+stocks that split beat the market by about 7% in the following year. Not tested before.
+- **Events:** forward splits of at least 5-for-4 (ratio ≥ 1.25), ex-dates from Yahoo's chart API
+  split events (new download for run 4's Yahoo tickers and run 15's tickers; cached in
+  data/splits/), plus Tiingo's splitFactor for cached Tiingo names. Same universes as run 49.
+- **Entry, hold, weights, data rules, costs, neighbors and pass rule:** as run 49.
+
+**Run 51, option-expiration week (#74).** Stivers and Sun (2013): optionable stocks earn higher returns
+during the week options expire (the week ending on the third Friday), from hedge rebalancing by
+option market makers. Rule: hold SPY from the close of the Friday before expiration week to the
+close of expiration Friday (or Thursday when Friday is a holiday); T-bills otherwise. 0.07% per side.
+Neighbors (gate): Monday to Thursday of expiration week; expiration week plus the following week.
+Long history (reported, not gated): ^GSPC with T-bills, 1990-2019. Pass rule: the owner's full rule;
+p against 0.05/74.
