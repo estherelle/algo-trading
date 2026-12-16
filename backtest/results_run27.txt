@@ -1,0 +1,50 @@
+rank day 2018-05-31: 2271 companies with market value; universe 1271; cap range $0M-$2,834M
+rank day 2019-05-31: 2390 companies with market value; universe 1390; cap range $0M-$2,687M
+rank day 2020-05-29: 2498 companies with market value; universe 1498; cap range $0M-$2,678M
+rank day 2021-05-28: 2689 companies with market value; universe 1689; cap range $5M-$5,127M
+rank day 2022-05-31: 2930 companies with market value; universe 1930; cap range $0M-$4,527M
+rank day 2023-05-31: 3047 companies with market value; universe 2000; cap range $16M-$3,752M
+rank day 2024-05-31: 3188 companies with market value; universe 2000; cap range $37M-$4,103M
+rank day 2025-05-30: 3320 companies with market value; universe 2000; cap range $49M-$3,894M
+rank day 2026-05-29: 3466 companies with market value; universe 2000; cap range $73M-$4,435M
+17907 cluster signals, all companies; 2250 in the small/mid universe from mid-2018; per year {2018: 122, 2019: 223, 2020: 321, 2021: 244, 2022: 313, 2023: 312, 2024: 270, 2025: 353, 2026: 92}
+
+== 2019 (not gated) ==
+                                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                     31.224  12.511   2.072    1.911   -6.618                   NaN           NaN               NaN
+IWM buy and hold                                     25.390  16.026   1.365    1.306   -9.551                   NaN           NaN               NaN
+43 Small/mid insider clusters, hold 60                3.786  17.322   0.183    0.180  -14.561                -9.164        -1.889             0.983
+43 Small/mid insider clusters, hold 60 [0.07%/side]   5.061  17.325   0.254    0.250  -14.015                -9.166        -1.819             0.980
+43 Small/mid insider clusters, hold 30               10.927  15.221   0.623    0.666  -13.414                -8.056        -1.449             0.941
+43 Small/mid insider clusters, hold 30 [0.07%/side]  13.171  15.211   0.755    0.813  -12.706                -8.051        -1.317             0.923
+43 Small/mid insider clusters, hold 90                4.277  17.526   0.210    0.213  -14.198                -9.272        -1.862             0.978
+43 Small/mid insider clusters, hold 90 [0.07%/side]   5.158  17.532   0.258    0.261  -14.174                -9.275        -1.814             0.975
+
+== train 2020-2022 ==
+                                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                      7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+IWM buy and hold                                      3.014  31.138   0.227    0.217  -41.072                   NaN           NaN               NaN
+43 Small/mid insider clusters, hold 60                5.001  34.691   0.293    0.288  -45.691               -44.445        -0.095             0.592
+43 Small/mid insider clusters, hold 60 [0.07%/side]   6.465  34.700   0.333    0.327  -45.662               -44.454        -0.055             0.553
+43 Small/mid insider clusters, hold 30               -4.480  33.736   0.012    0.012  -50.521               -43.446        -0.376             0.807
+43 Small/mid insider clusters, hold 30 [0.07%/side]  -2.066  33.740   0.086    0.084  -50.441               -43.451        -0.302             0.757
+43 Small/mid insider clusters, hold 90                7.794  35.964   0.367    0.375  -42.982               -45.757        -0.021             0.520
+43 Small/mid insider clusters, hold 90 [0.07%/side]   8.739  35.951   0.391    0.400  -42.918               -45.744         0.004             0.497
+
+== test 2023 on ==
+                                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                     17.639  15.418   0.841    0.825  -18.755                   NaN           NaN               NaN
+IWM buy and hold                                     11.655  20.785   0.420    0.423  -27.503                   NaN           NaN               NaN
+43 Small/mid insider clusters, hold 60                2.707  21.966   0.028    0.030  -29.968               -26.046        -0.813             0.957
+43 Small/mid insider clusters, hold 60 [0.07%/side]   3.907  21.975   0.081    0.086  -29.736               -26.055        -0.760             0.946
+43 Small/mid insider clusters, hold 30               10.262  21.871   0.351    0.378  -24.983               -25.944        -0.490             0.848
+43 Small/mid insider clusters, hold 30 [0.07%/side]  12.685  21.873   0.451    0.488  -24.544               -25.946        -0.391             0.794
+43 Small/mid insider clusters, hold 90               11.998  23.652   0.408    0.444  -31.484               -27.840        -0.434             0.824
+43 Small/mid insider clusters, hold 90 [0.07%/side]  12.910  23.655   0.442    0.482  -31.282               -27.842        -0.400             0.804
+
+43 Small/mid insider clusters: KILL; test p 0.9570 (multiple-testing bar 0.0012)
+    FAIL  test Sharpe above SPY, hold 30
+    FAIL  test Sharpe above SPY, hold 60
+    FAIL  test Sharpe above SPY, hold 90
+    FAIL  test MaxDD (hold 60) smaller than SPY at same vol
+    FAIL  train Sharpe (hold 60) not below SPY
