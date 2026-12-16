@@ -964,3 +964,23 @@ no holdings were processed.
 - **Known before running:** later studies find the best-ideas premium smaller after 2005 and
   concentrated in smaller, less liquid stocks. This run sees only S&P 500 stocks, and the ticker
   map links about 615 of the 848 tickers in the index since 2010.
+
+**Run 41 amendment 1 (mapping fix, before any returns were computed).** A mapping check on the
+2022 Q4 holdings matched 91% of holdings value. Danaher, Comcast, GE, 3M, Booking and Visa were
+rejected for two reasons:
+- Yahoo's closes are adjusted for later spin-offs and for splits outside the list (Booking's
+  25-for-1), so the price check failed correct matches.
+- Some current members are missing from data/sec/companies.csv.
+
+The fix:
+- Names from Wikipedia's current S&P 500 list (data/sp500/sp500_current.csv) are added.
+- A holding whose full normalized name matches a member's name exactly is accepted without the
+  price check. If the company has more than one listed class, the class whose price is closest
+  is chosen.
+- The price check still applies to prefix (first-two-word) matches.
+- Rows whose class title marks preferred stock, warrants, rights, notes or units are dropped.
+- (Also amendment 1, before any returns.) State tags in SEC names ("/NY/", "/DE/") are stripped.
+- A holding counts as an exact match if any of the issuer names filers used for that CUSIP matches
+  exactly, not only the most common spelling.
+- The 13F files are filtered again with the added names (Visa, Corning, Tyson and Constellation
+  Brands had been dropped at the download step).
