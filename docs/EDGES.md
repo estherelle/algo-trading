@@ -1291,3 +1291,21 @@ February 5, 2018). p against 0.05/83.
 
 **Update after trial #83:** trend with an inverse ETF (#82) and short volatility via SVXY (#83) were
 killed (backtest/RESULTS_run59.md).
+
+## Runs 61-62 pre-registration (trials #84-#85): near-miss combinations, before running
+
+As in trial #55 (the owner's second plan), two near-misses are combined with fixed settings.
+**Disclosed:** both combinations were chosen after seeing the parts' results. #64 failed only the
+drawdown and equal-weight-neighbor checks. #77 failed only the test Sharpe, and it cuts drawdowns.
+That makes these selections on seen results, so even a pass is provisional and needs a forward
+paper ledger with a closed-trade or time gate before any live use.
+
+- **Run 61 (#84): 13F best ideas with the VIX term-structure filter.** Hold run 41's portfolio
+  (#64, best idea weighted by managers, unchanged) on days after VIX / VIX3M closed below 1;
+  T-bills otherwise. 0.07% per side per switch, on top of run 41's costs.
+- **Run 62 (#85): quality ETF with the VIX term-structure filter.** Hold SPHQ (Invesco S&P 500
+  Quality, the tradable form of #53 used in the near-miss ledger) on days after VIX / VIX3M closed
+  below 1; T-bills otherwise. 0.07% per side per switch.
+- **Neighbors (gate), both:** thresholds 0.95 and 1.05.
+- **Pass rule, both:** the owner's full rule (train 2020-2022, test 2023 on); history reported, not
+  gated. p against 0.05/85.
