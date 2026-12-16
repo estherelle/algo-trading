@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #56)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #60)
 
-**No strategy has passed the owner's full rule in 56 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 60 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -21,6 +21,19 @@ tilts that behave almost like the market and have fallen just short of SPY since
 mega-caps led. The most explosive one (5) has the shortest record and fails 2020-2022. The forward
 ledgers are the honest next test. No trade is suggested from any of them before its closed-trade
 or time gate.
+
+**Owner's third plan (trials #57-#60), all killed, none added above:**
+
+| Trial | Idea | 2020-2022 Sharpe (SPY 0.39) | 2023 on Sharpe (SPY 0.85) |
+|---|---|---|---|
+| #57 | Microcap earnings drift (below NYSE 20th percentile, 0.75% per side) | 0.47 | 0.35 |
+| #58 | SPY only when the credit spread is at or below its 1-year average | 0.38 | 0.57 |
+| #59 | SPY only when the 10y-3m yield curve is positive | 0.56 | 0.25 |
+| #60 | Lazy Prices: S&P 500 stocks whose 10-K changed least (top quintile) | 0.48 | 0.57 |
+
+All four beat or matched SPY in 2020-2022 and then trailed it from 2023 on, the same pattern as
+ranks 1-4 and 7-8. Phase 4a (calendar effects) and 4d (overnight) had already been tested and
+killed (#22, #26, #23).
 
 ## Data sources that would open genuinely new trials (none bought)
 
