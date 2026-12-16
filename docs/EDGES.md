@@ -1043,3 +1043,36 @@ is disclosed here. The owner's goal allows smaller stocks with history and data.
 
 **Update after trial #66:** the small/mid-cap version of best ideas (#66) was also killed. It beat
 SPY in 2020-2022 and trailed it from 2023 on, like every other small-cap trial.
+
+## Runs 44-46 pre-registration (trials #67-#69), before running
+
+Three free-data families with published evidence that this project had not tested. One French
+accruals file was downloaded to read its column layout; no returns were computed.
+
+**Run 44, Halloween effect (#67).** Bouman and Jacobsen (2002, "The Halloween indicator"); Andrade,
+Chhaochharia and Fuerst (2013, "Sell in May and go away just won't go away"); Jacobsen and Zhang
+(2018, 300 years of UK data): stock returns from November to April far exceed those from May to
+October. Who loses: no clear loser (summer vacations and seasonal risk aversion are the proposed
+stories). Rule: hold SPY from the last close of October to the last close of April; T-bills (^IRX)
+otherwise. 0.07% per side on each switch. Neighbors (gate): November to May, and October to April.
+Long history (reported, not gated): the same rule on ^GSPC price returns plus T-bills, 1960-2019.
+Pass rule: the owner's full rule; p against 0.05/69.
+
+**Run 45, low accruals (#68).** Sloan (1996): firms whose earnings are mostly accruals rather than
+cash flow do worse later. Green, Hand and Soliman (2011) find it much weaker after 2000. Rule: Ken
+French's value-weighted lowest-accrual quintile (Lo 20 of portfolios formed on accruals), monthly,
+less 0.3% a year in costs, as in #53. Neighbors (gate): the lowest decile (Lo 10), and a 50/50 mix
+of the lowest two quintiles. Long history (reported, not gated): 1963-2019 against the French
+market. Pass rule: the owner's full rule on monthly returns against SPY. No ETF tracks it, so a
+pass would be a paper result needing a stock-level build.
+
+**Run 46, unlevered risk parity (#69).** Asness, Frazzini and Pedersen (2012, "Leverage aversion
+and risk parity"): weighting assets by inverse risk beats a stock-heavy mix on Sharpe. Who loses:
+investors who cannot use leverage and overweight stocks to get return. A cash account cannot use
+leverage either, so this tests the unlevered version. Rule: SPY, TLT and GLD weighted by the inverse
+of each one's 60-day daily volatility, rebalanced at each month end, 0.07% per side. Starts once GLD
+has 60 days of prices (2005). Neighbors (gate): 20-day and 120-day volatility. Pass rule: the
+owner's full rule; 2005-2019 reported, not gated. p against 0.05/69.
+
+Known before running: 2022 was the worst year for long bonds in decades (risk parity's weak
+spot, in the train window), and gold rose strongly in 2024-2025 (the test window).
