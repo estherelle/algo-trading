@@ -1263,3 +1263,5 @@ Who loses: index funds that must buy at reconstitution. Not tested before.
 - **Known before running:** only 2018-2026 (9 cohorts), survivors only (dead companies are
   missing), and a proxy rank, not Russell's own list. Russell adopted banding in 2007, which
   weakens the cutoff effect.
+
+**Update after trial #81:** Russell 1000-to-2000 movers (#81) were killed (backtest/RESULTS_run58.md).

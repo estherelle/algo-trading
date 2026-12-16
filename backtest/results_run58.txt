@@ -1,0 +1,36 @@
+2019: 66 movers, held 2019-06-28 to 2019-12-31
+2020: 76 movers, held 2020-06-30 to 2020-12-31
+2021: 92 movers, held 2021-06-30 to 2021-12-31
+2022: 62 movers, held 2022-06-30 to 2022-12-30
+2023: 42 movers, held 2023-06-30 to 2023-12-29
+2024: 57 movers, held 2024-06-28 to 2024-12-31
+2025: 55 movers, held 2025-06-30 to 2025-12-31
+2026: 74 movers, held 2026-06-30 to 2026-12-16
+
+== 81 Russell movers: history 2019-2019 (not gated) ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              23.630  12.406   1.630    1.420   -6.023                   NaN           NaN               NaN
+#81 hold July-December         4.055  20.828   0.210    0.210  -13.023               -10.085        -1.420             0.930
+neighbor hold July-September -11.768  17.454  -0.731   -0.503  -13.023                -8.453        -2.361             0.976
+neighbor hold 12 months        4.055  20.828   0.210    0.210  -13.023               -10.085        -1.420             0.930
+
+== 81 Russell movers: train 2020-2022 ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold               7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#81 hold July-December         6.217  21.506   0.350    0.269  -34.548               -29.543        -0.037             0.523
+neighbor hold July-September  -5.611  14.334  -0.386   -0.193  -27.488               -20.406        -0.774             0.862
+neighbor hold 12 months       12.772  36.727   0.491    0.485  -50.524               -46.533         0.103             0.388
+
+== 81 Russell movers: test 2023 on ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#81 hold July-December         1.299  18.041  -0.086   -0.065  -30.601               -21.730        -0.937             0.949
+neighbor hold July-September   0.297  12.637  -0.267   -0.147  -20.645               -15.492        -1.118             0.960
+neighbor hold 12 months       -2.847  25.952  -0.154   -0.163  -50.970               -30.220        -1.005             0.992
+
+81 Russell movers: KILL; test p 0.9493 (multiple-testing bar 0.0006)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor hold July-September same sign
+    pass  neighbor hold 12 months same sign
