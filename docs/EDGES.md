@@ -440,3 +440,9 @@ quarters' EPS (the surprise's history) are XBRL values already filed by then.
 
 - **Confirms #35's tradability:** it passes the same rules as #35 (owner's rule and rule B).
 - **Fails:** #35's edge depended on data a trader would not have had on the day.
+
+**Validation result (fresh sample, seed 11, 300 releases).** Basic EPS was read from 205 releases
+(68%); 93.2% equal the later XBRL value (sign agrees 99.5%): passes. The diluted fallback was read
+from 39 releases, but only 38.5% fall within 2 cents of the XBRL basic value (many were adjusted
+figures): fails, so it is switched off. Run 22 and the paper trading of #35 use basic EPS only.
+Releases without a readable basic EPS (about a third) give no trade.
