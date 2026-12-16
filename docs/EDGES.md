@@ -560,3 +560,26 @@ returns concentrated in small firms (Lakonishok and Lee 2001).
 Known bias: free prices miss companies delisted since (47% of 2020 small-cap EPS filers have no
 current listing). Insider buying before a failure would be missing, which flatters the result;
 a pass is provisional on that.
+
+## Run 28 pre-registration: net share buybacks (trial #44), before running
+
+Edge (who loses): managers buy back shares when they think the stock is cheap and issue shares
+when it is dear; investors under-react to both. Unlike most anomalies, it holds in large caps.
+Research: Ikenberry, Lakonishok and Vermaelen (1995); Pontiff and Woodgate (2008); Fama and
+French (2008).
+
+- **Shares:** dei:EntityCommonStockSharesOutstanding from SEC filings (all share classes on the
+  same filing summed), point in time by filing date. **Split adjustment:** shares x (raw
+  price / adjusted price), counting only one-day jumps of more than 15% in that ratio (splits),
+  so dividends do not count as buybacks.
+- **Signal:** at each month end from 2013, the 12-month change in split-adjusted shares
+  (latest filing vs the latest filing at least 365 days earlier and no more than 455). Changes
+  beyond +-50% (mergers, spin-offs) are excluded.
+- **Portfolio:** point-in-time S&P 500 members with prices; the decile with the biggest share
+  reductions, equal weight, bought at the month-end close and held for the month (no
+  rebalancing within it). 0.07% per side on the names that change each month.
+- **Neighbors (gate):** the quintile and the 5% tail; each one's test Sharpe minus SPY's must
+  have the same sign as #44's.
+- **Pass rule (owner's):** test (2023 on) Sharpe above SPY's; test drawdown smaller than SPY's
+  at the same volatility; train (2020-2022) Sharpe not below SPY's; neighbors agree. 2013-2019
+  reported, not gated (prices cover 86-94% of members). p against 0.05/44.
