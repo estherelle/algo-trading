@@ -1079,3 +1079,32 @@ spot, in the train window), and gold rose strongly in 2024-2025 (the test window
 
 **Update after trial #69:** the Halloween effect (#67), low accruals (#68) and unlevered risk parity
 (#69) were killed (backtest/RESULTS_run44.md).
+
+## Runs 47-48 pre-registration (trials #70-#71), before running
+
+**Run 47, S&P 500 deletions (#70).** Research: Chen, Noronha and Singal (2004) find stocks deleted
+from the S&P 500 recover their deletion losses. Research Affiliates (Arnott, Brightman, Kalesnik
+and Wu 2022, "Buy the losers, sell the winners: index deletions") find deleted stocks beat added
+stocks by about 20 points over the next 12 months, 1990-2021. Who loses: index funds that must sell
+deleted stocks on the effective date regardless of price. Why it can last: index funds' rules are
+public and fixed. Not tested before in this project.
+- **Events:** each removal in data/sp500/sp500_ticker_start_end.csv from 2002 (end_date), except
+  ticker renames (run 4's rename map). A stock acquired and delisted at removal has no price the
+  next day and drops out without look-ahead.
+- **Entry:** close of the first trading day after the removal date, if the stock has a price that
+  day. **Hold** 12 months (252 trading days). Equal weight across all open positions, rebalanced
+  only by entries and exits; T-bills when none are open. Departed stocks use run 4's delisting
+  rule (cash at the last price). Costs 0.25% per side (run 15's small/mid cost).
+- **Neighbors (gate):** 6-month and 24-month holds.
+- **Pass rule:** the owner's full rule (train 2020-2022, test 2023 on); 2003-2019 reported, not
+  gated. p against 0.05/71.
+- **Known before running:** only about 10-15 demotions a year (most removals are acquisitions), so
+  the portfolio is concentrated in few stocks.
+
+**Run 48, spin-off ETF (#71).** Research: Cusatis, Miles and Woolridge (1993) and McConnell and
+Ovtchinnikov (2004): spun-off firms beat the market in their first 1-3 years. Who loses: parent
+shareholders and index funds that sell the unfamiliar, often small spun-off shares. Rule: hold
+Invesco's S&P spin-off ETF (CSD) from its start (December 2006), Yahoo adjusted closes; its
+expense ratio is already in the price. A single fund has no settings, so there is no neighbor gate;
+the 2007-2019 history must not have a lower Sharpe than SPY's (gate in place of neighbors). Pass
+rule: the owner's full rule otherwise. p against 0.05/71.
