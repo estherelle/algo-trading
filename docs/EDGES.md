@@ -520,3 +520,30 @@ and Wilson (2016). Needs no EPS: only past release dates, known a year ahead.
   trading days per trade, costs (0.14% per round trip, about 5% a year if fully invested) may
   eat it. Slots fill in date order, so in busy weeks the stocks chosen depend on ticker order,
   which is arbitrary but not tuned.
+
+## Run 26 pre-registration: insider cluster buying (trial #42), before any insider data was downloaded
+
+Edge (who loses): officers and directors know their company better than anyone. When several
+of them buy shares with their own money in the open market, sellers on the other side are
+trading against better information. Big funds cannot copy it at scale: buys are small,
+scattered and in thinly traded names, and the public filing (Form 4, within 2 business days)
+is the only signal. Research: Lakonishok and Lee (2001); Jeng, Metrick and Zeckhauser (2003);
+Cohen, Malloy and Pomorski (2012); Alldredge and Blank (2019) on cluster buying.
+
+- **Data:** SEC's free Insider Transactions Data Sets (Forms 3/4/5, quarterly, 2012 Q1 to the
+  latest published quarter, 2026 Q1).
+- **Purchase:** Form 4, non-derivative transaction code P (open-market purchase), acquired, by
+  a reporting owner who is a director or an officer, worth at least $10,000 (shares x price).
+- **Signal:** a cluster, meaning purchases by at least 2 distinct such insiders of the same
+  company within 30 calendar days. The signal date is the filing date of the Form 4 that
+  completes the cluster; a company can signal again only after 90 calendar days.
+- **Trade:** point-in-time S&P 500 members (member on the signal date); buy at the next close;
+  20 slots of 5%, skipped when full; idle money in SHY; 0.07% per side.
+- **Holds:** 60 trading days (main), 30 and 90.
+- **Windows and pass rule (as run 15):** train 2020-2022, test 2023 on (no signals after the
+  last published quarter). Test Sharpe above SPY's for all three holds; the 60-day hold's test
+  drawdown smaller than SPY's at the same volatility; its train Sharpe not below SPY's.
+  2013-2019 reported, not gated. p against 0.05/42.
+- **Attacking it:** the research finds the effect strongest in small firms; S&P 500 clusters are
+  rarer and better watched, so the edge may be small here. Insiders often buy after price falls
+  (contrarian), which can mean holding falling stocks.
