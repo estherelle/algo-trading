@@ -320,3 +320,36 @@ other side; a big gap down also marks short-term oversold conditions. Research: 
 Attacking it before it runs: the same weaknesses as #32 (few trades with long holds, mostly
 owning SPY anyway, falling knives in 2008 and 2020). Yahoo's adjusted opens before about 2000
 are less reliable, which matters only for the ungated history.
+
+## Run 18 pre-registration: selling S&P 500 options (trial #34), before any return was looked at
+
+Owner's decision (2026-12-16): option selling is allowed (cash-secured puts or covered calls;
+still no margin, no naked calls). Only the start and end dates of the data below were looked at.
+
+Edge (who loses, and why it lasts): the volatility risk premium. Option buyers (pension and
+fund hedgers under mandates, retail buyers of lottery-like calls) pay more for options than
+the volatility that follows, on average. Sellers are paid for bearing crash risk, which
+capital-limited dealers and funds will only take on at a premium. Research: Whaley (2002) on
+BXM; Bollen and Whaley (2004); Carr and Wu (2009) on the variance risk premium; Garleanu,
+Pedersen and Poteshman (2009); Ungar and Moran (2009) on the PUT index; Israelov and Nielsen
+(2015) on covered calls.
+
+- **#34 (research test): Cboe S&P 500 PutWrite index (^PUT, Yahoo, daily from 1998).** It sells
+  one-month at-the-money SPX puts at each monthly expiration, fully secured by T-bills (no
+  leverage); the index includes the T-bill interest. Costs, not in the index: 0.10% of the
+  secured amount per monthly roll (about 1.2% a year); 2x reported.
+- **Tradable version (also gated): XYLD**, the Global X S&P 500 Covered Call ETF (Yahoo
+  adjusted close, from 2013). It sells one-month at-the-money calls on the S&P 500 every month,
+  close to the PUT index by put-call parity, and its 0.60% fee and real fills are already in
+  its price. Buying it costs 0.07% per side like any ETF trade.
+- **Account size, known before running:** one SPY or XSP option covers 100 x about $680, so a
+  cash-secured put needs about $68,000. A $1,000 account can only reach this edge through an
+  ETF such as XYLD (fractional shares).
+- **Pass rule:** for both ^PUT (net of costs) and XYLD: test (2023 on) Sharpe above SPY's; test
+  max drawdown smaller than SPY's at the same volatility; train (2020-2022) Sharpe not below
+  SPY's. The 30/60/90-day hold check does not apply to a fixed monthly roll; in its place,
+  ^PUT's 1998-2019 Sharpe must not be below SPY's (a 22-year robustness check). The p-value
+  against 0.05/34 is reported.
+- **Prior stated now:** the research finds put-writing matches the S&P 500's return with about
+  two-thirds of its volatility over long periods, but trails in strong rising markets, because
+  the upside is capped at the premium. 2023 on has been one, so a test-window fail is likely.
