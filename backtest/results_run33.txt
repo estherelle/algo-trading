@@ -1,0 +1,33 @@
+French daily BIG HiOP 1963-07-01 to 2026-10-30
+
+== history 1963-2019 (gate: vs French market) ==
+                               CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Avg weight %  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+French market                  10.355  15.576   0.422    0.402  -54.566           NaN                     NaN             NaN                 NaN
+#55 quality + 12% vol target   10.022  11.444   0.499    0.482  -33.104        85.153                 -42.497           0.077               0.107
+   quality alone (#53, daily)  11.194  15.933   0.464    0.450  -50.123           NaN                 -55.510           0.042               0.082
+   neighbor 10% target          9.382  10.183   0.491    0.473  -28.435           NaN                 -38.382           0.068               0.153
+   neighbor 15% target         10.665  12.783   0.505    0.488  -38.333           NaN                 -46.641           0.083               0.068
+
+== train 2020-2022 ==
+                               CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Avg weight %  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+SPY                             7.618  24.990   0.394    0.373  -33.717           NaN                     NaN             NaN                 NaN
+#55 quality + 12% vol target    6.702  12.907   0.518    0.483  -15.608         66.56                 -18.435           0.124               0.346
+   quality alone (#53, daily)   9.657  25.727   0.463    0.443  -31.664           NaN                 -34.581           0.069               0.223
+   neighbor 10% target          6.197  11.144   0.538    0.501  -13.044           NaN                 -16.028           0.144               0.330
+   neighbor 15% target          7.067  15.271   0.482    0.450  -19.678           NaN                 -21.591           0.088               0.382
+
+== test 2023 on ==
+                               CAGR %   Vol %  Sharpe  Sortino  MaxDD %  Avg weight %  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+SPY                            21.047  14.856   1.043    1.034  -18.755           NaN                     NaN             NaN                 NaN
+#55 quality + 12% vol target   15.294  11.974   0.855    0.827  -13.949        87.529                 -15.229          -0.188               0.814
+   quality alone (#53, daily)  20.997  14.902   1.037    1.052  -19.063           NaN                 -18.811          -0.005               0.518
+   neighbor 10% target         13.546  10.564   0.810    0.777  -12.297           NaN                 -13.463          -0.233               0.851
+   neighbor 15% target         17.643  13.219   0.939    0.918  -15.988           NaN                 -16.767          -0.104               0.710
+
+55 Quality + vol target: KILL; test p 0.8139 (multiple-testing bar 0.0009)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  1963-2019 Sharpe not below market
+    pass  neighbor 10% target same sign
+    pass  neighbor 15% target same sign

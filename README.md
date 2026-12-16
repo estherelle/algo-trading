@@ -4,7 +4,7 @@ Backtests and, later, signal code for a small long-only Robinhood agentic (MCP) 
 The edge is meant to be the strategy; everything else uses standard tools
 (see [docs/RESEARCH.md](docs/RESEARCH.md)).
 
-**Status (2026-12-16): one provisional pass in 54 trials** (#35, walk-forward optimized earnings drift,
+**Status (2026-12-16): one provisional pass in 55 trials** (#35, walk-forward optimized earnings drift,
 [backtest/RESULTS_run19.md](backtest/RESULTS_run19.md)): not yet tradable with free data and could be luck (p 0.37), though it also held, weakly, on unseen 2013-2019
 ([backtest/RESULTS_run21.md](backtest/RESULTS_run21.md)); with EPS read from press releases (tradable) it fails 2020-2022
 and only just beats SPY after 2023 ([backtest/RESULTS_run22.md](backtest/RESULTS_run22.md)); small/mid-cap surprise drift (#37) was killed
@@ -15,7 +15,8 @@ buying (#42) and its small/mid-cap version (#43) were killed ([backtest/RESULTS_
 SPY core (#45-#48: trend filters, volatility target, dual momentum) was killed ([backtest/RESULTS_run29.md](backtest/RESULTS_run29.md)); FINRA short-interest signals
 (#49-#50) were killed ([backtest/RESULTS_run30.md](backtest/RESULTS_run30.md)); small-cap profitability and momentum
 (#51-#52, French data since 1963) were killed on 2023 on ([backtest/RESULTS_run31.md](backtest/RESULTS_run31.md)); large-cap profitability (#53) missed only
-on 2023-on Sharpe, 1.18 vs 1.24 ([backtest/RESULTS_run32.md](backtest/RESULTS_run32.md)); its tradable 10-Q-date version (#36) was killed
+on 2023-on Sharpe, 1.18 vs 1.24 ([backtest/RESULTS_run32.md](backtest/RESULTS_run32.md)); quality with a volatility
+target (#55) was killed ([backtest/RESULTS_run33.md](backtest/RESULTS_run33.md)); its tradable 10-Q-date version (#36) was killed
 ([backtest/RESULTS_run20.md](backtest/RESULTS_run20.md)); paper trading
 of the tradable version is running ([forward/PEAD_STATUS.md](forward/PEAD_STATUS.md)). Earlier: Run 1 (plan strategies):
 [backtest/RESULTS.md](backtest/RESULTS.md). Run 2 (published "beat SPY" strategies, including
