@@ -403,3 +403,19 @@ yearly choice by past Sharpe, a round trip charged on a switch, the owner's rule
 except that each event is dated when its EPS first appears in SEC XBRL data (the 10-Q or
 10-K filing), as in run 13. If it passes, paper trading switches to the settings the
 walk-forward chooses for 2026 (and re-chooses each January).
+
+## Run 21 pre-registration: #35 on unseen years, 2013-2019 (a check of #35, not a new trial)
+
+#35 passed on 2020-2026 but could be luck (p 0.37). If its edge is real, the identical
+procedure should also work in years it never saw. Nothing is changed: the same nine settings,
+yearly choice by past Sharpe, a round trip charged on a switch, run 12's release-day timing and
+costs. Simulations start 2012-01-01; the first yearly choice is January 2013, from 2012 data
+only, mirroring #35's one-year seed. Earnings-release dates for 2010-2017 come from the same
+SEC submissions data.
+
+- **Confirms #35:** over 2013-2019, Sharpe above SPY's and max drawdown smaller than SPY's at
+  the same volatility (rule B form).
+- **Undermines #35:** either one fails. #35 is then treated as likely luck, and the
+  release-day route is not pursued further.
+- **Known bias:** free prices cover 86% of member-months in 2012 rising to 94% in 2018. The
+  missing names are mostly companies later acquired or delisted, which flatters results.
