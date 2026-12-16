@@ -752,3 +752,22 @@ tuning.
   vs 1.24; #47 daily 0.74 vs 0.84), so this was chosen with that in view. Combining two
   near-misses is a selection on seen results, and a pass would need the paper ledger to
   confirm it.
+
+## Run 34 pre-registration: SPY plus a 20% market-neutral factor sleeve (trial #56), before running
+
+Owner's plan (2026-12-16, second), one fixed spec with no tuning.
+- **Sleeve:** a 50/50 mix of French's long-short profitability factor (RMW, robust minus weak) and
+  momentum factor (Mom), daily. Collateral earns the T-bill rate (sleeve = RF + 0.5 RMW + 0.5 Mom),
+  less 2% a year in costs: long-short factor portfolios trade far more than an index, and the
+  research puts momentum's costs at several percent a year (Novy-Marx and Velikov 2016).
+- **Portfolio:** 80% SPY and 20% sleeve, rebalanced to 80/20 at each month end (drifting in between),
+  0.07% per side on the rebalancing trades. No leverage, so "added at a fixed 20% weight" is
+  read as 20% of the account. A 100% SPY + 20% sleeve version (120% gross) is reported for
+  context only.
+- **Neighbors (gate):** 10% and 30% sleeve weights; same sign of test Sharpe minus SPY's.
+- **Pass rule:** the owner's full rule on daily returns vs SPY (train 2020-2022; test 2023 to the
+  latest French date); plus 1963-2019 Sharpe not below the French market's (the same mix with the
+  market in place of SPY). p against 0.05/56.
+- **Not tradable in this account:** the sleeve needs short selling, which a cash account cannot do.
+  Even a pass would only show whether such a sleeve would have helped, not a strategy the owner
+  can run on Robinhood as set up.
