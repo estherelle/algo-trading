@@ -468,3 +468,30 @@ reaction alone (killed); this uses the EPS surprise.
     validated reader). Only stage 2 can pass #37.
 - **Survivorship (known):** 47% of companies with 2020 quarterly EPS have no current listing
   with free prices (run 15). Any pass is provisional on that.
+
+## Run 24 pre-registration: S&P 500 option spreads (trials #38-#40), before any return was looked at
+
+Owner's request (2026-12-16): test strategies that trade spreads. Robinhood's agentic tools
+support 2-4 leg orders (verticals, iron condors, butterflies, calendars), but only on options
+Level 3 with a margin or limited-margin account; a cash account cannot open spreads. Unlike a
+cash-secured put (about $68,000 per SPY contract), a defined-risk spread can fit a $1,000
+account: a SPY spread with $5 between strikes risks at most $500.
+
+Data: Cboe's free strategy benchmark indexes (cdn.cboe.com), daily since 1986. Each sells a
+monthly SPX option structure at expiration and holds T-bills as collateral. Only the files'
+dates were looked at before this was written.
+
+- **#38 CNDR, iron condor:** sells a one-month out-of-the-money put spread and call spread.
+- **#39 BFLY, iron butterfly:** sells the at-the-money put and call, and buys wings further out.
+- **#40 CLLZ, put-spread collar:** holds the S&P 500, buys a put spread and sells a call to pay
+  for it.
+- **Costs, not in the indexes:** #38 and #39 trade four legs a month on a small collateral
+  base, so 0.25% of index value per monthly roll (3% a year). #40's options are small next to
+  its stock position: 0.05% per roll. 2x reported, and before-cost results shown.
+- **Pass rule (as #34):** test (2023 on) Sharpe above SPY's; test max drawdown smaller than
+  SPY's at the same volatility; train (2020-2022) Sharpe not below SPY's; 1990-2019 Sharpe not
+  below SPY's (long-history robustness in place of hold lengths, which a fixed monthly roll
+  does not have). Each is its own trial; the p-value is judged against 0.05/40.
+- **Prior stated now:** selling spreads earns the volatility premium (as #34) but caps gains;
+  iron condors lose big in sharp moves either way. Run 18 found the put-write premium did not
+  beat SPY's Sharpe after 2020.
