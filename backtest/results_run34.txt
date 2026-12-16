@@ -1,0 +1,36 @@
+French daily factors 1963-07-01 to 2026-10-30
+
+== history 1963-2019 (gate: market + sleeve vs market) ==
+                                            CAGR %   Vol %  Sharpe  Sortino  MaxDD %  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+French market                               10.355  15.576   0.422    0.402  -54.566                     NaN             NaN                 NaN
+   sleeve alone                              7.944   6.622   0.510    0.475  -41.908                     NaN             NaN                 NaN
+#56 80/20 with sleeve                       10.187  12.188   0.489    0.464  -42.501                 -44.827           0.066                 0.0
+   neighbor 10% sleeve                      10.291  13.854   0.452    0.431  -48.837                 -49.794           0.030                 0.0
+   neighbor 30% sleeve                      10.044  10.592   0.533    0.504  -35.688                 -39.740           0.110                 0.0
+   context: 100% + 20% sleeve (120% gross)  10.226  12.736   0.476    0.452  -44.683                     NaN             NaN                 NaN
+
+== train 2020-2022 ==
+                                            CAGR %   Vol %  Sharpe  Sortino  MaxDD %  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+SPY                                          7.618  24.990   0.394    0.373  -33.717                     NaN             NaN                 NaN
+   sleeve alone                              2.874  13.564   0.230    0.208  -19.520                     NaN             NaN                 NaN
+#56 80/20 with sleeve                        7.196  19.373   0.423    0.398  -27.117                 -26.874           0.029               0.353
+   neighbor 10% sleeve                       7.441  22.115   0.407    0.385  -30.453                 -30.271           0.013               0.351
+   neighbor 30% sleeve                       6.884  16.809   0.443    0.412  -23.708                 -23.600           0.049               0.359
+   context: 100% + 20% sleeve (120% gross)   7.286  20.270   0.417    0.395  -28.237                     NaN             NaN                 NaN
+
+== test 2023 on ==
+                                            CAGR %   Vol %  Sharpe  Sortino  MaxDD %  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+SPY                                         21.047  14.856   1.043    1.034  -18.755                     NaN             NaN                 NaN
+   sleeve alone                              2.599   8.634  -0.205   -0.197  -11.043                     NaN             NaN                 NaN
+#56 80/20 with sleeve                       17.353  11.680   1.025    1.022  -14.530                 -14.864          -0.018               0.594
+   neighbor 10% sleeve                      19.201  13.229   1.038    1.027  -16.658                 -16.778          -0.005               0.562
+   neighbor 30% sleeve                      15.505  10.241   0.999    0.995  -12.372                 -13.055          -0.044               0.634
+   context: 100% + 20% sleeve (120% gross)  17.969  12.186   1.031    1.025  -15.243                     NaN             NaN                 NaN
+
+56 SPY + market-neutral sleeve: KILL; test p 0.5939 (multiple-testing bar 0.0009)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  1963-2019 Sharpe not below market
+    pass  neighbor 10% sleeve same sign
+    pass  neighbor 30% sleeve same sign
