@@ -495,3 +495,28 @@ dates were looked at before this was written.
 - **Prior stated now:** selling spreads earns the volatility premium (as #34) but caps gains;
   iron condors lose big in sharp moves either way. Run 18 found the put-write premium did not
   beat SPY's Sharpe after 2020.
+
+## Run 25 pre-registration: earnings announcement premium (trial #41), before running
+
+Edge (who loses): before a scheduled earnings release, attention-driven buyers bid up stocks
+about to announce, and investors demand a premium for the risk concentrated in that day.
+Big funds don't arbitrage it away because it is small per event and needs constant turnover.
+Research: Frazzini and Lamont (2007); Barber, De George, Lehavy and Trueman (2013); Savor
+and Wilson (2016). Needs no EPS: only past release dates, known a year ahead.
+
+- **Expected date:** each 8-K item 2.02 release (the first in any 45-day window per company)
+  predicts the next year's: release date + 364 days (same weekday). No use of the actual date.
+- **Trade:** buy at the close 5 trading days before the expected date (T-5); sell at the close
+  of the trading day after it (T+1). Point-in-time S&P 500 members only (member at T-5). 20
+  slots of 5%, filled in date order (ties by ticker), skipped when full; idle money in SHY.
+  0.07% per side.
+- **Neighbors (gate):** windows T-10 to T+1 and T-2 to T+1; each one's test Sharpe minus SPY's
+  must have the same sign as #41's.
+- **Windows:** train 2020-2022, test 2023 on; also reported, not gated: 2013-2019 (release
+  dates from 2010-2017 filings, prices cover 86-94% of members, flattering).
+- **Pass rule (owner's):** test Sharpe above SPY's; test drawdown smaller than SPY's at the
+  same volatility; train Sharpe not below SPY's; neighbors agree. p against 0.05/41.
+- **Attacking it:** the premium is a few tenths of a percent per event, and at about six
+  trading days per trade, costs (0.14% per round trip, about 5% a year if fully invested) may
+  eat it. Slots fill in date order, so in busy weeks the stocks chosen depend on ticker order,
+  which is arbitrary but not tuned.
