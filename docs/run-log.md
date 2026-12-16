@@ -44,6 +44,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 37 (trial 60) | 2026-12-16 | edges/lazy_fetch.py, edges/run37.py | SEC EDGAR 10-K primary documents 2011 on; Yahoo prices | Lazy Prices: S&P 500 members ranked by 10-K word-count cosine similarity with the previous 10-K, top quintile held monthly (owner's plan phase 4c; docs/EDGES.md run 37) | Killed: test Sharpe 0.57 vs SPY 0.85, p 0.81; train 0.48 vs 0.39; neighbors 0.58 and 0.64. See backtest/RESULTS_run37.md |
 | 38 (trial 61) | 2026-12-16 | edges/run38.py | run 4 prices (ex-dividend days from adjusted/raw close) | dividend month premium, S&P 500 (docs/EDGES.md run 38) | Killed: test Sharpe 0.40 vs 0.85; train 0.50 vs 0.39. See backtest/RESULTS_run38.md |
 | 39 (trial 62) | 2026-12-16 | edges/run39.py | Yahoo Select Sector SPDRs; French 12 industries 1926-2019 | industry momentum, top 3 of 11 sector ETFs by 6-month return (docs/EDGES.md run 39) | Killed: test Sharpe 0.22 vs 0.85; train 0.66 vs 0.39; 12-month neighbor 0.86 (opposite sign). See backtest/RESULTS_run39.md |
+| 40 (trial 63) | 2026-12-16 | edges/run40.py | Yahoo daily volume (new), Tiingo cached volume; run 4 prices | high-volume return premium, S&P 500, weekly flags, 4-week hold (docs/EDGES.md run 40) | Killed: test Sharpe 0.37 vs 0.85; train 0.35 vs 0.39. See backtest/RESULTS_run40.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #62)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #63)
 
-**No strategy has passed the owner's full rule in 62 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 63 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -35,8 +35,8 @@ All four beat or matched SPY in 2020-2022 and then trailed it from 2023 on, the 
 ranks 1-4 and 7-8. Phase 4a (calendar effects) and 4d (overnight) had already been tested and
 killed (#22, #26, #23).
 
-**After plan 3 (#61-#62), killed:** the dividend month premium (test Sharpe 0.40) and sector-ETF
-momentum, top 3 of 11 by 6-month return (0.22). The sector rule's 12-month neighbor matched SPY
+**After plan 3 (#61-#63), killed:** the dividend month premium (test Sharpe 0.40), sector-ETF
+momentum, top 3 of 11 by 6-month return (0.22), and the high-volume return premium (0.37). The sector rule's 12-month neighbor matched SPY
 from 2023 on (Sharpe 0.86 vs 0.85, worst loss -14.8% vs -18.8%) and beat it in 2020-2022 (0.65 vs
 0.39), but it was a neighbor, chosen here only after seeing results. It is listed as a near-miss,
 not a candidate.
