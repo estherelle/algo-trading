@@ -1,0 +1,36 @@
+############################## run 47: S&P 500 deletions (#70) ##############################
+price series cut at a gap of more than 20 trading days: 9
+sensitivity: series cut at the first close under $1: 78
+deletion events with a price the day after removal, 2002 on: 223; skipped: {'rename': 0, 'no price next day': 327, 'same price as an added ticker': 9}
+per year: 2002 3, 2003 3, 2004 2, 2006 6, 2007 3, 2008 16, 2009 9, 2010 6, 2011 7, 2012 8, 2013 8, 2014 9, 2015 13, 2016 11, 2017 16, 2018 14, 2019 14, 2020 10, 2021 13, 2022 7, 2023 13, 2024 12, 2025 12, 2026 8
+#70 hold 12 months: stocks held, median 10, days with none 188
+neighbor hold 6 months: stocks held, median 5, days with none 492
+neighbor hold 24 months: stocks held, median 20, days with none 1
+
+== 70 S&P 500 deletions: history 2003-2019 (not gated) ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         10.076  17.888   0.555    0.526  -55.189                   NaN           NaN               NaN
+#70 hold 12 months       12.686  31.208   0.499    0.508  -74.289               -78.784        -0.057             0.606
+neighbor hold 6 months   15.449  42.185   0.522    0.563  -84.247               -89.505        -0.034             0.552
+neighbor hold 24 months   8.189  28.408   0.375    0.374  -80.154               -74.934        -0.180             0.835
+
+== 70 S&P 500 deletions: train 2020-2022 ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold          7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#70 hold 12 months       13.738  37.246   0.511    0.522  -50.180               -47.056         0.123             0.387
+neighbor hold 6 months   14.205  39.605   0.513    0.525  -45.395               -49.389         0.126             0.393
+neighbor hold 24 months  21.030  34.858   0.699    0.722  -43.423               -44.618         0.311             0.217
+
+== 70 S&P 500 deletions: test 2023 on ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         17.894  15.429   0.855    0.838  -18.755                   NaN           NaN               NaN
+#70 hold 12 months       -8.902  27.353  -0.366   -0.361  -57.596               -31.638        -1.221             0.995
+neighbor hold 6 months  -14.071  35.943  -0.347   -0.314  -72.871               -39.902        -1.202             0.985
+neighbor hold 24 months  -5.012  23.307  -0.295   -0.295  -44.327               -27.456        -1.150             0.997
+
+70 S&P 500 deletions: KILL; test p 0.9955 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor hold 6 months same sign
+    pass  neighbor hold 24 months same sign

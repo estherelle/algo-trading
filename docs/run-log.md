@@ -51,6 +51,8 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 44 (trial 67) | 2026-12-16 | edges/run44.py | Yahoo SPY, ^GSPC, ^IRX | Halloween effect: SPY Nov-Apr, T-bills May-Oct (docs/EDGES.md runs 44-46) | Killed: test Sharpe 0.36 vs 0.85; train 0.16 vs 0.39. See backtest/RESULTS_run44.md |
 | 45 (trial 68) | 2026-12-16 | edges/run44.py | French portfolios formed on accruals; Yahoo SPY | lowest-accrual quintile, value-weighted, monthly (docs/EDGES.md runs 44-46) | Killed: test Sharpe 0.97 vs 1.24 (monthly); train 0.36 vs 0.42. See backtest/RESULTS_run44.md |
 | 46 (trial 69) | 2026-12-16 | edges/run44.py | Yahoo SPY, TLT, GLD, ^IRX | unlevered risk parity, inverse 60-day volatility, monthly (docs/EDGES.md runs 44-46) | Killed: test Sharpe 0.75 vs 0.85 (worst loss -9.9% vs -18.8%); train 0.16 vs 0.39. See backtest/RESULTS_run44.md |
+| 47 (trial 70) | 2026-12-16 | edges/run47.py | membership removals; run 4 prices incl. Tiingo dead names | S&P 500 deletions, 12-month hold (docs/EDGES.md runs 47-48, amendment 1 after a first run with errors) | Killed: test Sharpe 0.83 vs 0.86 driven by failed-bank penny prints; with under-$1 delisting (sensitivity) -0.37. See backtest/RESULTS_run47.md |
+| 48 (trial 71) | 2026-12-16 | edges/run47.py | Yahoo CSD, SPY | Invesco S&P spin-off ETF (docs/EDGES.md runs 47-48) | Killed: test Sharpe 0.89 vs 0.86 but deeper drawdown at same vol; train 0.21 vs 0.39; 2007-2019 0.38 vs 0.49. See backtest/RESULTS_run47.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

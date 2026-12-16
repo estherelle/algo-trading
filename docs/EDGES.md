@@ -1108,3 +1108,17 @@ Invesco's S&P spin-off ETF (CSD) from its start (December 2006), Yahoo adjusted 
 expense ratio is already in the price. A single fund has no settings, so there is no neighbor gate;
 the 2007-2019 history must not have a lower Sharpe than SPY's (gate in place of neighbors). Pass
 rule: the owner's full rule otherwise. p against 0.05/71.
+
+**Run 47 amendment 1 (after a first run showed impossible test numbers: 319% a year at 419%
+volatility).** Two errors, neither a change to the rule:
+- **Code:** the first version rebalanced to equal weight every day. The pre-registration says
+  rebalancing happens only at entries and exits. Fixed: holdings drift with prices between events.
+- **Data:** price files can continue after a company is gone. Failed banks (SVB, Signature) traded
+  over the counter at fractions of a cent, and some tickers were reused by other companies (STI).
+  Fixed: a price series is cut at any gap of more than 20 trading days, and run 4's delisting rule
+  then applies. A price of zero or less is a total loss.
+
+The first run's numbers are kept in backtest/results_run47_v1.txt, for the record only.
+
+**Update after trial #71:** S&P 500 deletions (#70) and the spin-off ETF (#71) were killed
+(backtest/RESULTS_run47.md).

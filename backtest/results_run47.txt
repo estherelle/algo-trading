@@ -1,0 +1,59 @@
+############################## run 47: S&P 500 deletions (#70) ##############################
+price series cut at a gap of more than 20 trading days: 9
+deletion events with a price the day after removal, 2002 on: 235; skipped: {'rename': 0, 'no price next day': 315, 'same price as an added ticker': 9}
+per year: 2002 3, 2003 3, 2004 2, 2006 6, 2007 3, 2008 19, 2009 10, 2010 7, 2011 7, 2012 9, 2013 8, 2014 9, 2015 14, 2016 12, 2017 17, 2018 14, 2019 14, 2020 11, 2021 13, 2022 7, 2023 13, 2024 13, 2025 13, 2026 8
+#70 hold 12 months: stocks held, median 10, days with none 188
+neighbor hold 6 months: stocks held, median 5, days with none 491
+neighbor hold 24 months: stocks held, median 20, days with none 1
+
+== 70 S&P 500 deletions: history 2003-2019 (not gated) ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         10.076  17.888   0.555    0.526  -55.189                   NaN           NaN               NaN
+#70 hold 12 months       21.249  34.934   0.690    0.727  -64.237               -83.141         0.134             0.264
+neighbor hold 6 months   21.779  44.158   0.638    0.704  -76.243               -90.831         0.082             0.373
+neighbor hold 24 months  18.424  35.630   0.613    0.668  -73.282               -83.867         0.057             0.394
+
+== 70 S&P 500 deletions: train 2020-2022 ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold          7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#70 hold 12 months       14.497  37.056   0.529    0.542  -50.180               -46.865         0.142             0.369
+neighbor hold 6 months   14.640  39.351   0.524    0.532  -45.395               -49.142         0.136             0.383
+neighbor hold 24 months  20.158  35.624   0.671    0.689  -44.915               -45.409         0.284             0.234
+
+== 70 S&P 500 deletions: test 2023 on ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         17.886  15.429   0.855    0.838  -18.755                   NaN           NaN               NaN
+#70 hold 12 months       54.685  91.199   0.828    1.219  -61.257               -76.884        -0.027             0.517
+neighbor hold 6 months  -27.599  47.817  -0.516   -0.494  -86.712               -50.035        -1.370             0.990
+neighbor hold 24 months  37.655  62.542   0.723    0.993  -43.347               -60.704        -0.132             0.585
+
+70 S&P 500 deletions: KILL; test p 0.5167 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor hold 6 months same sign
+    pass  neighbor hold 24 months same sign
+
+############################## run 48: spin-off ETF CSD (#71) ##############################
+CSD from 2006-12-15
+
+== 71 spin-off ETF: history 2007-2019 (not gated) ==
+                  CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold   8.723  19.289   0.485    0.458  -55.189                   NaN           NaN               NaN
+#71 CSD            6.871  20.933   0.381    0.364  -70.473               -58.623        -0.104             0.716
+
+== 71 spin-off ETF: train 2020-2022 ==
+                  CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold   7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#71 CSD            2.081  34.249   0.211    0.199  -53.569               -43.985        -0.177              0.71
+
+== 71 spin-off ETF: test 2023 on ==
+                  CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold  17.888  15.429   0.855    0.838  -18.755                   NaN           NaN               NaN
+#71 CSD           25.279  23.324   0.892    0.889  -30.148               -27.475         0.037             0.455
+
+71 spin-off ETF: KILL; test p 0.4545 (multiple-testing bar 0.0007)
+    pass  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    FAIL  2007-2019 Sharpe not below SPY (gate in place of neighbors): 0.381 vs 0.485
