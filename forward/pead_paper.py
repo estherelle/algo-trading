@@ -138,3 +138,5 @@ def status(led, spy, close):
 
 if __name__ == "__main__":
     main()
+    import nearmiss_paper            # near-miss ledgers (#53, #47) ride on the same daily run
+    nearmiss_paper.main()
