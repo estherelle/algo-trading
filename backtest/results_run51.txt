@@ -1,0 +1,36 @@
+share of days held (main): 23.4%; sample third Fridays: 2026-09-18, 2026-10-16, 2026-11-20, 2026-12-16
+== long history ^GSPC price + T-bills 1990-2019 (not gated) ==
+                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %
+^GSPC buy and hold (price only)   5.607  18.904   0.283    0.272  -56.775
+#74 expiration week               2.660   9.276   0.125    0.070  -28.054
+neighbor Monday-Thursday          3.121   8.539   0.180    0.095  -30.008
+neighbor plus following week      1.938  12.600   0.065    0.047  -36.507
+^GSPC mean daily excess return 1990-2019: expiration week 4.81 bp, other days 1.30 bp
+
+== 74 option-expiration week: history 1994-2019 (not gated) ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold               7.519  19.092   0.376    0.361  -55.189                   NaN           NaN               NaN
+#74 expiration week            2.785   9.508   0.137    0.077  -29.414               -30.468        -0.239             0.868
+neighbor Monday-Thursday       3.398   8.846   0.207    0.110  -30.614               -28.465        -0.168             0.777
+neighbor plus following week   2.676  12.871   0.122    0.090  -35.121               -40.049        -0.254             0.930
+
+== 74 option-expiration week: train 2020-2022 ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold               7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#74 expiration week          -11.643  11.820  -1.053   -0.525  -33.939               -17.030        -1.441             0.993
+neighbor Monday-Thursday      -9.298  11.021  -0.900   -0.409  -27.159               -15.938        -1.288             0.983
+neighbor plus following week  -4.396  16.712  -0.232   -0.163  -27.755               -23.517        -0.620             0.906
+
+== 74 option-expiration week: test 2023 on ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              17.881  15.429   0.854    0.838  -18.755                   NaN           NaN               NaN
+#74 expiration week            2.593   6.748  -0.248   -0.136  -15.228                -8.269        -1.102             0.980
+neighbor Monday-Thursday       4.729   5.882   0.057    0.030  -10.563                -7.169        -0.798             0.923
+neighbor plus following week   8.025   9.572   0.388    0.287  -15.029               -11.787        -0.466             0.855
+
+74 option-expiration week: KILL; test p 0.9803 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor Monday-Thursday same sign
+    pass  neighbor plus following week same sign

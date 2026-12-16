@@ -1,0 +1,43 @@
+############################## #72 dividend initiations ##############################
+rank day 2018-05-31: 2271 companies with market value; universe 1271; cap range $0M-$2,834M
+rank day 2019-05-31: 2390 companies with market value; universe 1390; cap range $0M-$2,687M
+rank day 2020-05-29: 2498 companies with market value; universe 1498; cap range $0M-$2,678M
+rank day 2021-05-28: 2689 companies with market value; universe 1689; cap range $5M-$5,127M
+rank day 2022-05-31: 2930 companies with market value; universe 1930; cap range $0M-$4,527M
+rank day 2023-05-31: 3047 companies with market value; universe 2000; cap range $16M-$3,752M
+rank day 2024-05-31: 3188 companies with market value; universe 2000; cap range $37M-$4,103M
+rank day 2025-05-30: 3320 companies with market value; universe 2000; cap range $49M-$3,894M
+rank day 2026-05-29: 3466 companies with market value; universe 2000; cap range $73M-$4,435M
+events: 324 ({'small/mid': 170, 'S&P 500': 154})
+per year: 2002 4, 2003 8, 2004 9, 2005 6, 2006 5, 2007 3, 2008 1, 2009 4, 2010 11, 2011 15, 2012 15, 2013 9, 2014 6, 2015 4, 2016 2, 2017 6, 2018 4, 2019 9, 2020 19, 2021 29, 2022 53, 2023 33, 2024 22, 2025 31, 2026 16
+#72 hold 12 months: stocks held, median 8, days with none 31
+neighbor hold 6 months: stocks held, median 5, days with none 333
+neighbor hold 24 months: stocks held, median 16, days with none 26
+
+== 72 dividend initiations: history 2003-2019 (not gated) ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         10.076  17.888   0.555    0.526  -55.189                   NaN           NaN               NaN
+#72 hold 12 months        9.592  24.201   0.447    0.447  -60.622               -68.104        -0.109             0.781
+neighbor hold 6 months   11.259  23.269   0.521    0.518  -33.353               -66.408        -0.035             0.563
+neighbor hold 24 months   7.391  21.975   0.377    0.367  -57.366               -63.937        -0.179             0.943
+
+== 72 dividend initiations: train 2020-2022 ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold          7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#72 hold 12 months       13.141  32.909   0.516    0.513  -41.326               -42.572         0.128             0.363
+neighbor hold 6 months    3.343  37.281   0.253    0.255  -47.606               -47.091        -0.135             0.627
+neighbor hold 24 months  14.789  30.575   0.579    0.575  -40.558               -40.052         0.191             0.264
+
+== 72 dividend initiations: test 2023 on ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         17.876  15.428   0.854    0.837  -18.755                   NaN           NaN               NaN
+#72 hold 12 months        8.472  20.126   0.283    0.283  -29.383               -24.035        -0.571             0.935
+neighbor hold 6 months    0.842  25.300  -0.020   -0.022  -44.034               -29.542        -0.874             0.969
+neighbor hold 24 months   7.034  18.827   0.218    0.230  -26.454               -22.603        -0.636             0.964
+
+72 dividend initiations: KILL; test p 0.9349 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor hold 6 months same sign
+    pass  neighbor hold 24 months same sign

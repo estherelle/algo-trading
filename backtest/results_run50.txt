@@ -1,0 +1,43 @@
+############################## #73 post-split drift ##############################
+rank day 2018-05-31: 2271 companies with market value; universe 1271; cap range $0M-$2,834M
+rank day 2019-05-31: 2390 companies with market value; universe 1390; cap range $0M-$2,687M
+rank day 2020-05-29: 2498 companies with market value; universe 1498; cap range $0M-$2,678M
+rank day 2021-05-28: 2689 companies with market value; universe 1689; cap range $5M-$5,127M
+rank day 2022-05-31: 2930 companies with market value; universe 1930; cap range $0M-$4,527M
+rank day 2023-05-31: 3047 companies with market value; universe 2000; cap range $16M-$3,752M
+rank day 2024-05-31: 3188 companies with market value; universe 2000; cap range $37M-$4,103M
+rank day 2025-05-30: 3320 companies with market value; universe 2000; cap range $49M-$3,894M
+rank day 2026-05-29: 3466 companies with market value; universe 2000; cap range $73M-$4,435M
+events: 374 ({'S&P 500': 279, 'small/mid': 95})
+per year: 2002 11, 2003 11, 2004 25, 2005 26, 2006 23, 2007 22, 2008 6, 2010 4, 2011 10, 2012 10, 2013 13, 2014 9, 2015 16, 2016 9, 2017 6, 2018 11, 2019 15, 2020 14, 2021 26, 2022 23, 2023 18, 2024 28, 2025 18, 2026 20
+#73 hold 12 months: stocks held, median 14, days with none 164
+neighbor hold 6 months: stocks held, median 7, days with none 297
+neighbor hold 24 months: stocks held, median 26, days with none 12
+
+== 73 post-split drift: history 2003-2019 (not gated) ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         10.076  17.888   0.555    0.526  -55.189                   NaN           NaN               NaN
+#73 hold 12 months        9.857  20.562   0.498    0.489  -54.759               -61.078        -0.057             0.671
+neighbor hold 6 months    7.692  22.040   0.389    0.376  -54.895               -64.064        -0.166             0.824
+neighbor hold 24 months  12.986  20.061   0.646    0.625  -52.719               -60.022         0.091             0.156
+
+== 73 post-split drift: train 2020-2022 ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold          7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#73 hold 12 months        3.913  26.291   0.248    0.242  -34.078               -35.232        -0.140             0.686
+neighbor hold 6 months    9.756  27.050   0.450    0.462  -23.084               -36.105         0.062             0.435
+neighbor hold 24 months   9.295  27.629   0.432    0.426  -37.304               -36.764         0.044             0.437
+
+== 73 post-split drift: test 2023 on ==
+                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#73 hold 12 months       13.327  19.710   0.507    0.508  -21.184               -23.583        -0.344             0.855
+neighbor hold 6 months   15.211  22.666   0.541    0.555  -23.167               -26.784        -0.310             0.783
+neighbor hold 24 months  15.863  18.701   0.642    0.640  -20.249               -22.466        -0.209             0.761
+
+73 post-split drift: KILL; test p 0.8545 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor hold 6 months same sign
+    pass  neighbor hold 24 months same sign

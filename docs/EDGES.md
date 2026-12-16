@@ -1153,3 +1153,6 @@ close of expiration Friday (or Thursday when Friday is a holiday); T-bills other
 Neighbors (gate): Monday to Thursday of expiration week; expiration week plus the following week.
 Long history (reported, not gated): ^GSPC with T-bills, 1990-2019. Pass rule: the owner's full rule;
 p against 0.05/74.
+
+**Update after trial #74:** dividend initiations (#72), post-split drift (#73) and option-expiration
+week (#74) were killed (backtest/RESULTS_run49.md, RESULTS_run50.md, RESULTS_run51.md).
