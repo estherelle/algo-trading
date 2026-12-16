@@ -547,3 +547,16 @@ Cohen, Malloy and Pomorski (2012); Alldredge and Blank (2019) on cluster buying.
 - **Attacking it:** the research finds the effect strongest in small firms; S&P 500 clusters are
   rarer and better watched, so the edge may be small here. Insiders often buy after price falls
   (contrarian), which can mean holding falling stocks.
+
+## Run 27 pre-registration: insider cluster buying in small/mid caps (trial #43), before running
+
+#42's rule, unchanged (clusters of 2+ director/officer open-market purchases of at least $10,000
+within 30 days, signal at the completing Form 4's filing date, 90-day cooldown), applied to
+run 15's universe instead of the S&P 500: ranks 1,001-3,000 by market value each June, price
+of at least $3, 20-day dollar volume of at least $1M, 0.25% per side, 20 slots. Holds 60
+(main), 30 and 90. Pass rule and windows as run 15. The research finds insider-purchase
+returns concentrated in small firms (Lakonishok and Lee 2001).
+
+Known bias: free prices miss companies delisted since (47% of 2020 small-cap EPS filers have no
+current listing). Insider buying before a failure would be missing, which flatters the result;
+a pass is provisional on that.

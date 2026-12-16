@@ -1,0 +1,29 @@
+130508 qualifying insider purchases (director/officer, >= $10k), all companies; 17907 cluster signals; 726 in S&P 500 members with prices; per year {2012: 22, 2013: 33, 2014: 26, 2015: 44, 2016: 60, 2017: 49, 2018: 66, 2019: 69, 2020: 81, 2021: 32, 2022: 54, 2023: 56, 2024: 41, 2025: 67, 2026: 26}
+
+== history 2013-2019 (not gated) ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              14.606  12.815   1.069    1.002  -19.349                   NaN           NaN               NaN
+42 Insider clusters, hold 60   8.925  11.149   0.755    0.749  -21.625               -16.945        -0.315             0.867
+42 Insider clusters, hold 30   3.774   7.459   0.433    0.430  -14.192               -11.423        -0.637             0.972
+42 Insider clusters, hold 90  10.876  12.057   0.854    0.850  -17.916               -18.262        -0.215             0.801
+
+== train 2020-2022 ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold               7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+42 Insider clusters, hold 60   3.111  25.174   0.217    0.208  -37.674               -33.933        -0.171             0.686
+42 Insider clusters, hold 30  -1.343  21.722   0.011    0.011  -35.263               -29.807        -0.377             0.825
+42 Insider clusters, hold 90   1.822  27.028   0.174    0.165  -38.662               -36.079        -0.214             0.740
+
+== test 2023 on ==
+                              CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              17.656  15.418   0.842    0.825  -18.755                   NaN           NaN               NaN
+42 Insider clusters, hold 60   8.628  13.070   0.357    0.367  -16.141               -16.012        -0.485             0.867
+42 Insider clusters, hold 30   5.697   8.956   0.166    0.162  -14.743               -11.036        -0.677             0.930
+42 Insider clusters, hold 90   9.022  14.001   0.368    0.377  -17.689               -17.109        -0.474             0.870
+
+42 Insider cluster buying: KILL; test p 0.8674 (multiple-testing bar 0.0012)
+    FAIL  test Sharpe above SPY, hold 30
+    FAIL  test Sharpe above SPY, hold 60
+    FAIL  test Sharpe above SPY, hold 90
+    FAIL  test MaxDD (hold 60) smaller than SPY at same vol
+    FAIL  train Sharpe (hold 60) not below SPY

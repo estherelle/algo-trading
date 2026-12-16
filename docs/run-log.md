@@ -30,6 +30,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 23 (trial 37) | 2026-12-16 | edges/run23.py | run 15 universe; XBRL EPS; 8-K dates | small/mid-cap earnings-surprise drift (docs/EDGES.md run 23) | Killed at stage 1 (upper bound): test Sharpe 0.39 vs 0.86 at hold 60; all holds trail SPY. See backtest/RESULTS_run23.md |
 | 24 (trials 38-40) | 2026-12-16 | edges/run24.py | Cboe CNDR, BFLY, CLLZ indexes; Yahoo SPY, ^IRX | S&P 500 option spreads: iron condor, iron butterfly, put-spread collar (docs/EDGES.md run 24) | All killed: below SPY's Sharpe in every window; condor and butterfly even before costs. See backtest/RESULTS_run24.md |
 | 25 (trial 41) | 2026-12-16 | edges/run25.py | SEC 8-K dates 2010 on; run 4 prices | earnings announcement premium (docs/EDGES.md run 25) | Killed: test Sharpe 0.50 vs 0.84; 2013-2019 0.60 vs 1.07. See backtest/RESULTS_run25.md |
+| 26 (trial 42) | 2026-12-16 | edges/run26.py | SEC insider data sets 2012 Q1-2026 Q1; run 4 prices | insider cluster buying, S&P 500 (docs/EDGES.md run 26) | Killed: test Sharpe 0.36 vs 0.84; trails SPY in every window. See backtest/RESULTS_run26.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted
