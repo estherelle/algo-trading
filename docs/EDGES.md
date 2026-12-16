@@ -623,3 +623,28 @@ this family's 2018-on behaviour is partly known; these are new trials because th
 
 **Phase 1 status (2026-12-16):** complete. #45-#48 were all killed (backtest/RESULTS_run29.md).
 Nothing honest is left to test in this family without tuning on seen results.
+
+## Run 30 pre-registration: FINRA short interest (trials #49-#50; owner's plan, phase 2a), before any short-interest data was downloaded
+
+Edge (who loses): short sellers are mostly informed (Asquith, Pathak and Ritter 2005; Boehmer,
+Jones and Zhang 2008). When they cover, or barely bother to short a stock, the other side of
+their past trades and the market's slow reading of the data lose. Long only, so the trades are
+stocks short sellers are leaving or avoiding. Research for the long side: Boehmer, Huszar and
+Jordan (2010), "The good news in short interest" (lightly shorted stocks earn positive abnormal
+returns).
+
+- **Data:** FINRA consolidated short interest (free API, from 2018), the mid-month settlement
+  date each month. It counts as known 8 business days after settlement (FINRA publishes about
+  7 business days later); the portfolio is formed at that day's close and held until the next
+  month's formation day.
+- **Universe:** point-in-time S&P 500 members with prices. Equal weight; 0.07% per side on
+  the names that change.
+- **#49 short interest falling:** the decile with the biggest one-month percentage drop in shares
+  short (this month's mid-month figure vs last month's). Names with a split flag in either
+  month are excluded.
+- **#50 lightly shorted:** the decile with the lowest days to cover (shares short / average daily
+  volume, as FINRA reports it).
+- **Neighbors (gate, each trial):** the quintile and the 5% tail.
+- **Pass rule (owner's full rule):** test (2023 on) Sharpe above SPY's; test drawdown smaller than
+  SPY's at the same volatility; train (2020-2022) Sharpe not below SPY's; neighbors agree.
+  2018-2019 reported, not gated. p against 0.05/49 and 0.05/50.
