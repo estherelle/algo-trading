@@ -1209,3 +1209,6 @@ market.
   previous month ends (at least 36 of them); T-bills otherwise. 0.07% per side per switch.
 - **Neighbors (gate):** 3-month and 12-month windows. **Pass rule:** the owner's full rule; 2016-2019
   reported, not gated. p against 0.05/78.
+
+**Update after trial #78:** VIX term-structure timing (#77, failed only the test Sharpe, 0.83 vs 0.85)
+and aggregate insider buying (#78) were killed (backtest/RESULTS_run54.md).

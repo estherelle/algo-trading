@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #76)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #78)
 
-**No strategy has passed the owner's full rule in 76 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 78 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -66,6 +66,13 @@ but with a deeper drawdown, and it trailed SPY in 2020-2022 and in 2007-2019.
 option-expiration week (-0.25).
 
 **#75-#76 (killed):** weekly reversal in S&P 500 stocks (test Sharpe 0.43) and country momentum (0.53).
+
+**#77 VIX term-structure timing (killed, near-miss):** SPY when VIX is below VIX3M, else T-bills. From
+2023 on: 14.9% a year, Sharpe 0.83 vs 0.85, worst loss -13.9% vs -18.8%. It passed 2020-2022 and both
+neighbors. Like #47 it reduces risk rather than adding return; it trailed SPY's Sharpe in 2007-2019.
+It is tradable in a cash account (SPY and a T-bill ETF; VIX and VIX3M are published daily).
+
+**#78 aggregate insider buying (killed).**
 
 ## Data sources that would open genuinely new trials (none bought)
 

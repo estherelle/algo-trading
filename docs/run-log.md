@@ -58,6 +58,8 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 51 (trial 74) | 2026-12-16 | edges/run51.py | Yahoo SPY, ^GSPC, ^IRX | SPY in option-expiration week, T-bills otherwise (docs/EDGES.md runs 49-51) | Killed: test Sharpe -0.25 vs 0.85; train -1.05 vs 0.39. See backtest/RESULTS_run51.md |
 | 52 (trial 75) | 2026-12-16 | edges/run52.py | run 4 prices | weekly reversal: 50 biggest past-week losers among S&P 500 members, weekly (docs/EDGES.md runs 52-53) | Killed: test Sharpe 0.43 vs 0.85; train 0.40 vs 0.39. See backtest/RESULTS_run52.md |
 | 53 (trial 76) | 2026-12-16 | edges/run52.py | Yahoo SPY and 21 iShares country ETFs | country momentum: top 3 by 12-1 month return, monthly (docs/EDGES.md runs 52-53) | Killed: test Sharpe 0.53 vs 0.85; train 0.28 vs 0.39. See backtest/RESULTS_run52.md |
+| 54 (trial 77) | 2026-12-16 | edges/run54.py | Yahoo ^VIX, ^VIX3M, SPY, ^IRX | SPY when VIX/VIX3M below 1, T-bills otherwise (docs/EDGES.md runs 54-55) | Killed (near-miss): test Sharpe 0.83 vs 0.85; drawdown, train and neighbors passed. See backtest/RESULTS_run54.md |
+| 55 (trial 78) | 2026-12-16 | edges/insider_agg_fetch.py, edges/run54.py | SEC insider data sets 2012-2026 Q1 (P and S counts) | SPY when the aggregate insider net purchase ratio is above its past median (docs/EDGES.md runs 54-55) | Killed: test Sharpe 0.79 vs 0.85; train 0.23 vs 0.39; 3-month neighbor opposite sign. See backtest/RESULTS_run54.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted
