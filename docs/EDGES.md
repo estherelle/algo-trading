@@ -583,3 +583,40 @@ French (2008).
 - **Pass rule (owner's):** test (2023 on) Sharpe above SPY's; test drawdown smaller than SPY's
   at the same volatility; train (2020-2022) Sharpe not below SPY's; neighbors agree. 2013-2019
   reported, not gated (prices cover 86-94% of members). p against 0.05/44.
+
+## Plan from the owner (2026-12-16), sent from another session
+
+Phase 1: risk-managed SPY core (trials #45-#48). Phase 2: data not yet used, one family at a time,
+only with published evidence: (a) FINRA short interest, (b) options signals (put/call, IV skew)
+if free history exists, (c) cross-asset time-series momentum on liquid ETFs, (d) smaller stocks
+only with long, clean history. Phase 3: anything that passes the full rule gets its own paper
+ledger with a fixed gate of closed trades; a backtest pass alone is not a winner.
+
+## Run 29 pre-registration: risk-managed SPY core (trials #45-#48), before running
+
+Edge claimed by the research: trend and volatility filters do not raise long-run returns much,
+but they sidestep part of the deepest drawdowns, because crashes cluster in high-volatility,
+below-trend periods (Faber 2007; Moreira and Muir 2017; Antonacci 2014; Hurst, Ooi and Pedersen
+2017). No leverage (cash account): weights stay between 0 and 1, and the rest is in T-bills
+(13-week rate, ^IRX). Signals use closes up to day t; trades fill at the close of day t+1. Costs:
+0.07% per side on the traded fraction.
+
+**Overlap disclosed.** Run 2 tested leveraged versions (2x volatility target, 2x/3x 200-day
+rules) and classic dual momentum (GEM, with bonds), on 2018 on. Those results were seen, so
+this family's 2018-on behaviour is partly known; these are new trials because the rules
+(no leverage, TLT, the owner's full rule with neighbors) differ.
+
+- **#45 200-day trend:** SPY when its close is above its 200-day simple average, else T-bills.
+  Neighbors: 150 and 250 days.
+- **#46 10-month trend:** at each month end, SPY for the next month if its close is above the
+  average of the last 10 month-end closes, else T-bills. Neighbors: 8 and 12 months.
+- **#47 volatility target:** weight in SPY = min(1, 12% / annualized 20-day realized
+  volatility), recomputed daily. Neighbors: 10% and 15% targets.
+- **#48 dual momentum:** at each month end, rank SPY, EFA and TLT by 12-month total return.
+  Hold the top one if its return beats T-bills over the same 12 months, else T-bills.
+  Neighbors: 6- and 9-month lookbacks.
+- **Pass rule (owner's full rule, as runs 9-14):** test (2023 on) Sharpe above SPY's; test max
+  drawdown smaller than SPY's at the same volatility; train (2020-2022) Sharpe not below
+  SPY's; both neighbors' test Sharpe minus SPY's has the same sign. Reported: Sharpe and max
+  drawdown against plain buy-and-hold SPY, 2x costs, time in SPY, and 2003-2019 (not gated).
+  Each is its own trial; p against 0.05/48.
