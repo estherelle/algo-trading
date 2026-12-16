@@ -1265,3 +1265,26 @@ Who loses: index funds that must buy at reconstitution. Not tested before.
   weakens the cutoff effect.
 
 **Update after trial #81:** Russell 1000-to-2000 movers (#81) were killed (backtest/RESULTS_run58.md).
+
+## Runs 59-60 pre-registration (trials #82-#83), before running
+
+Inverse and short-volatility ETFs give a cash account short exposure by buying a fund, with no
+borrowing or short selling.
+
+**Run 59, time-series momentum with an inverse ETF (#82).** Moskowitz, Ooi and Pedersen (2012,
+"Time series momentum"): an asset's own past 12-month excess return predicts its next month,
+long and short. Who loses: investors slow to react to trends; hedgers. Not tested before: #45-#46
+used trend for SPY versus T-bills only. Rule: at each month end, if SPY's 12-month total return
+exceeds the T-bill return over the same 12 months, hold SPY next month; otherwise hold SH
+(ProShares Short S&P 500, -1x daily). 0.07% per side per switch. Neighbors (gate): 6-month and
+9-month lookbacks. Pass rule: the owner's full rule; 2007-2019 reported, not gated. p against 0.05/83.
+
+**Run 60, short volatility with a term-structure filter (#83).** Carr and Wu (2009, "Variance risk
+premiums") and Simon and Campasano (2014, "The VIX futures basis"): implied volatility is priced above
+realized volatility on average, and short VIX futures positions earn this premium when the curve is
+in contango. Who loses: buyers of volatility insurance. Not tested before: run 18 (#34) sold S&P 500
+options through ^PUT and XYLD, not VIX futures. Rule: hold SVXY (ProShares Short VIX Short-Term
+Futures, -1x until February 2018, then -0.5x) on the next day when VIX / VIX3M at today's close is
+below 1; T-bills otherwise. 0.07% per side per switch. Neighbors (gate): thresholds 0.95 and 0.90.
+Pass rule: the owner's full rule; 2012-2019 reported, not gated (it includes SVXY's -80% day,
+February 5, 2018). p against 0.05/83.
