@@ -1015,3 +1015,28 @@ free-data, long-only family with published evidence remains untested in this pro
 tested families would be tuning on seen results. New trials need either a new data source (see
 docs/CANDIDATES.md for paid options) or a new idea from the owner. The forward paper ledgers keep
 running daily.
+
+## Run 43 pre-registration: 13F best ideas in small and mid caps (trial #66), before running
+
+Research: Cohen, Polk and Silli (2010) find the best-ideas premium is largest in smaller, less
+liquid stocks, where managers' information matters most. Trial #64 tested S&P 500 stocks only.
+This is a new universe, chosen for the reason the paper gives, after #64's result was seen, which
+is disclosed here. The owner's goal allows smaller stocks with history and data.
+
+- **Universe:** run 15's ranks 1,001-3,000 by market value, set each July from 2018 (currently
+  listed companies only, data/smallmid/listed.csv; companies that died are missing, which flatters
+  results, as in run 15).
+- **Filings and mapping:** as run 41 with amendment 1. Names come from data/sec/companies.csv for
+  the listed CIKs. An exact name match is accepted without the price check only if the name points
+  to one company. Names shared by several companies, and prefix matches, need the price check.
+- **Best idea:** for each filing manager with at least 20 matched holdings in the universe at the
+  quarter end, weight = value / that manager's matched universe value. Market weight = the stock's
+  value over all filers / the total. The best idea is the stock with the largest weight minus
+  market weight.
+- **Portfolio:** each stock weighted by the number of managers whose best idea it is. Formed as in
+  run 41 (first trading day at least 46 days after the quarter end), held to the next formation.
+  0.25% per side (run 15's small/mid cost).
+- **Neighbors (gate):** equal weight in each distinct best idea; each manager's top 3.
+- **Pass rule:** the owner's full rule against SPY (train 2020-2022, test 2023 on). p against
+  0.05/66. The first formation is in August 2018, so there is little history before the train
+  window.
