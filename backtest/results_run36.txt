@@ -1,0 +1,44 @@
+
+== history 1994-2019 (not gated) ==
+                                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  In SPY %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                            9.744  18.371   0.469    0.452  -55.189       NaN                   NaN           NaN               NaN
+#58 credit spread <= 252-day average        7.290   9.878   0.522    0.363  -24.442    53.697               -32.718         0.053             0.389
+   #58 neighbor 126-day average             6.179  10.063   0.411    0.289  -26.775    52.643               -33.279        -0.058             0.622
+   #58 neighbor 504-day average             8.712   9.702   0.666    0.448  -26.296    51.589               -32.180         0.197             0.151
+#59 10y-3m curve > 0                        9.048  17.833   0.442    0.411  -55.189    92.408               -53.962        -0.027             0.715
+   #59 neighbor 10y-2y > 0                  9.553  17.682   0.471    0.436  -55.189    92.102               -53.613         0.001             0.490
+   #59 neighbor 10y-3m 20-day average > 0   9.304  17.904   0.454    0.423  -55.189    92.942               -54.125        -0.015             0.632
+
+== train 2020-2022 ==
+                                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  In SPY %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                            7.618  24.990   0.388    0.367  -33.717       NaN                   NaN           NaN               NaN
+#58 credit spread <= 252-day average        4.396  10.883   0.377    0.270  -16.108    54.101               -15.749        -0.010             0.507
+   #58 neighbor 126-day average             4.833  12.061   0.386    0.289  -26.160    62.698               -17.358        -0.002             0.501
+   #58 neighbor 504-day average            -1.551  12.435  -0.126   -0.088  -32.804    57.937               -17.865        -0.514             0.813
+#59 10y-3m curve > 0                       12.011  23.791   0.563    0.507  -28.319    91.931               -32.300         0.176             0.162
+   #59 neighbor 10y-2y > 0                  7.931  23.109   0.413    0.344  -33.717    83.201               -31.484         0.025             0.456
+   #59 neighbor 10y-3m 20-day average > 0  12.371  23.464   0.581    0.533  -24.510    94.048               -31.909         0.194             0.168
+
+== test 2023 on ==
+                                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  In SPY %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                           17.703  15.419   0.845    0.828  -18.755       NaN                   NaN           NaN               NaN
+#58 credit spread <= 252-day average       10.681  11.031   0.571    0.458  -12.065    67.271               -13.572        -0.274             0.764
+   #58 neighbor 126-day average             9.363  10.177   0.492    0.391  -12.049    65.559               -12.535        -0.353             0.801
+   #58 neighbor 504-day average             7.212  11.315   0.278    0.215  -12.089    65.660               -13.914        -0.567             0.938
+#59 10y-3m curve > 0                        6.583   9.631   0.247    0.159  -11.619    41.088               -11.866        -0.598             0.914
+   #59 neighbor 10y-2y > 0                  9.411  12.903   0.416    0.312  -18.755    57.704               -15.813        -0.429             0.932
+   #59 neighbor 10y-3m 20-day average > 0   4.085   9.312  -0.002   -0.001  -11.619    39.074               -11.474        -0.847             0.970
+
+#58 credit spread <= 252-day average: KILL; test p 0.7639 (multiple-testing bar 0.0009)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  #58 neighbor 126-day average same sign
+    pass  #58 neighbor 504-day average same sign
+
+#59 10y-3m curve > 0: KILL; test p 0.9144 (multiple-testing bar 0.0008)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  #59 neighbor 10y-2y > 0 same sign
+    pass  #59 neighbor 10y-3m 20-day average > 0 same sign
