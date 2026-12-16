@@ -771,3 +771,80 @@ Owner's plan (2026-12-16, second), one fixed spec with no tuning.
 - **Not tradable in this account:** the sleeve needs short selling, which a cash account cannot do.
   Even a pass would only show whether such a sleeve would have helped, not a strategy the owner
   can run on Robinhood as set up.
+
+## Owner's third plan (2026-12-16): microcap earnings drift, then phase 4
+
+Free data only, nothing bought. Order: microcap earnings drift first, then phase 4: (a) SPY calendar
+effects, (b) SPY macro risk filters from FRED, (c) Lazy Prices, (d) overnight vs intraday.
+
+**Phase 4a and 4d were already tested; no new trials.**
+- 4a: turn-of-month (#22) and pre-FOMC drift (#26, using the Fed's FOMC calendar) were run with the
+  owner's rule in runs 9-10 and killed. Turn-of-month: test Sharpe 0.28 vs SPY 0.85. Pre-FOMC: -0.73.
+  The research's own long histories show both shrank after publication (turn-of-month t 5.65
+  before 1988, 0.63 since 2018; pre-FOMC t 3.31 in 1994-2017, then gone).
+- 4d: SPY close-to-open (#23) was killed in run 9 (test Sharpe -3.61): the overnight return is
+  real before costs, but two trades a day cost a retail account far more.
+  - The same arithmetic applies to any large cap traded daily: 2 x 0.07% x 252 days is about 35%
+    a year in costs.
+  - The cross-sectional version (Lou, Polk and Skouras 2019) holds the overnight leg long and
+    short daily, which a cash account cannot do.
+  - Re-running identical rules would be a repeat, not a test.
+
+## Run 35 pre-registration: microcap earnings drift (trial #57), before running
+
+Research: post-earnings drift now survives mainly in the smallest stocks (Martineau 2022;
+Subrahmanyam 2025, reported in the UCLA Anderson Review). Run 23 (#37) tested ranks 1,001-3,000;
+this tests the smallest stocks.
+
+- **Universe:** each June, companies whose market value (SEC shares outstanding x close) is below
+  the NYSE 20th-percentile breakpoint (Ken French's ME breakpoints file), from run 15's listing
+  data. At each event: close of at least $2 and 20-day average dollar volume of at least $250,000,
+  so a 5% position of a $1,000 account is a tiny fraction of a day's trading. Only companies with
+  at least 2 years of price history before the event ("long history").
+- **Signal:** run 12's surprise (seasonal random walk on quarterly basic EPS, at least 6 of the past
+  8 changes), dated at the 8-K item 2.02 release; buy at the next close when it is above the 90th
+  percentile of the universe's surprises over the previous 365 days (at least 50). Two stages as
+  run 23: stage 1 uses XBRL EPS (an upper bound, since it appears only at the 10-Q); only if stage
+  1 passes is it re-run with EPS read from the press releases.
+- **Trade:** 20 slots of 5%; hold 60 trading days (main), 30 and 90; idle money in SHY.
+- **Costs:** 0.75% per side (spread plus impact for microcaps); 1.5% per side also reported.
+- **Pass rule (as run 15):** test Sharpe above SPY's for all three holds; the 60-day hold's test
+  drawdown smaller than SPY's at the same volatility; its train Sharpe not below SPY's. Train
+  2020-2022, test 2023 on. p against 0.05/57.
+- **Survivorship, stated plainly:** free daily prices exist only for companies still listed. SEC
+  EDGAR has the filings of companies that died since but not their prices, so they cannot be
+  added; this bias is largest in microcaps and flatters the result. The share of 2020 earnings
+  filers in the microcap range with no current price data is measured and reported.
+
+## Run 36 pre-registration: SPY macro risk filters from FRED (trials #58-#59), before any FRED data was downloaded
+
+Research: credit spreads lead stock market stress (Gilchrist and Zakrajsek 2012). An inverted
+yield curve predicts recessions (Estrella and Mishkin 1998), though its timing for stocks is weak.
+- **#58 credit spread:** SPY when Moody's BAA corporate yield minus the 10-year Treasury (FRED
+  BAA10Y, daily) is at or below its own 252-trading-day average, else T-bills. Neighbors: 126- and
+  504-day averages.
+- **#59 yield curve:** SPY when the 10-year minus 3-month Treasury spread (FRED T10Y3M, daily) is
+  above zero, else T-bills. Neighbors: 10-year minus 2-year (T10Y2Y) above zero; T10Y3M's 20-day
+  average above zero.
+- **Timing:** each day uses the FRED value of the previous day (published with a lag); trades at
+  the close, then held. 0.07% per side on switches. T-bills earn ^IRX.
+- **Pass rule:** the owner's full rule (test 2023 on Sharpe above SPY's, drawdown smaller than SPY's
+  at the same volatility, train 2020-2022 Sharpe not below SPY's, neighbors agree). 1994-2019
+  reported, not gated. p against 0.05/58 and 0.05/59.
+
+## Run 37 pre-registration: Lazy Prices (trial #60), before any filing text was downloaded
+
+Research: Cohen, Malloy and Nguyen (2020), "Lazy Prices". Firms whose annual report changes little
+from last year's ("non-changers") outperform firms that change it a lot, and investors are slow to
+read the changes. Long only, so the trade is the non-changers.
+- **Text:** each point-in-time S&P 500 member's 10-K (primary document from EDGAR), 2011 on, as plain
+  lower-case words. Similarity = cosine similarity of word-count vectors between a 10-K and the same
+  company's previous 10-K.
+- **Portfolio:** at each month end from 2013, members whose latest 10-K was filed in the past 12
+  months are ranked by that similarity. The top quintile (most similar) is held equal weight for
+  the month; 0.07% per side on names that change.
+- **Neighbors (gate):** the top tercile and the top decile.
+- **Pass rule:** the owner's full rule (train 2020-2022, test 2023 on); 2013-2019 reported, not
+  gated. p against 0.05/60.
+- **Known before running:** in the paper much of the long-short return comes from the changers'
+  underperformance (the short side), so the long-only side may be weak.
