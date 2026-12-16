@@ -1,0 +1,46 @@
+13F rows kept: 31704254; periods used: 54
+    period  cusips mapped  tickers  members  managers (>=20)  distinct best ideas
+2013-06-30           1691      352      497             1809                  263
+2014-06-30           1645      357      498             2039                  277
+2015-06-30           1624      367      499             2165                  274
+2016-06-30           1737      386      505             2243                  299
+2017-06-30           1281      402      506             2411                  307
+2018-06-30           1621      409      506             2636                  324
+2019-06-30           1626      423      505             2848                  317
+2020-06-30           1611      443      505             3067                  302
+2021-06-30           1302      450      505             3014                  320
+2022-06-30           1297      464      503             3725                  341
+2023-06-30           1457      475      503             3963                  350
+2024-06-30           1503      484      503             4414                  347
+2025-06-30           1684      489      503             4930                  347
+2026-06-30           1975      500      503             5522                  351
+formations: 54, 2013-08-15 to 2026-11-16
+largest weights, period 2026-06-30: AAPL 16.0%, NVDA 6.1%, BRK.B 5.4%, GOOGL 4.6%, STT 4.5%, JPM 3.5%, AMZN 3.5%, GOOG 3.1%, GS 3.0%, MU 2.3%
+
+== history mid-2013 to 2019 (not gated) ==
+                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                     13.170  12.924   0.958    0.899  -19.349                   NaN           NaN               NaN
+#64 best idea, weighted by managers  13.594  13.270   0.965    0.909  -20.178               -19.838         0.007             0.462
+neighbor best idea, equal weight     12.858  12.966   0.934    0.870  -20.057               -19.408        -0.024             0.633
+neighbor top 3 per manager           13.734  13.027   0.990    0.929  -19.512               -19.494         0.032             0.270
+
+== train 2020-2022 ==
+                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                      7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#64 best idea, weighted by managers   8.844  26.321   0.424    0.406  -33.172               -35.266         0.036             0.343
+neighbor best idea, equal weight      8.450  25.995   0.413    0.387  -38.316               -34.889         0.025             0.427
+neighbor top 3 per manager            8.228  25.471   0.407    0.391  -33.309               -34.279         0.019             0.367
+
+== test 2023 on ==
+                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                     17.892  15.429   0.855    0.838  -18.755                   NaN           NaN               NaN
+#64 best idea, weighted by managers  19.563  16.158   0.911    0.903  -20.787               -19.592         0.056             0.313
+neighbor best idea, equal weight     13.245  13.907   0.643    0.637  -16.885               -16.986        -0.212             0.820
+neighbor top 3 per manager           18.151  15.215   0.879    0.870  -19.273               -18.508         0.024             0.383
+
+64 13F best ideas: KILL; test p 0.3125 (multiple-testing bar 0.0008)
+    pass  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    FAIL  neighbor best idea, equal weight same sign
+    pass  neighbor top 3 per manager same sign

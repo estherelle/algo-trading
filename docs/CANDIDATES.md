@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #63)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #64)
 
-**No strategy has passed the owner's full rule in 63 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 64 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -40,6 +40,12 @@ momentum, top 3 of 11 by 6-month return (0.22), and the high-volume return premi
 from 2023 on (Sharpe 0.86 vs 0.85, worst loss -14.8% vs -18.8%) and beat it in 2020-2022 (0.65 vs
 0.39), but it was a neighbor, chosen here only after seeing results. It is listed as a near-miss,
 not a candidate.
+
+**#64 13F best ideas (killed, near-miss):** each 13F manager's largest overweight among S&P 500
+stocks, weighted by how many managers pick it. It beat SPY's Sharpe from 2023 on (0.91 vs 0.86,
+p 0.31) and in 2020-2022 (0.42 vs 0.39), but its worst loss was deeper than SPY's at the same
+volatility, and the equal-weight version trailed (0.64). It holds mostly mega-caps (Apple 16% in
+mid-2026), so it behaves like a more concentrated index rather than a source of stock-picking skill.
 
 ## Data sources that would open genuinely new trials (none bought)
 

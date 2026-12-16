@@ -20,9 +20,11 @@ MAIN = "#64 best idea, weighted by managers"
 
 
 def load_rows():
-    fs = sorted(glob.glob(os.path.join(ff.OUT, "rows_*.csv.gz")))
-    df = pd.concat(pd.read_csv(f, dtype={"cusip": str, "filer": str, "acc": str}, parse_dates=["period", "fd"]) for f in fs)
-    return df.drop_duplicates(["acc", "cusip", "value", "shares"])
+    """One file at a time (memory): each quarter's timely filings sit in a single file."""
+    for f in sorted(glob.glob(os.path.join(ff.OUT, "rows_*.csv.gz"))):
+        df = pd.read_csv(f, usecols=["period", "acc", "cusip", "name", "title", "value", "shares"],
+                         dtype={"cusip": str, "acc": str, "name": str, "title": str}, parse_dates=["period"])
+        yield df.drop_duplicates(["acc", "cusip", "value", "shares"])
 
 
 def main():
@@ -32,14 +34,15 @@ def main():
     A, R, _ = r4.load_prices()
     etf = pd.DataFrame({t: b._yahoo_chart(t)["Close"] for t in ["SPY", "SHY"]})
     idx = etf.index[etf.index >= "2013-01-01"]
-    rows = load_rows()
-    print(f"13F rows kept: {len(rows)}; periods {rows.period.min().date()} to {rows.period.max().date()}; "
-          f"filings {rows.acc.nunique()}")
     port = {}
     diag = []
-    for P, g in rows.groupby("period"):
-        if P < pd.Timestamp("2013-03-01"):
+    nrows, seen = 0, set()
+    for P, g in ((P, g) for rows in load_rows() for P, g in rows.groupby("period")):
+        nrows += len(g)
+        if P < pd.Timestamp("2013-03-01") or len(g) < 1000:
             continue
+        assert P not in seen, f"period {P.date()} in two files"
+        seen.add(P)
         members = set(r4.members_at(mem, P))
         cik_t = {}
         for t in members:
@@ -86,13 +89,15 @@ def main():
             port.setdefault(k, {})[P] = wt
         diag.append({"period": P.date(), "cusips mapped": len(cmap), "tickers": g.t.nunique(), "members": len(members),
                      "managers (>=20)": len(ok), "distinct best ideas": tilt.groupby("acc").head(1).t.nunique()})
-    d = pd.DataFrame(diag)
+    print(f"13F rows kept: {nrows}; periods used: {len(seen)}")
+    d = pd.DataFrame(diag).sort_values("period")
     print(d.iloc[::4].to_string(index=False))
     A, R = A.reindex(idx), R.reindex(idx)
     A = r4.apply_delisting(A, R, idx[-1])
     irx = b._yahoo_chart("^IRX")["Close"].reindex(idx).ffill()
     cash = (irx / 100 / 252).fillna(0)
     spy = etf["SPY"].reindex(idx).pct_change()
+    port = {k: dict(sorted(v.items())) for k, v in port.items()}
     periods = sorted(port[MAIN])
     form = [idx[idx.searchsorted(P + pd.Timedelta(days=46))] for P in periods if idx.searchsorted(P + pd.Timedelta(days=46)) < len(idx) - 1]
     print(f"formations: {len(form)}, {form[0].date()} to {form[-1].date()}")
