@@ -395,3 +395,11 @@ trade, a parser reads basic EPS from the press release. It is validated on past 
 against the XBRL value; it must match on at least 90% of the releases it parses, or paper
 trading uses run 13's 10-Q-date rule instead. Paper trades are logged in
 forward/pead_ledger.csv at the next close after the release, with no orders placed.
+
+## Run 20 pre-registration: trial #36, walk-forward optimized earnings drift at the 10-Q date (before running)
+
+The tradable-with-free-data version of #35. The procedure is identical (the same nine settings,
+yearly choice by past Sharpe, a round trip charged on a switch, the owner's rule and rule B),
+except that each event is dated when its EPS first appears in SEC XBRL data (the 10-Q or
+10-K filing), as in run 13. If it passes, paper trading switches to the settings the
+walk-forward chooses for 2026 (and re-chooses each January).

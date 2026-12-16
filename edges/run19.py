@@ -39,7 +39,12 @@ def sharpe(r, cash):
 
 
 def main():
+    global N_TRIALS
     ev = e12.events()
+    if "--at-10q" in sys.argv:   # run 20 (trial #36): act when the EPS is first filed in XBRL
+        N_TRIALS = 36
+        ev = ev.assign(date=ev["filed"]).sort_values("date")
+        print("Trial #36: events dated at the 10-Q/10-K filing")
     ev = ev[ev.date >= "2018-01-01"]
     A, R, _ = r4.load_prices()
     etf = pd.DataFrame({t: b._yahoo_chart(t)["Close"] for t in ["SPY", "SHY"]})
@@ -76,7 +81,7 @@ def main():
     v = {}
     for wname, (a, z) in {"train 2020-2022": TRAIN, "test 2023 on": (TEST, str(idx[-1].date()))}.items():
         rows = {"SPY buy and hold": stats(spy[a:z], cash)}
-        series = {"35 Walk-forward optimized drift": wf}
+        series = {f"{N_TRIALS} Walk-forward optimized drift": wf}
         series.update({f"   combo hold {h}, q {q:.2f}": combos[(h, q)] for h in HOLDS for q in QS})
         for name, r in series.items():
             st = stats(r[a:z], cash)
@@ -86,11 +91,11 @@ def main():
             rows[name] = st
             v.setdefault(name, {})[wname] = st
         print(f"\n== {wname} ==\n" + pd.DataFrame(rows).T.round(3).to_string())
-    t, tr = v["35 Walk-forward optimized drift"]["test 2023 on"], v["35 Walk-forward optimized drift"]["train 2020-2022"]
+    t, tr = v[f"{N_TRIALS} Walk-forward optimized drift"]["test 2023 on"], v[f"{N_TRIALS} Walk-forward optimized drift"]["train 2020-2022"]
     b1 = t["Sharpe - SPY"] > 0
     b2 = t["MaxDD %"] > t["SPY same vol MaxDD %"]
     b3 = tr["Sharpe - SPY"] >= 0
-    print(f"\n35 Walk-forward optimized drift: owner's rule {'PASS' if b1 and b2 and b3 else 'KILL'}; "
+    print(f"\n{N_TRIALS} Walk-forward optimized drift: owner's rule {'PASS' if b1 and b2 and b3 else 'KILL'}; "
           f"rule B {'PASS' if b1 and b2 else 'KILL'}; test p {t['p (Sharpe > SPY)']:.4f} (multiple-testing bar {0.05 / N_TRIALS:.4f})")
     for k, ok in (("test Sharpe above SPY", b1), ("test MaxDD smaller than SPY at same vol", b2),
                   ("train Sharpe not below SPY (owner's rule only)", b3)):
