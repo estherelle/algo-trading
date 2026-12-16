@@ -34,6 +34,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 27 (trial 43) | 2026-12-16 | edges/run27.py | SEC insider data sets; run 15 universe | insider cluster buying, small/mid caps (docs/EDGES.md run 27) | Killed: test Sharpe 0.03 vs 0.84 (hold 60); no hold beats SPY or IWM. See backtest/RESULTS_run27.md |
 | 28 (trial 44) | 2026-12-16 | edges/run28.py | SEC shares outstanding; run 4 prices | net share buybacks, S&P 500 (docs/EDGES.md run 28) | Killed: test Sharpe 0.75 vs 0.84; train 0.36 vs 0.39. See backtest/RESULTS_run28.md |
 | 29 (trials 45-48) | 2026-12-16 | edges/run29.py | Yahoo SPY, EFA, TLT, ^IRX | risk-managed SPY core: 200-day, 10-month, vol target 12%, dual momentum (owner's plan phase 1; docs/EDGES.md run 29) | All killed on test Sharpe (0.40-0.74 vs 0.84); all beat SPY in 2020-2022 and halve the worst loss. See backtest/RESULTS_run29.md |
+| 30 (trials 49-50) | 2026-12-16 | edges/run30.py | FINRA consolidated short interest 2018 on; run 4 prices | short interest falling; lightly shorted (owner's plan phase 2a; docs/EDGES.md run 30) | Both killed: test Sharpe 0.19 and 0.77 vs 0.84. See backtest/RESULTS_run30.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

@@ -648,3 +648,5 @@ returns).
 - **Pass rule (owner's full rule):** test (2023 on) Sharpe above SPY's; test drawdown smaller than
   SPY's at the same volatility; train (2020-2022) Sharpe not below SPY's; neighbors agree.
   2018-2019 reported, not gated. p against 0.05/49 and 0.05/50.
+
+**Phase 2a status:** complete. #49-#50 were killed (backtest/RESULTS_run30.md).
