@@ -446,3 +446,25 @@ quarters' EPS (the surprise's history) are XBRL values already filed by then.
 from 39 releases, but only 38.5% fall within 2 cents of the XBRL basic value (many were adjusted
 figures): fails, so it is switched off. Run 22 and the paper trading of #35 use basic EPS only.
 Releases without a readable basic EPS (about a third) give no trade.
+
+## Run 23 pre-registration: small/mid-cap earnings-surprise drift (trial #37), before running
+
+Research: post-earnings drift is larger and lasts longer in small, thinly covered stocks
+(Bernard and Thomas 1989; Chordia et al. 2009). Run 15 tested small/mid caps on the price
+reaction alone (killed); this uses the EPS surprise.
+
+- **Universe, costs, slots, delisting, windows, pass rule:** exactly run 15's. Ranks 1,001-3,000
+  by market value each June, price of at least $3 and 20-day dollar volume of at least $1M, 20
+  slots, 0.25% per side, train 2020-2022, test 2023 on. Test Sharpe above SPY for holds 30, 60
+  and 90; the 60-day hold's test drawdown smaller than SPY's at the same volatility; the 60-day
+  hold's train Sharpe not below SPY's.
+- **Signal:** run 12's surprise (seasonal random walk on quarterly basic EPS, at least 6 of the
+  past 8 changes), dated at the 8-K item 2.02 filing; enter at the next close when it is above
+  the 90th percentile of the universe's surprises in the previous 365 days (at least 50).
+- **Two stages.**
+  - Stage 1 (screen) uses XBRL EPS, which appears only at the 10-Q, a few weeks after the
+    release, so it is an upper bound. If stage 1 fails, #37 is killed.
+  - If it passes, stage 2 re-runs it with EPS read from the press releases (run 22's
+    validated reader). Only stage 2 can pass #37.
+- **Survivorship (known):** 47% of companies with 2020 quarterly EPS have no current listing
+  with free prices (run 15). Any pass is provisional on that.
