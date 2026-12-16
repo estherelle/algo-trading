@@ -1,0 +1,31 @@
+ex-dividend days found 2012 on: 30112; tickers with any: 694
+held per month, median: #61 ex-date 12 months earlier: 145, neighbor ex-date 3 months earlier: 146, neighbor ex-date 3 and 12 months earlier: 124
+month ends 2012-12-31 to 2026-11-30; members with prices per month: median 479, min 430, max 501
+
+== history 2013-2019 (not gated) ==
+                                          CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                          14.606  12.815   1.069    1.002  -19.349                   NaN           NaN               NaN
+#61 ex-date 12 months earlier             12.244  12.706   0.913    0.864  -17.673               -19.193        -0.156             0.924
+neighbor ex-date 3 months earlier         12.725  12.655   0.950    0.896  -18.313               -19.120        -0.119             0.865
+neighbor ex-date 3 and 12 months earlier  12.178  12.702   0.909    0.859  -18.318               -19.187        -0.160             0.926
+
+== train 2020-2022 ==
+                                          CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                           7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#61 ex-date 12 months earlier             11.225  26.774   0.503    0.477  -41.451               -35.787         0.115             0.303
+neighbor ex-date 3 months earlier          8.634  26.767   0.415    0.390  -41.161               -35.780         0.027             0.450
+neighbor ex-date 3 and 12 months earlier   9.790  26.669   0.455    0.428  -41.595               -35.667         0.067             0.378
+
+== test 2023 on ==
+                                          CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                          17.850  15.426   0.853    0.836  -18.755                   NaN           NaN               NaN
+#61 ex-date 12 months earlier              9.393  13.423   0.404    0.401  -17.829               -16.420        -0.449             0.915
+neighbor ex-date 3 months earlier         10.765  13.630   0.491    0.490  -17.670               -16.664        -0.362             0.861
+neighbor ex-date 3 and 12 months earlier  10.674  13.509   0.488    0.489  -17.806               -16.521        -0.364             0.863
+
+61 dividend month premium: KILL; test p 0.9154 (multiple-testing bar 0.0008)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor ex-date 3 months earlier same sign
+    pass  neighbor ex-date 3 and 12 months earlier same sign
