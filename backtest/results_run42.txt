@@ -1,0 +1,39 @@
+== long history, French 12 value-weighted industries, 20-year same-month average, 1946-07-31 to 2019-12 (not gated) ==
+                CAGR %   Vol %  Sharpe  MaxDD %  Months
+French market   10.874  14.618   0.514  -50.312   882.0
+#65 top 3       13.188  15.393   0.630  -54.006   882.0
+neighbor top 2  13.689  15.998   0.640  -56.314   882.0
+neighbor top 4  12.599  15.060   0.606  -52.836   882.0
+p (Sharpe > market) 0.0067
+
+first ETF formation: 2008-12-31
+
+== ETF history 2009-2019 (not gated) ==
+                  CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold  14.575  16.149   0.892    0.843  -27.132                   NaN           NaN               NaN
+#65 top 3         11.083  16.671   0.683    0.660  -25.643               -27.905        -0.209             0.972
+neighbor top 2    10.131  17.535   0.609    0.594  -22.337               -29.169        -0.283             0.979
+neighbor top 4    11.196  16.469   0.696    0.666  -29.117               -27.607        -0.196             0.989
+
+== train 2020-2022 ==
+                  CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold   7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#65 top 3          6.450  26.395   0.340    0.318  -39.172               -35.352        -0.048             0.581
+neighbor top 2    10.609  26.905   0.480    0.468  -39.520               -35.938         0.093             0.382
+neighbor top 4     6.099  26.352   0.328    0.302  -42.513               -35.302        -0.060             0.621
+
+== test 2023 on ==
+                  CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold  17.897  15.430   0.855    0.839  -18.755                   NaN           NaN               NaN
+#65 top 3          8.635  15.052   0.329    0.324  -19.128               -18.319        -0.526             0.967
+neighbor top 2     4.940  16.759   0.106    0.101  -22.199               -20.276        -0.750             0.979
+neighbor top 4    10.824  14.222   0.480    0.468  -19.902               -17.355        -0.375             0.918
+
+months held since 2020 (main rule): XLK 40, XLU 35, XLE 34, XLY 33, XLV 26, XLB 23, XLF 19, XLI 18, XLP 18, XLRE 6
+
+65 industry seasonality: KILL; test p 0.9675 (multiple-testing bar 0.0008)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor top 2 same sign
+    pass  neighbor top 4 same sign

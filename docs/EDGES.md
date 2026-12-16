@@ -1006,3 +1006,12 @@ persist. Who loses: no clear loser (a risk premium story). Not tested before in 
 - **Known before running:** the published long-short spread is about 1% a month in industries
   before costs. Long-only, the top 3 of 9 sectors capture only part of it, and the full monthly
   turnover costs about 1.7% a year.
+
+## Search status (2026-12-16, after trial #65)
+
+Both free ideas left after trial #63 have now been tested: 13F best ideas (#64, killed, a near-miss
+on the drawdown and equal-weight neighbor checks) and industry seasonality (#65, killed). No
+free-data, long-only family with published evidence remains untested in this project. Variants of
+tested families would be tuning on seen results. New trials need either a new data source (see
+docs/CANDIDATES.md for paid options) or a new idea from the owner. The forward paper ledgers keep
+running daily.
