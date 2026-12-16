@@ -8,6 +8,8 @@ from bs4 import BeautifulSoup
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, "..", "data", "sec")
+for _d in ("subs", "pr"):
+    os.makedirs(os.path.join(D, _d), exist_ok=True)
 _CONTACT = os.path.join(HERE, "..", ".sec_contact")   # untracked; SEC asks automated clients for a contact
 UA = "algo-trading-backtest research script" + (f" {open(_CONTACT).read().strip()}" if os.path.exists(_CONTACT) else "")
 NUM = re.compile(r"(\()?\s*[-—–]?\s*\$?\s*(\()?\s*(\d{1,3}(?:,\d{3})*\.\d+|\d+\.\d+)")
