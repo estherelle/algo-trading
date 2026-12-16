@@ -74,6 +74,11 @@ def main():
             led.loc[len(led)] = [r.filed, r.ticker, r.sue, th, pd.NaT, np.nan, pd.NaT, pd.NaT, np.nan, "skipped: slots full"]
             continue
         led.loc[len(led)] = [r.filed, r.ticker, round(r.sue, 3), round(th, 3)] + [pd.NaT, np.nan, pd.NaT, pd.NaT, np.nan, np.nan]
+    for c in ("signal_date", "entry_date", "exit_due", "exit_date"):
+        led[c] = pd.to_datetime(led[c])
+    for c in ("entry_price", "exit_price"):
+        led[c] = pd.to_numeric(led[c])
+    led["return"] = led["return"].astype(object)
     # fills at the next close after the signal; exits at the close HOLD trading days after entry
     for i, r in led.iterrows():
         if isinstance(r["return"], str):

@@ -12,12 +12,13 @@ _CONTACT = os.path.join(HERE, "..", ".sec_contact")   # untracked; SEC asks auto
 UA = "algo-trading-backtest research script" + (f" {open(_CONTACT).read().strip()}" if os.path.exists(_CONTACT) else "")
 NUM = re.compile(r"(\()?\s*[-—–]?\s*\$?\s*(\()?\s*(\d{1,3}(?:,\d{3})*\.\d+|\d+\.\d+)")
 _last, _lock = [0.0], threading.Lock()
+SPACING = 0.12   # seconds between request starts in this process
 
 
 def fetch(url, binary=False):
     """SEC allows 10 requests a second; requests start at most every 0.12 s across threads."""
     with _lock:
-        wait = 0.12 - (time.time() - _last[0])
+        wait = SPACING - (time.time() - _last[0])
         if wait > 0:
             time.sleep(wait)
         _last[0] = time.time()

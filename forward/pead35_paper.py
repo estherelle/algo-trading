@@ -1,8 +1,10 @@
 """Paper trading of trial #35: earnings drift entered on the earnings-release day, with basic EPS
 read from the press release (8-K item 2.02, exhibit 99.1). Places no orders and never connects
-to a broker. Rules: docs/EDGES.md (runs 19 and 22). Run once a trading day after the close:
+to a broker. Rules: docs/EDGES.md (runs 19 and 22); results: backtest/RESULTS_run22.md. Run once a trading day after the close:
 
-  python forward/pead35_paper.py   # idempotent; updates pead35_ledger.csv and PEAD35_STATUS.md
+  python forward/pead35_paper.py --variant wf      # #35 walk-forward settings
+  python forward/pead35_paper.py --variant run12   # run 12's fixed settings
+Idempotent; updates pead35_<variant>_ledger.csv and PEAD35_<VARIANT>_STATUS.md.
 
 Settings (hold, percentile) are the walk-forward choice for the calendar year (run19.py output);
 add next year's choice to SETTINGS each January after re-running edges/run19.py.
@@ -21,9 +23,15 @@ from run12 import sue                         # noqa: E402
 from pead_paper import eps_table              # noqa: E402
 
 START = pd.Timestamp("2026-12-16")
-SETTINGS = {2026: (30, 0.80)}                 # backtest/results_run19.txt, yearly choice
+VARIANTS = {   # name: {year: (hold, percentile)}
+    "wf": {2026: (60, 0.80)},       # #35 walk-forward choice on release-day EPS (backtest/results_run22.txt)
+    "run12": {2026: (60, 0.90)},    # run 12's fixed, pre-registered rule
+}
+VARIANT = sys.argv[sys.argv.index("--variant") + 1] if "--variant" in sys.argv else "wf"
+SETTINGS = VARIANTS[VARIANT]
 SLOTS, COST = 20, 0.0007
-LEDGER, STATUS = os.path.join(HERE, "pead35_ledger.csv"), os.path.join(HERE, "PEAD35_STATUS.md")
+LEDGER = os.path.join(HERE, f"pead35_{VARIANT}_ledger.csv")
+STATUS = os.path.join(HERE, f"PEAD35_{VARIANT.upper()}_STATUS.md")
 COLS = ["release_date", "ticker", "period_end", "eps_release", "sue", "threshold", "hold",
         "entry_date", "entry_price", "exit_date", "exit_price", "return", "note"]
 
@@ -59,10 +67,16 @@ def main():
             continue
         hold, q = SETTINGS.get(d.year, SETTINGS[max(SETTINGS)])
         row = dict.fromkeys(COLS, np.nan) | {"release_date": d, "ticker": t, "hold": hold}
-        g = e[e.cik == cik].sort_values("end")
+        g = e[(e.cik == cik) & (e.filed < d)].sort_values("end")   # only what was filed before the release
         if g.empty:
             led.loc[len(led)] = row | {"note": "no EPS history"}; continue
-        end = g.end.iloc[-1] + pd.DateOffset(months=3)
+        # the quarter reported: one year after a known quarter, ending within 100 days before the
+        # release and after the last quarter already filed (handles 12- and 16-week quarters)
+        cands = (g.end + pd.DateOffset(years=1))
+        cands = cands[(cands < d) & (cands >= d - pd.Timedelta(days=100)) & (cands > g.end.max() + pd.Timedelta(days=10))]
+        if cands.empty:
+            led.loc[len(led)] = row | {"note": "no surprise (prior-year quarter missing)"}; continue
+        end = cands.max()
         v, kind = pr_eps.release_eps(cik, acc, prim)
         if v is None:
             led.loc[len(led)] = row | {"note": "basic EPS not found in release"}; continue
@@ -82,6 +96,10 @@ def main():
         else:
             row["note"] = "BUY"
         led.loc[len(led)] = row
+    for c in ("release_date", "period_end", "entry_date", "exit_date"):
+        led[c] = pd.to_datetime(led[c])
+    for c in ("entry_price", "exit_price", "return", "hold"):
+        led[c] = pd.to_numeric(led[c])
     spy = b._yahoo_chart("SPY")["Close"]
     days, close = spy.index, {}
     for i, r in led[led.note == "BUY"].iterrows():
@@ -106,7 +124,7 @@ def main():
 def status(led, spy, close):
     buys = led[led.note == "BUY"]
     done, open_ = buys[buys.exit_date.notna()], buys[buys.entry_date.notna() & buys.exit_date.isna()]
-    L = [f"# Trial #35 paper trading (release-day earnings drift), data through {spy.index[-1].date()}", "",
+    L = [f"# Release-day earnings drift paper trading, variant '{VARIANT}', data through {spy.index[-1].date()}", "",
          f"Paper only. No orders are placed. Releases from {START.date()}; settings {SETTINGS}. "
          "Goal: at least 60 closed trades before any real money.", "",
          f"Releases checked: {len(led)} (EPS not read: {(led.note == 'basic EPS not found in release').sum()}). "

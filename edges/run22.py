@@ -16,42 +16,46 @@ from run19 import entries, sharpe, HOLDS, QS, TRAIN, TEST                # noqa:
 OUT = os.path.join(e12.ROOT, "data", "sec", "release_eps.csv")
 
 
+NPROC = 6
+
+
+def _read(r):
+    """One release -> row dict. Runs in a worker process (own SEC rate limit share)."""
+    cik, end, date = r
+    v, kind, note = None, None, ""
+    try:
+        rel = pr_eps.releases(cik, date)
+        if len(rel):
+            rr = rel.iloc[0]
+            v, kind = pr_eps.release_eps(cik, rr.accessionNumber, rr.primaryDocument)
+        else:
+            note = "no 8-K"
+    except Exception as ex:
+        note = f"error {type(ex).__name__}"
+    return {"cik": cik, "end": end.date(), "date": date.date(), "eps": v, "kind": kind, "note": note}
+
+
+def _init():
+    pr_eps.SPACING = 0.12 * NPROC     # 6 processes x one request per 0.72 s = 8.3 requests a second
+
+
 def fetch():
+    from concurrent.futures import ProcessPoolExecutor
     ev = e12.events()
     ev = ev[(ev.src == "8-K 2.02") & (ev.date >= "2018-01-01")]
     done = set()
     if os.path.exists(OUT):
         d = pd.read_csv(OUT, parse_dates=["end"])
         done = set(zip(d.cik, d.end))
-    todo = [r for r in ev.itertuples() if (r.cik, r.end) not in done]
+    todo = [(r.cik, r.end, r.date) for r in ev.itertuples() if (r.cik, r.end) not in done]
     print(f"{len(ev)} events, {len(todo)} to read", flush=True)
-    import threading
-    from concurrent.futures import ThreadPoolExecutor
-    lock, n = threading.Lock(), [0]
-
-    def one(r):
-        v, kind, note = None, None, ""
-        try:
-            rel = pr_eps.releases(r.cik, r.date)
-            if len(rel):
-                rr = rel.iloc[0]
-                v, kind = pr_eps.release_eps(r.cik, rr.accessionNumber, rr.primaryDocument)
-            else:
-                note = "no 8-K"
-        except Exception as ex:
-            note = f"error {type(ex).__name__}"
-        with lock:
-            pd.DataFrame([{"cik": r.cik, "end": r.end.date(), "date": r.date.date(), "eps": v, "kind": kind, "note": note}]) \
-                .to_csv(OUT, mode="a", header=not os.path.exists(OUT), index=False)
-            n[0] += 1
-            if n[0] % 200 == 0:
-                print(n[0], flush=True)
-
-    # submissions first (one per company, sequential) so threads only read cached copies
-    for c in sorted({r.cik for r in todo}):
+    for c in sorted({t[0] for t in todo}):    # submissions cached first, sequentially
         pr_eps.submissions(c)
-    with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, todo))
+    with ProcessPoolExecutor(NPROC, initializer=_init) as pool:
+        for k, row in enumerate(pool.map(_read, todo, chunksize=4)):
+            pd.DataFrame([row]).to_csv(OUT, mode="a", header=not os.path.exists(OUT), index=False)
+            if k % 200 == 0:
+                print(k, flush=True)
 
 
 def release_sue(e, rel):
