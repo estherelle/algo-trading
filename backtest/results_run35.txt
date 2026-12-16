@@ -1,0 +1,42 @@
+rank day 2018-05-31: NYSE 20th percentile $848M; microcaps with market value 756
+rank day 2019-05-31: NYSE 20th percentile $699M; microcaps with market value 801
+rank day 2020-05-29: NYSE 20th percentile $484M; microcaps with market value 788
+rank day 2021-05-28: NYSE 20th percentile $1,026M; microcaps with market value 905
+rank day 2022-05-31: NYSE 20th percentile $674M; microcaps with market value 954
+rank day 2023-05-31: NYSE 20th percentile $760M; microcaps with market value 1202
+rank day 2024-05-31: NYSE 20th percentile $811M; microcaps with market value 1346
+rank day 2025-05-30: NYSE 20th percentile $862M; microcaps with market value 1592
+rank day 2026-05-29: NYSE 20th percentile $1,120M; microcaps with market value 1740
+Survivorship gap (all sizes): of 5340 companies with quarterly EPS in 2020, 47% have no current listing with free prices (larger among microcaps)
+hold 60: 12611 eligible microcap surprises, 1304 signals
+hold 30: 12611 eligible microcap surprises, 1304 signals
+hold 90: 12611 eligible microcap surprises, 1304 signals
+
+== train 2020-2022 ==
+                                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                  7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+IWM buy and hold                                  3.014  31.138   0.227    0.217  -41.072                   NaN           NaN               NaN
+57 Microcap surprise drift, hold 60               9.745  25.117   0.466    0.448  -34.021               -33.866         0.078             0.424
+57 Microcap surprise drift, hold 60 [1.5%/side]   4.871  25.078   0.285    0.276  -34.090               -33.819        -0.103             0.600
+57 Microcap surprise drift, hold 30               8.123  20.142   0.451    0.435  -33.537               -27.862         0.063             0.445
+57 Microcap surprise drift, hold 30 [1.5%/side]   1.782  20.114   0.151    0.145  -33.662               -27.827        -0.237             0.700
+57 Microcap surprise drift, hold 90              11.242  26.011   0.511    0.502  -34.021               -34.908         0.123             0.383
+57 Microcap surprise drift, hold 90 [1.5%/side]   7.989  25.963   0.397    0.391  -34.090               -34.851         0.009             0.492
+
+== test 2023 on ==
+                                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                 17.702  15.419   0.845    0.828  -18.755                   NaN           NaN               NaN
+IWM buy and hold                                 11.767  20.785   0.424    0.427  -27.503                   NaN           NaN               NaN
+57 Microcap surprise drift, hold 60              10.379  22.776   0.351    0.364  -28.021               -26.909        -0.494             0.862
+57 Microcap surprise drift, hold 60 [1.5%/side]   4.755  22.776   0.121    0.125  -29.150               -26.909        -0.723             0.944
+57 Microcap surprise drift, hold 30               8.432  17.846   0.292    0.332  -18.138               -21.518        -0.553             0.857
+57 Microcap surprise drift, hold 30 [1.5%/side]   1.253  17.868  -0.091   -0.103  -23.216               -21.543        -0.936             0.965
+57 Microcap surprise drift, hold 90               8.244  22.051   0.267    0.283  -30.602               -26.135        -0.578             0.894
+57 Microcap surprise drift, hold 90 [1.5%/side]   4.658  22.038   0.114    0.120  -34.636               -26.120        -0.731             0.943
+
+57 Microcap surprise drift, stage 1 (XBRL EPS, upper bound): KILL; test p 0.8619 (multiple-testing bar 0.0009)
+    FAIL  test Sharpe above SPY, hold 30
+    FAIL  test Sharpe above SPY, hold 60
+    FAIL  test Sharpe above SPY, hold 90
+    FAIL  test MaxDD (hold 60) smaller than SPY at same vol
+    pass  train Sharpe (hold 60) not below SPY
