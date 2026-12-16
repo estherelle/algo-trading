@@ -1183,3 +1183,29 @@ before: #45-#48 used a two-asset dual momentum (SPY vs EFA), not a cross-section
 
 **Update after trial #76:** weekly reversal (#75) and country momentum (#76) were killed
 (backtest/RESULTS_run52.md).
+
+## Runs 54-55 pre-registration (trials #77-#78), before running or downloading
+
+**Run 54, VIX term-structure timing (#77).** Simon and Campasano (2014) and later work: when one-month
+implied volatility (VIX) rises above three-month (VIX3M), markets are under stress and near-term
+returns are poor and volatile. Who loses: investors forced to cut risk in stress (the same
+mechanism as #47's volatility target, but read from options prices). Not tested before: run 16 (#32)
+bought after VIX spikes, and no trial used the term structure. Rule: hold SPY on the next day when
+VIX / VIX3M at today's close is below 1; T-bills otherwise (Yahoo ^VIX, ^VIX3M, ^IRX). 0.07% per side
+per switch. Neighbors (gate): thresholds 0.95 and 1.05. Pass rule: the owner's full rule; 2007-2019
+reported, not gated. p against 0.05/78.
+
+**Run 55, aggregate insider buying (#78).** Seyhun (1988, "The information content of aggregate insider
+trading") and Lakonishok and Lee (2001): when insiders across many firms buy more than they sell,
+the market does better over the following months. Who loses: outside investors who sell to
+informed insiders. Not tested before: #42-#43 used insider buying to pick stocks, not to time the
+market.
+- **Data:** SEC Insider Transactions Data Sets, 2012 on (downloaded again to count open-market sales,
+  code S, as well as purchases, code P; data/insider/agg_*.csv).
+- **Signal:** at each month end, for each issuer with Form 4 open-market activity in the past 6
+  months (by filing date), the net purchase ratio = (purchase filings − sale filings) / (purchase
+  filings + sale filings). The market ratio is the average over issuers.
+- **Rule:** hold SPY for the next month when the market ratio is above its own median over all
+  previous month ends (at least 36 of them); T-bills otherwise. 0.07% per side per switch.
+- **Neighbors (gate):** 3-month and 12-month windows. **Pass rule:** the owner's full rule; 2016-2019
+  reported, not gated. p against 0.05/78.
