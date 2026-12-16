@@ -5,7 +5,8 @@ The edge is meant to be the strategy; everything else uses standard tools
 (see [docs/RESEARCH.md](docs/RESEARCH.md)).
 
 **Status (2026-12-16): one provisional pass in 36 trials** (#35, walk-forward optimized earnings drift,
-[backtest/RESULTS_run19.md](backtest/RESULTS_run19.md)): not yet tradable with free data and could be luck (p 0.37); its tradable 10-Q-date version (#36) was killed
+[backtest/RESULTS_run19.md](backtest/RESULTS_run19.md)): not yet tradable with free data and could be luck (p 0.37), though it also held, weakly, on unseen 2013-2019
+([backtest/RESULTS_run21.md](backtest/RESULTS_run21.md)); its tradable 10-Q-date version (#36) was killed
 ([backtest/RESULTS_run20.md](backtest/RESULTS_run20.md)); paper trading
 of the tradable version is running ([forward/PEAD_STATUS.md](forward/PEAD_STATUS.md)). Earlier: Run 1 (plan strategies):
 [backtest/RESULTS.md](backtest/RESULTS.md). Run 2 (published "beat SPY" strategies, including
