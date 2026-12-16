@@ -1,0 +1,103 @@
+############################## run 44: Halloween effect (#67) ##############################
+== long history ^GSPC price returns + T-bills, 1960-2019 (not gated) ==
+                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %
+^GSPC buy and hold (price only)   5.607  18.904   0.283    0.272  -56.775
+#67 in Nov-Apr                    6.567  12.911   0.410    0.280  -37.227
+neighbor in Nov-May               6.159  13.719   0.366    0.272  -36.648
+neighbor in Oct-Apr               8.052  14.892   0.467    0.350  -48.380
+
+== 67 Halloween: history 1994-2019 (not gated) ==
+                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold      7.519  19.092   0.376    0.361  -55.189                   NaN           NaN               NaN
+#67 in Nov-Apr        7.636  12.982   0.486    0.327  -35.624                -40.35         0.110             0.260
+neighbor in Nov-May   7.446  13.785   0.452    0.332  -34.745                -42.48         0.077             0.315
+neighbor in Oct-Apr   9.150  15.195   0.527    0.394  -46.878                -46.09         0.151             0.134
+
+== 67 Halloween: train 2020-2022 ==
+                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold      7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#67 in Nov-Apr        1.919  20.541   0.157    0.108  -33.717               -28.356        -0.230             0.748
+neighbor in Nov-May   3.786  21.581   0.244    0.180  -33.717               -29.635        -0.144             0.683
+neighbor in Oct-Apr   5.992  21.417   0.343    0.257  -33.717               -29.435        -0.045             0.558
+
+== 67 Halloween: test 2023 on ==
+                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold     17.866  15.428   0.854    0.837  -18.755                   NaN           NaN               NaN
+#67 in Nov-Apr        8.516  12.757   0.355    0.243  -18.755               -15.631        -0.499             0.953
+neighbor in Nov-May  12.750  13.285   0.634    0.476  -18.755               -16.256        -0.220             0.795
+neighbor in Oct-Apr   7.633  13.295   0.284    0.210  -18.755               -16.268        -0.570             0.984
+
+67 Halloween: KILL; test p 0.9533 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor in Nov-May same sign
+    pass  neighbor in Oct-Apr same sign
+
+############################## run 45: low accruals (#68) ##############################
+== long history 1963-2019 vs French market (not gated) ==
+                               CAGR %   Vol %  Sharpe  MaxDD %  Months
+French market                  10.380  15.135   0.430  -50.312   678.0
+#68 lowest accrual quintile    12.135  17.503   0.485  -55.391   678.0
+neighbor lowest decile         11.838  19.063   0.446  -57.269   678.0
+neighbor lowest two quintiles  11.495  15.698   0.485  -54.683   678.0
+p (Sharpe > market) 0.0953
+
+== 68 low accruals (monthly): history 1994-2019 (not gated) ==
+                               CAGR %   Vol %  Sharpe  MaxDD %  Months  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                9.734  14.357   0.558  -50.785   312.0                   NaN           NaN               NaN
+#68 lowest accrual quintile    10.938  17.258   0.555  -55.391   312.0               -58.010        -0.003             0.517
+neighbor lowest decile         11.070  18.329   0.538  -57.269   312.0               -60.444        -0.020             0.579
+neighbor lowest two quintiles  10.901  15.807   0.588  -54.683   312.0               -54.517         0.030             0.313
+
+== 68 low accruals (monthly): train 2020-2022 ==
+                               CAGR %   Vol %  Sharpe  MaxDD %  Months  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                7.618  21.129   0.421  -23.927    36.0                   NaN           NaN               NaN
+#68 lowest accrual quintile     6.470  22.212   0.362  -24.421    36.0               -25.091        -0.059             0.636
+neighbor lowest decile          1.290  24.262   0.147  -31.741    36.0               -27.266        -0.274             0.885
+neighbor lowest two quintiles   8.301  21.258   0.449  -25.041    36.0               -24.067         0.028             0.402
+
+== 68 low accruals (monthly): test 2023 on ==
+                               CAGR %   Vol %  Sharpe  MaxDD %  Months  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold               20.927  12.436   1.241   -8.326    46.0                   NaN           NaN               NaN
+#68 lowest accrual quintile    20.589  16.171   0.969  -12.250    46.0               -11.119        -0.272             0.817
+neighbor lowest decile         17.759  17.231   0.780  -14.551    46.0               -11.902        -0.461             0.898
+neighbor lowest two quintiles  20.000  13.232   1.114   -7.670    46.0                -8.925        -0.127             0.783
+
+68 low accruals (monthly): KILL; test p 0.8174 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor lowest decile same sign
+    pass  neighbor lowest two quintiles same sign
+
+############################## run 46: unlevered risk parity (#69) ##############################
+first day: 2005-03-01
+
+== 69 risk parity: history 2005-2019 (not gated) ==
+                             CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              9.240  18.495   0.503    0.476  -55.189                   NaN           NaN               NaN
+#69 60-day volatility         9.324   8.140   0.983    0.958  -14.113               -27.101         0.480             0.055
+neighbor 20-day volatility    9.238   8.175   0.970    0.943  -15.252               -27.213         0.467             0.059
+neighbor 120-day volatility   9.149   8.186   0.959    0.933  -14.606               -27.246         0.456             0.065
+
+== 69 risk parity: train 2020-2022 ==
+                             CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold              7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#69 60-day volatility         2.008  11.748   0.161    0.152  -22.422               -16.932        -0.227             0.657
+neighbor 20-day volatility    1.884  11.863   0.150    0.142  -22.689               -17.088        -0.238             0.655
+neighbor 120-day volatility   1.650  11.859   0.131    0.123  -22.506               -17.083        -0.257             0.683
+
+== 69 risk parity: test 2023 on ==
+                             CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold             17.868  15.428   0.854    0.837  -18.755                   NaN           NaN               NaN
+#69 60-day volatility        12.246  10.083   0.754    0.742   -9.910               -12.413        -0.100             0.592
+neighbor 20-day volatility   12.284   9.950   0.766    0.759   -9.810               -12.251        -0.087             0.579
+neighbor 120-day volatility  12.363  10.170   0.759    0.751  -10.108               -12.519        -0.095             0.587
+
+69 risk parity: KILL; test p 0.5917 (multiple-testing bar 0.0007)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor 20-day volatility same sign
+    pass  neighbor 120-day volatility same sign

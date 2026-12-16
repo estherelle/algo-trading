@@ -1076,3 +1076,6 @@ owner's full rule; 2005-2019 reported, not gated. p against 0.05/69.
 
 Known before running: 2022 was the worst year for long bonds in decades (risk parity's weak
 spot, in the train window), and gold rose strongly in 2024-2025 (the test window).
+
+**Update after trial #69:** the Halloween effect (#67), low accruals (#68) and unlevered risk parity
+(#69) were killed (backtest/RESULTS_run44.md).

@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #66)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #69)
 
-**No strategy has passed the owner's full rule in 66 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 69 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -51,6 +51,12 @@ mid-2026), so it behaves like a more concentrated index rather than a source of 
 
 **#66 13F best ideas in small/mid caps (killed):** beat SPY in 2020-2022 (0.71 vs 0.39), then trailed it
 from 2023 on (0.47), with a deeper worst loss.
+
+**#67-#69 (killed):** the Halloween effect (test Sharpe 0.36), low accruals (0.97 vs 1.24 monthly)
+and unlevered risk parity, SPY/TLT/GLD by inverse volatility. Risk parity is the lowest-risk
+near-miss: twice SPY's Sharpe in 2005-2019. From 2023 on it earned 12.2% a year vs 17.9%, at about
+two-thirds of SPY's volatility, with a worst loss of -9.9% vs -18.8%. Its Sharpe was 0.75 vs 0.85,
+and it failed 2020-2022 because of the 2022 bond crash.
 
 ## Data sources that would open genuinely new trials (none bought)
 
