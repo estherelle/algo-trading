@@ -853,3 +853,45 @@ read the changes. Long only, so the trade is the non-changers.
 0.58 and 0.64, same sign. The long side lagged SPY by 5-6 points a year from 2023 at every cutoff,
 as warned above. Owner's third plan is complete: 4a and 4d already tested, 4b (#58-#59) and 4c (#60)
 killed. See backtest/RESULTS_run37.md.
+
+## Run 38 pre-registration: dividend month premium (trial #61), before running
+
+Research: Hartzmark and Solomon (2013, "The dividend month premium", JFE): stocks earn about 0.4-0.5%
+a month more than others in months when they are predicted to pay a dividend, 1927-2011. The
+effect holds in large stocks. Who loses: investors who buy before the dividend because they want
+the dividend itself, which pushes prices up into the ex-date. Why it might last: the price pressure
+comes from investors who do not care about total return. Not tested before in this project.
+
+- **Ex-dividend dates:** from run 4's prices (no new data). Yahoo's adjusted close divided by its
+  raw close steps up on each ex-dividend day. A step of 0.02% to 15% counts as a dividend. Larger
+  steps are splits in Tiingo's unadjusted closes and are ignored.
+- **Portfolio:** at each month end from 2013, S&P 500 members (point in time) with an ex-dividend
+  date in the same calendar month a year earlier (month m-12) are held equal weight for the next
+  month. 0.07% per side on names that change.
+- **Neighbors (gate):** ex-date in month m-3; ex-date in both m-3 and m-12.
+- **Pass rule:** the owner's full rule (train 2020-2022, test 2023 on); 2013-2019 reported, not
+  gated. p against 0.05/62.
+- **Known before running:** dividend payers in equal weight lean towards value. The test window
+  was led by a few large growth stocks, several of which pay small or no dividends. Taxes on
+  dividends in a taxable account are not modeled.
+
+## Run 39 pre-registration: industry momentum with sector ETFs (trial #62), before running
+
+Research: Moskowitz and Grinblatt (1999, "Do industries explain momentum?"): industries with the
+highest past 6-month returns beat those with the lowest over the next months. Much of stock
+momentum is industry momentum. Who loses: investors who are slow to react to industry-wide news
+(Hong, Torous and Valkanov 2007). Not tested before: earlier momentum trials were stock-level (#18),
+cross-asset trend or dual momentum (#45-#48), never ranking sectors.
+
+- **Universe:** the Select Sector SPDR ETFs: XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, plus XLRE
+  and XLC once each has 6 months of prices. Yahoo adjusted closes.
+- **Portfolio:** at each month end, rank by total return over the past 6 months. Hold the top 3
+  equal weight for the next month. Traded at the month-end close, as in runs 28 and 37. 0.07% per
+  side on turnover.
+- **Neighbors (gate):** 3-month and 12-month lookback.
+- **Long history (reported, not gated):** the same rule on Ken French's 12 value-weighted industry
+  portfolios, top 3 of 12, 1927-2019, against the French market.
+- **Pass rule:** the owner's full rule (train 2020-2022, test 2023 on). p against 0.05/62.
+- **Known before running:** I know which sectors led in 2020-2026 (technology in 2023-2024,
+  energy in 2022). The rule's settings come from the paper and are fixed here, but that knowledge
+  is why this trial needs the long history and the forward ledger before anyone trusts a pass.
