@@ -24,6 +24,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 17 (trial 33) | 2026-12-15 | edges/run17.py | Yahoo SPY open/close, ^IRX | buying SPY's overnight gap-downs (docs/EDGES.md run 17) | Killed: trails SPY in train and test at all three holds. See backtest/RESULTS_run17.md |
 | 18 (trial 34) | 2026-12-16 | edges/run18.py | Yahoo ^PUT, XYLD, SPY, ^IRX | selling S&P 500 options: PutWrite index and covered-call ETF (docs/EDGES.md run 18) | Killed: lower Sharpe than SPY in train, test and 1998-2019. See backtest/RESULTS_run18.md |
 | 19 (trial 35) | 2026-12-16 | edges/run19.py | as run 12 | walk-forward optimized earnings drift: 9 settings, best on past data each January (docs/EDGES.md run 19) | PASS (provisional): test Sharpe 0.99 vs 0.86, worst loss -8.7% vs -11.9% at same vol; p 0.37; uses run 12 timing (not tradable with free data). See backtest/RESULTS_run19.md |
+| 20 (trial 36) | 2026-12-16 | edges/run19.py --at-10q | as run 13 | walk-forward optimized earnings drift at the 10-Q date (docs/EDGES.md run 20) | Killed: test Sharpe 0.55 vs 0.86, train 0.13 vs 0.39. See backtest/RESULTS_run20.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted
