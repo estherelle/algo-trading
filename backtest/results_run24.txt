@@ -1,0 +1,60 @@
+#38 Iron condor (CNDR): CNDR from 1986-06-20; big one-day moves (|r| > 15%): 0
+#39 Iron butterfly (BFLY): BFLY from 1986-06-20; big one-day moves (|r| > 15%): 0
+#40 Put-spread collar (CLLZ): CLLZ from 1986-06-20; big one-day moves (|r| > 15%): 0
+
+== history 1993-2019 ==
+                                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                          9.734  18.131   0.471    0.455  -55.189                   NaN           NaN               NaN
+#38 Iron condor (CNDR)                    1.717   7.530  -0.053   -0.043  -32.054               -25.622        -0.525             0.993
+#38 Iron condor (CNDR) [2x costs]        -1.303   7.687  -0.443   -0.351  -54.015               -26.141        -0.914             1.000
+#38 Iron condor (CNDR) [no costs]         4.821   7.466   0.348    0.276  -15.957               -25.409        -0.123             0.716
+#39 Iron butterfly (BFLY)                -0.361  10.852  -0.199   -0.176  -59.697               -36.061        -0.670             0.997
+#39 Iron butterfly (BFLY) [2x costs]     -3.321  10.983  -0.470   -0.411  -72.898               -36.449        -0.941             1.000
+#39 Iron butterfly (BFLY) [no costs]      2.683  10.787   0.078    0.069  -43.955               -35.865        -0.393             0.946
+#40 Put-spread collar (CLLZ)              6.042  13.645   0.323    0.302  -47.664               -43.995        -0.148             0.995
+#40 Put-spread collar (CLLZ) [2x costs]   5.406  13.659   0.279    0.261  -48.218               -44.031        -0.192             0.999
+#40 Put-spread collar (CLLZ) [no costs]   6.682  13.634   0.367    0.343  -47.217               -43.964        -0.104             0.964
+
+== train 2020-2022 ==
+                                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                          7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#38 Iron condor (CNDR)                   -4.975   7.821  -0.714   -0.591  -18.205               -11.471        -1.102             0.938
+#38 Iron condor (CNDR) [2x costs]        -7.797   7.994  -1.073   -0.876  -24.711               -11.717        -1.461             0.979
+#38 Iron condor (CNDR) [no costs]        -2.075   7.737  -0.334   -0.273  -12.720               -11.352        -0.722             0.842
+#39 Iron butterfly (BFLY)                -2.139  12.920  -0.164   -0.161  -21.324               -18.519        -0.552             0.751
+#39 Iron butterfly (BFLY) [2x costs]     -5.042  12.996  -0.393   -0.383  -22.509               -18.621        -0.781             0.831
+#39 Iron butterfly (BFLY) [no costs]      0.844  12.899   0.069    0.068  -20.142               -18.491        -0.319             0.652
+#40 Put-spread collar (CLLZ)              3.009  20.732   0.210    0.187  -30.985               -28.592        -0.178             0.879
+#40 Put-spread collar (CLLZ) [2x costs]   2.390  20.745   0.180    0.161  -31.056               -28.609        -0.207             0.912
+#40 Put-spread collar (CLLZ) [no costs]   3.631  20.720   0.239    0.213  -30.914               -28.578        -0.149             0.837
+
+== test 2023 on ==
+                                         CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                         17.516  15.424   0.834    0.818  -18.755                   NaN           NaN               NaN
+#38 Iron condor (CNDR)                    1.520   7.214  -0.373   -0.321  -10.698                -8.860        -1.208             0.979
+#38 Iron condor (CNDR) [2x costs]        -1.540   7.378  -0.778   -0.656  -14.750                -9.065        -1.612             0.997
+#38 Iron condor (CNDR) [no costs]         4.667   7.149   0.050    0.043  -10.247                -8.778        -0.785             0.907
+#39 Iron butterfly (BFLY)                -3.771  11.379  -0.673   -0.639  -28.603               -13.987        -1.507             0.979
+#39 Iron butterfly (BFLY) [2x costs]     -6.675  11.502  -0.931   -0.872  -33.260               -14.135        -1.765             0.992
+#39 Iron butterfly (BFLY) [no costs]     -0.786  11.319  -0.407   -0.391  -26.058               -13.915        -1.242             0.953
+#40 Put-spread collar (CLLZ)             14.180  11.563   0.819    0.765  -14.642               -14.210        -0.015             0.551
+#40 Put-spread collar (CLLZ) [2x costs]  13.484  11.577   0.765    0.716  -14.728               -14.226        -0.069             0.717
+#40 Put-spread collar (CLLZ) [no costs]  14.879  11.552   0.873    0.818  -14.556               -14.196         0.038             0.374
+
+#38 Iron condor (CNDR): KILL; test p 0.9794 (multiple-testing bar 0.0013)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    FAIL  1993-2019 Sharpe not below SPY
+
+#39 Iron butterfly (BFLY): KILL; test p 0.9794 (multiple-testing bar 0.0013)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    FAIL  1993-2019 Sharpe not below SPY
+
+#40 Put-spread collar (CLLZ): KILL; test p 0.5512 (multiple-testing bar 0.0013)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    FAIL  1993-2019 Sharpe not below SPY
