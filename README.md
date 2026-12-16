@@ -4,7 +4,9 @@ Backtests and, later, signal code for a small long-only Robinhood agentic (MCP) 
 The edge is meant to be the strategy; everything else uses standard tools
 (see [docs/RESEARCH.md](docs/RESEARCH.md)).
 
-**Status (2026-12-15): no strategy passes after 34 trials.** Run 1 (plan strategies):
+**Status (2026-12-16): one provisional pass in 35 trials** (#35, walk-forward optimized earnings drift,
+[backtest/RESULTS_run19.md](backtest/RESULTS_run19.md)): not yet tradable with free data and could be luck (p 0.37); paper trading
+of the tradable version is running ([forward/PEAD_STATUS.md](forward/PEAD_STATUS.md)). Earlier: Run 1 (plan strategies):
 [backtest/RESULTS.md](backtest/RESULTS.md). Run 2 (published "beat SPY" strategies, including
 leveraged-ETF trend rules): [backtest/RESULTS_run2.md](backtest/RESULTS_run2.md). Runs 4-5
 (S&P 500 stock picking) could not be run: free prices cover too few of the companies that

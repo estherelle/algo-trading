@@ -1,0 +1,53 @@
+combo hold 30, q 0.80: 2286 signals, 817 positions
+combo hold 30, q 0.90: 1136 signals, 637 positions
+combo hold 30, q 0.95: 598 signals, 490 positions
+combo hold 60, q 0.80: 2286 signals, 585 positions
+combo hold 60, q 0.90: 1136 signals, 531 positions
+combo hold 60, q 0.95: 598 signals, 438 positions
+combo hold 90, q 0.80: 2286 signals, 366 positions
+combo hold 90, q 0.90: 1136 signals, 321 positions
+combo hold 90, q 0.95: 598 signals, 291 positions
+
+Yearly choice (hold, percentile) and its Sharpe on earlier data:
+  2020: hold 60, 90th percentile (past Sharpe 2.258)
+  2021: hold 60, 80th percentile (past Sharpe 0.757)
+  2022: hold 60, 80th percentile (past Sharpe 1.072)
+  2023: hold 30, 80th percentile (past Sharpe 0.789)
+  2024: hold 30, 80th percentile (past Sharpe 0.811)
+  2025: hold 30, 80th percentile (past Sharpe 0.864)
+  2026: hold 30, 80th percentile (past Sharpe 0.91)
+
+== train 2020-2022 ==
+                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                  7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+35 Walk-forward optimized drift  12.164  25.099   0.553    0.517  -38.415               -33.845         0.165             0.230
+   combo hold 30, q 0.80         13.128  18.087   0.729    0.699  -28.664               -25.280         0.341             0.134
+   combo hold 30, q 0.90          2.304  18.215   0.174    0.155  -31.050               -25.442        -0.214             0.717
+   combo hold 30, q 0.95         -0.903  17.352  -0.009   -0.008  -34.184               -24.341        -0.397             0.856
+   combo hold 60, q 0.80         15.484  24.854   0.673    0.629  -34.914               -33.557         0.285             0.101
+   combo hold 60, q 0.90          8.683  25.258   0.426    0.399  -38.415               -34.031         0.038             0.434
+   combo hold 60, q 0.95          4.214  22.451   0.262    0.242  -36.396               -30.692        -0.126             0.676
+   combo hold 90, q 0.80          6.472  23.628   0.352    0.319  -38.518               -32.105        -0.036             0.564
+   combo hold 90, q 0.90          7.803  19.554   0.442    0.414  -30.147               -27.130         0.054             0.411
+   combo hold 90, q 0.95          3.918  20.684   0.252    0.230  -33.235               -28.533        -0.136             0.708
+
+== test 2023 on ==
+                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                 17.918  15.417   0.857    0.840  -18.755                   NaN           NaN               NaN
+35 Walk-forward optimized drift  14.537   9.632   0.995    1.010   -8.669               -11.869         0.138             0.368
+   combo hold 30, q 0.80         14.578   9.632   0.998    1.014   -8.669               -11.870         0.141             0.365
+   combo hold 30, q 0.90         10.991   8.709   0.729    0.732   -7.153               -10.731        -0.128             0.613
+   combo hold 30, q 0.95          7.338   8.468   0.352    0.355  -14.823               -10.432        -0.505             0.852
+   combo hold 60, q 0.80         16.845  13.572   0.886    0.896  -16.830               -16.605         0.030             0.461
+   combo hold 60, q 0.90         18.048  11.670   1.098    1.111   -9.124               -14.344         0.242             0.257
+   combo hold 60, q 0.95         11.878  11.141   0.663    0.660  -13.900               -13.707        -0.194             0.686
+   combo hold 90, q 0.80         15.998  12.671   0.883    0.873  -13.164               -15.540         0.026             0.464
+   combo hold 90, q 0.90         15.664  10.326   1.029    1.048  -12.072               -12.719         0.173             0.331
+   combo hold 90, q 0.95          8.125  10.874   0.363    0.346  -21.214               -13.385        -0.494             0.884
+
+35 Walk-forward optimized drift: owner's rule PASS; rule B PASS; test p 0.3679 (multiple-testing bar 0.0014)
+    pass  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY (owner's rule only)
+
+Note: the nine combinations are shown for transparency; picking the best of them by its test result would be the in-sample choice the walk-forward avoids.
