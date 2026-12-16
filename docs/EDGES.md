@@ -895,3 +895,26 @@ cross-asset trend or dual momentum (#45-#48), never ranking sectors.
 - **Known before running:** I know which sectors led in 2020-2026 (technology in 2023-2024,
   energy in 2022). The rule's settings come from the paper and are fixed here, but that knowledge
   is why this trial needs the long history and the forward ledger before anyone trusts a pass.
+
+## Run 40 pre-registration: high-volume return premium (trial #63), before any volume was downloaded
+
+Research: Gervais, Kaniel and Mingelgrin (2001, "The high-volume return premium", JF): stocks with
+unusually high trading volume over a day or week, relative to the previous 10 weeks, beat those
+with unusually low volume over the following month. Kaniel, Ozoguz and Starks (2012) find it in
+most countries. Who loses: no forced loser. The story is visibility: a volume shock attracts
+attention and new buyers (Miller 1977; Merton 1987), so it is a payment for being noticed, which
+may be weak in large stocks that are always visible. Not tested before in this project.
+
+- **Data:** daily volume. Yahoo's chart API for run 4's Yahoo tickers (new download, cached in
+  data/sp500/yahoo_vol/); the cached Tiingo files already hold volume (raw shares).
+- **Signal:** each Friday close (last trading day of the week), an S&P 500 member (point in time)
+  is flagged if its total share volume that week is the highest of the 11 weeks ending that week
+  (the formation week against the previous 10, as in the paper).
+- **Portfolio:** equal weight in every stock flagged in the last 4 weeks (a 20-trading-day hold),
+  rebalanced at each Friday close, 0.07% per side on turnover. T-bills when nothing is flagged.
+- **Neighbors (gate):** 2-week and 10-week holds (10 and 50 days, both in the paper).
+- **Pass rule:** the owner's full rule (train 2020-2022, test 2023 on); 2013-2019 reported, not
+  gated. p against 0.05/63.
+- **Known before running:** the paper's effect is largest in small stocks. Volume shocks often
+  come with earnings news, so this overlaps with run 14's earnings-reaction drift (#30, killed).
+  Shares outstanding change over time but slowly, so share volume is used without scaling.
