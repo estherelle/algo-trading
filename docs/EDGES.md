@@ -933,3 +933,34 @@ Free ideas not yet tested, and why:
 - Industry return seasonality (Heston and Sadka 2008; Keloharju, Linnainmaa and Nyberg 2016): needs
   10-20 years of same-calendar-month history per sector. The sector ETFs start in 1998-2018, so the
   signal would come from French industries that do not map cleanly onto the ETFs.
+
+## Run 41 pre-registration: 13F "best ideas" (trial #64), before the 13F data was processed
+
+Research: Cohen, Polk and Silli (2010, "Best ideas"): each fund manager's highest-conviction stock,
+the one with the largest weight above its market weight, beat the market by about 1-2.5% a month in
+1991-2005; the rest of their portfolios did not. Who loses: investors in diversified funds, where
+managers dilute their best ideas for asset-gathering and risk reasons. Why it might last: holdings
+are public with a 45-day lag, but few investors aggregate them this way. Free data: SEC Form 13F
+data sets (www.sec.gov), filings from 2013 Q2 on. One file was downloaded to read the column layout;
+no holdings were processed.
+
+- **Filings:** original 13F-HR reports (no amendments, no options rows, share positions only) for
+  each quarter, filed within 46 days after the quarter ends.
+- **Mapping to tickers:** a holding's issuer name (normalized: upper case, no punctuation or
+  suffixes such as INC, CORP, CO, LTD, PLC, THE) is matched to the SEC company names and former
+  names (data/sec/companies.csv) of point-in-time S&P 500 members, via the run 12 ticker-to-CIK
+  map. The match is accepted only if the CUSIP's reported price (value / shares) is within 3% of
+  the stock's close on the quarter's last day times a split ratio of 1, 2, 3, 4, 5, 10, 20, 1/2,
+  1/3, 3/2 or 2/3 (Yahoo's closes are adjusted for later splits).
+- **Best idea:** for each filing manager with at least 20 mapped S&P 500 holdings, weight = value /
+  the manager's mapped S&P 500 value; market weight = the stock's value summed over all filers /
+  the total. The best idea is the stock with the largest weight minus market weight.
+- **Portfolio:** each stock weighted by the number of managers whose best idea it is. Formed at the
+  close of the first trading day at least 46 days after the quarter ends, held until the next
+  formation (about 3 months), 0.07% per side on weight changes.
+- **Neighbors (gate):** equal weight in each distinct best idea; each manager's top 3 by tilt.
+- **Pass rule:** the owner's full rule (train 2020-2022, test 2023 on); mid-2013 to 2019 reported,
+  not gated. p against 0.05/64.
+- **Known before running:** later studies find the best-ideas premium smaller after 2005 and
+  concentrated in smaller, less liquid stocks. This run sees only S&P 500 stocks, and the ticker
+  map links about 615 of the 848 tickers in the index since 2010.
