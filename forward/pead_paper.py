@@ -140,3 +140,8 @@ if __name__ == "__main__":
     main()
     import nearmiss_paper            # near-miss ledgers (#53, #47) ride on the same daily run
     nearmiss_paper.main()
+    try:                             # #84 ledger (13F best ideas + VIX filter); never blocks the others
+        import bestideas_paper
+        bestideas_paper.main()
+    except Exception as e:
+        print(f"#84 ledger not updated: {e}")
