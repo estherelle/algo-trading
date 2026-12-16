@@ -1,0 +1,61 @@
+############################## run 59: TSMOM SPY / SH (#82) ##############################
+from 2006-06-21; share of days in SH 17%; SH since 2020 19%
+
+== 82 TSMOM with inverse ETF: history 2007-2019 (not gated) ==
+                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold            8.723  19.289   0.485    0.458  -55.189                   NaN           NaN               NaN
+#82 12-month lookback       5.868  19.125   0.348    0.332  -42.034               -54.835        -0.136             0.635
+neighbor 6-month lookback   3.079  19.142   0.209    0.200  -42.682               -54.872        -0.276             0.744
+neighbor 9-month lookback   0.757  19.137   0.090    0.085  -57.352               -54.861        -0.395             0.831
+
+== 82 TSMOM with inverse ETF: train 2020-2022 ==
+                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold            7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#82 12-month lookback      -0.697  25.035   0.067    0.060  -37.285               -33.769        -0.321             0.689
+neighbor 6-month lookback  -8.364  25.033  -0.254   -0.234  -42.139               -33.767        -0.642             0.813
+neighbor 9-month lookback  -0.697  25.035   0.067    0.060  -37.285               -33.769        -0.321             0.689
+
+== 82 TSMOM with inverse ETF: test 2023 on ==
+                           CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold           17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#82 12-month lookback       9.732  15.429   0.390    0.380  -18.755               -18.761        -0.461             0.916
+neighbor 6-month lookback   3.925  15.191   0.036    0.035  -25.646               -18.485        -0.815             0.912
+neighbor 9-month lookback  10.355  15.425   0.427    0.411  -18.755               -18.755        -0.425             0.894
+
+82 TSMOM with inverse ETF: KILL; test p 0.9163 (multiple-testing bar 0.0006)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor 6-month lookback same sign
+    pass  neighbor 9-month lookback same sign
+
+############################## run 60: SVXY with VIX/VIX3M filter (#83) ##############################
+SVXY from 2011-10-04; worst day -83.0% on 2018-02-06
+
+== 83 short volatility (SVXY): history 2012-2019 (not gated) ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       14.794  12.802   1.090    1.031  -19.349                   NaN           NaN               NaN
+#83 VIX/VIX3M below 1  37.693  51.396   0.873    0.756  -49.919               -61.471        -0.217             0.785
+neighbor below 0.95    30.741  47.535   0.794    0.656  -46.464               -58.303        -0.295             0.828
+neighbor below 0.90    27.431  37.056   0.825    0.628  -47.275               -48.631        -0.264             0.758
+
+== 83 short volatility (SVXY): train 2020-2022 ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold        7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#83 VIX/VIX3M below 1  10.123  35.283   0.432    0.334  -34.131               -45.058         0.044             0.468
+neighbor below 0.95    -4.959  32.178  -0.017   -0.012  -40.145               -41.791        -0.405             0.753
+neighbor below 0.90    -3.674  23.357  -0.074   -0.049  -24.752               -31.782        -0.462             0.749
+
+== 83 short volatility (SVXY): test 2023 on ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#83 VIX/VIX3M below 1  14.181  29.369   0.449    0.376  -28.075               -33.661        -0.402             0.824
+neighbor below 0.95     1.713  25.416   0.021    0.017  -40.150               -29.668        -0.830             0.963
+neighbor below 0.90    -6.554  19.254  -0.484   -0.327  -48.381               -23.081        -1.336             0.993
+
+83 short volatility (SVXY): KILL; test p 0.8241 (multiple-testing bar 0.0006)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor below 0.95 same sign
+    pass  neighbor below 0.90 same sign

@@ -1288,3 +1288,6 @@ Futures, -1x until February 2018, then -0.5x) on the next day when VIX / VIX3M a
 below 1; T-bills otherwise. 0.07% per side per switch. Neighbors (gate): thresholds 0.95 and 0.90.
 Pass rule: the owner's full rule; 2012-2019 reported, not gated (it includes SVXY's -80% day,
 February 5, 2018). p against 0.05/83.
+
+**Update after trial #83:** trend with an inverse ETF (#82) and short volatility via SVXY (#83) were
+killed (backtest/RESULTS_run59.md).

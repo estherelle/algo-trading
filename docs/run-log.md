@@ -63,6 +63,8 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 56 (trial 79) | 2026-12-16 | edges/run56.py | Yahoo SPY, ^IRX; FOMC dates (run 10) | SPY in even weeks of the FOMC cycle, T-bills otherwise (docs/EDGES.md runs 56-57) | Killed: test Sharpe 0.09 vs 0.85; train -0.20 vs 0.39. See backtest/RESULTS_run56.md |
 | 57 (trial 80) | 2026-12-16 | edges/run56.py | FINRA short interest 2018 on; SEC shares; run 4 membership | SPY when S&P 500 aggregate short interest is at or below its 12-month mean (docs/EDGES.md runs 56-57) | Killed: test Sharpe -0.05 vs 0.85; train 0.21 vs 0.39. See backtest/RESULTS_run56.md |
 | 58 (trial 81) | 2026-12-16 | edges/run58.py | run 15 prices and SEC shares (proxy ranks) | Russell 1000-to-2000 movers, July-December hold (docs/EDGES.md run 58) | Killed: test Sharpe -0.09 vs 0.85; train 0.35 vs 0.39. See backtest/RESULTS_run58.md |
+| 59 (trial 82) | 2026-12-16 | edges/run59.py | Yahoo SPY, SH, ^IRX | SPY or SH (inverse ETF) by 12-month trend (docs/EDGES.md runs 59-60) | Killed: test Sharpe 0.39 vs 0.85; train 0.07 vs 0.39. See backtest/RESULTS_run59.md |
+| 60 (trial 83) | 2026-12-16 | edges/run59.py | Yahoo SVXY, ^VIX, ^VIX3M, SPY, ^IRX | SVXY when VIX/VIX3M below 1, T-bills otherwise (docs/EDGES.md runs 59-60) | Killed: test Sharpe 0.45 vs 0.85 at 29% volatility. See backtest/RESULTS_run59.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #81)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #83)
 
-**No strategy has passed the owner's full rule in 81 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 83 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -77,6 +77,8 @@ It is tradable in a cash account (SPY and a T-bill ETF; VIX and VIX3M are publis
 **#79-#80 (killed):** the FOMC cycle (test Sharpe 0.09) and aggregate short interest (-0.05).
 
 **#81 Russell 1000-to-2000 movers (killed):** test Sharpe -0.09.
+
+**#82-#83 (killed):** trend with an inverse ETF (test Sharpe 0.39) and short volatility via SVXY (0.45, at 29% volatility).
 
 ## Data sources that would open genuinely new trials (none bought)
 
