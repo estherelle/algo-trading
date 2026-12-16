@@ -1,0 +1,39 @@
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #56)
+
+**No strategy has passed the owner's full rule in 56 trials.** These are the near-misses,
+ranked by how consistently they held across all the evidence: the long history, 2020-2022,
+2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
+Nothing here is a recommendation to trade.
+
+| Rank | Candidate | Long history | 2020-2022 vs SPY | 2023 on vs SPY | Tradable here? | Forward test |
+|---|---|---|---|---|---|---|
+| 1 | #53 large-cap quality (French BIG HiOP) | Beat the market's Sharpe 1963-2019 (p 0.05) | Beat | Matched return; Sharpe 1.18 vs 1.24 monthly (1.037 vs 1.043 daily) | Yes, via an ETF (SPHQ) | Paper ledger (SPHQ) since 2026-12-16 |
+| 2 | #56 80% SPY + 20% profitability/momentum sleeve | Beat the market 1963-2019 (p < 0.001) | Beat | Sharpe 1.025 vs 1.043 | **No** (needs short selling) | None (not tradable) |
+| 3 | #47 SPY 12% volatility target | Beat SPY's Sharpe 2003-2019; halves the worst loss | Beat | Sharpe 0.74 vs 0.84 | Yes (SPY + T-bill ETF) | Paper ledger since 2026-12-16 |
+| 4 | #55 quality + 12% vol target | Beat the market 1963-2019; worst loss -33% vs -55% | Beat | Sharpe 0.86 vs 1.04 | Yes (ETF + T-bills) | None (#53 and #47 cover its parts) |
+| 5 | Run 12 rule: release-day earnings drift, EPS read from the press release | Weakly held 2013-2019 (#35 version) | **Trailed** (0.21 vs 0.39) | Sharpe 1.42 vs 0.86 (p 0.065), the strongest test result | Yes (stocks; needs daily SEC reading) | Paper ledger since 2026-12-16 |
+| 6 | #35 walk-forward earnings drift | Weakly held 2013-2019 | Trailed on tradable data | 0.88 vs 0.86 on tradable data | Yes | Paper ledger (wf variant) |
+| 7 | #50 lightly shorted S&P 500 stocks | 2018 on only | Beat | Higher return (19.1% vs 17.7%) but Sharpe 0.77 vs 0.84 | Yes (about 50 stocks) | None |
+| 8 | #51/#52 small-cap profitability / momentum | Beat the market 1963-2019 | Beat | Trailed by 6-8 points a year | Via ETFs | None |
+
+The pattern: the candidates with the longest and cleanest record (1-4) are long-standing factor
+tilts that behave almost like the market and have fallen just short of SPY since 2023, when a few
+mega-caps led. The most explosive one (5) has the shortest record and fails 2020-2022. The forward
+ledgers are the honest next test. No trade is suggested from any of them before its closed-trade
+or time gate.
+
+## Data sources that would open genuinely new trials (none bought)
+
+Prices are what the vendors or review sites showed on 2026-12-16. Several conflicted; check each
+vendor's own page before paying.
+
+| Source | About per month | What it would open | Price check |
+|---|---|---|---|
+| Norgate Data, US Stocks Platinum (includes delisted stocks from 1990) | about $53 (USD 630 a year, per review sites; Norgate's calculator is authoritative) | Survivorship-free S&P 500 and small-cap stock tests: runs 4-5 (stock momentum, low volatility, 52-week high), which free data could not cover, and the small-cap tests without the 47% gap | norgatedata.com, findmymoat.com |
+| Sharadar (Nasdaq Data Link or direct) | $9-69 (unconfirmed; personal plans vary) | Point-in-time fundamentals and prices including delisted stocks: quality, accruals and value at stock level | sharadar.com, findmymoat.com |
+| ORATS near-end-of-day options history | $99, plus $599 one-time backfill to 2007 | Stock-level implied-volatility skew (Xing, Zhang and Zhao 2010), options-implied signals, variance-premium timing; the owner's phase 2b, blocked so far | orats.com/near-eod-data |
+| Massive (Polygon) Stocks Developer | about $79 (10 years of history; Starter $29) | Intraday tests on 10 years instead of the free 2 years (run 11 had only 2) | massive.com/pricing, apicostcalc.com |
+| Analyst EPS estimates (for example Zacks via Nasdaq Data Link) | quote-based, not found | Classic analyst-surprise drift and estimate revisions, the strongest earnings signals in the research | not found |
+
+What would not help: more free price or ETF data. Every free family with published evidence has
+been tested (docs/EDGES.md, search status).
