@@ -984,3 +984,25 @@ The fix:
   exactly, not only the most common spelling.
 - The 13F files are filtered again with the added names (Visa, Corning, Tyson and Constellation
   Brands had been dropped at the download step).
+
+## Run 42 pre-registration: industry return seasonality with sector ETFs (trial #65), before running
+
+Research: Heston and Sadka (2008, "Seasonality in the cross-section of stock returns"): a stock's
+return in the same calendar month of past years predicts its return this month, for up to 20
+years. Keloharju, Linnainmaa and Nyberg (2016, "Return seasonalities", JF) find the same in
+industries, countries and factors. They read it as seasonal risk premia, not mispricing, so it may
+persist. Who loses: no clear loser (a risk premium story). Not tested before in this project.
+
+- **Universe:** the 9 original Select Sector SPDR ETFs (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV,
+  XLY). XLRE and XLC join once they have 10 years of history (XLRE from October 2025; XLC not yet).
+- **Signal:** at each month end, each ETF's average return in the coming calendar month over all
+  previous years available, up to 20 (at least 10). Hold the top 3 equal weight for the month.
+  0.07% per side on turnover. Traded at the month-end close.
+- **Neighbors (gate):** top 2 and top 4.
+- **Long history (reported, not gated):** the same rule on Ken French's 12 value-weighted
+  industries, using exactly 20 past years, 1947-2019, against the French market.
+- **Pass rule:** the owner's full rule (train 2020-2022, test 2023 on). The ETFs have 10 years of
+  history from 2009, so 2009-2019 is reported, not gated. p against 0.05/65.
+- **Known before running:** the published long-short spread is about 1% a month in industries
+  before costs. Long-only, the top 3 of 9 sectors capture only part of it, and the full monthly
+  turnover costs about 1.7% a year.
