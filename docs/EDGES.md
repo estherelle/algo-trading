@@ -650,3 +650,39 @@ returns).
   2018-2019 reported, not gated. p against 0.05/49 and 0.05/50.
 
 **Phase 2a status:** complete. #49-#50 were killed (backtest/RESULTS_run30.md).
+
+**Phase 2b status (options signals):** nothing honest to test.
+- Cboe's free put/call ratio history (equity, index, total) ends 2019-10-04, so it cannot
+  cover the 2020-2022 or 2023-on windows.
+- Stock-level implied-volatility skew (Xing, Zhang and Zhao 2010) needs per-stock option
+  history that is not free; the free Massive tier covers only about 2 years.
+- The aggregate SKEW index has weak or no published evidence of predicting S&P 500 returns,
+  so per the owner's plan it is dropped.
+
+**Phase 2c status (cross-asset time-series momentum):** already tested.
+- Run 1 tested 12-month TSMOM and 10-month-SMA trend across SPY, EFA, IEF, GLD, DBC and VNQ
+  (inverse-volatility weights, no leverage); both failed.
+- Re-judged on the owner's full-rule windows as a check (no new trial):
+  - TSMOM: train Sharpe 0.00 and test 0.54, vs SPY 0.39 and 0.84.
+  - SMA: 0.33 and 0.34.
+- The levered, volatility-scaled version in the research (Moskowitz, Ooi and Pedersen 2012)
+  needs leverage, which the cash account rules out. Nothing honest is left.
+
+## Run 31 pre-registration: smaller stocks with long, clean history (trials #51-#52; phase 2d), before running
+
+Data: Ken French's data library, monthly value-weighted portfolios of all NYSE/AMEX/Nasdaq stocks,
+survivorship-free since 1963. "Small" = below the NYSE median market value.
+
+- **#51 small, high profitability:** 6 portfolios on size x operating profitability, the SMALL
+  HiOP portfolio (research: Novy-Marx 2013; Fama and French 2015; Asness, Frazzini, Israel,
+  Moskowitz and Pedersen 2018). Rebalanced each June: costs of 0.5% a year.
+- **#52 small, high momentum:** 6 portfolios on size x prior 12-2 month return, the SMALL HiPRIOR
+  portfolio (research: Jegadeesh and Titman 1993; momentum is strongest in small stocks).
+  Rebalanced monthly: costs of 2% a year.
+- **Neighbors (gate):** the corner portfolio of the 25 portfolios (smallest-size quintile x
+  highest profitability or momentum quintile): same sign of test Sharpe minus SPY's.
+- **Pass rule:** owner's full rule on monthly returns against SPY (test 2023 to the latest
+  month; train 2020-2022), plus a long-history check: 1963-2019 Sharpe not below the French
+  market portfolio's. p against 0.05/51 and 0.05/52.
+- **Tradability note:** a $1,000 account would hold such a portfolio through an ETF.
+  Fund-specific results are not part of this test.
