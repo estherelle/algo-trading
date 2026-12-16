@@ -620,3 +620,6 @@ this family's 2018-on behaviour is partly known; these are new trials because th
   SPY's; both neighbors' test Sharpe minus SPY's has the same sign. Reported: Sharpe and max
   drawdown against plain buy-and-hold SPY, 2x costs, time in SPY, and 2003-2019 (not gated).
   Each is its own trial; p against 0.05/48.
+
+**Phase 1 status (2026-12-16):** complete. #45-#48 were all killed (backtest/RESULTS_run29.md).
+Nothing honest is left to test in this family without tuning on seen results.

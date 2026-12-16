@@ -1,0 +1,88 @@
+
+== history 2003-2019 (not gated) ==
+                               CAGR %   Vol %  Sharpe  Sortino  MaxDD %  In market %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold               10.076  17.888   0.555    0.526  -55.189          NaN                   NaN           NaN               NaN
+#45 200-day trend               6.860  11.058   0.541    0.449  -23.201       79.668               -37.116        -0.015             0.527
+   #45 2x costs                 6.362  11.064   0.498    0.413  -24.376       79.668               -37.134        -0.057             0.606
+   #45 neighbor 150 days        7.345  11.040   0.582    0.487  -19.042       78.079               -37.062         0.027             0.449
+   #45 neighbor 250 days        6.883  11.272   0.535    0.441  -21.615       80.089               -37.752        -0.021             0.539
+#46 10-month trend              7.903  12.145   0.583    0.486  -20.999       80.977               -40.298         0.028             0.444
+   #46 2x costs                 7.810  12.148   0.576    0.480  -21.110       80.977               -40.307         0.020             0.458
+   #46 neighbor 8 months        9.948  11.239   0.787    0.652  -20.037       78.453               -37.652         0.232             0.134
+   #46 neighbor 12 months       7.440  11.978   0.553    0.456  -20.999       79.949               -39.815        -0.002             0.504
+#47 vol target 12%              8.709  11.233   0.687    0.637  -28.467       83.319               -37.635         0.132             0.138
+   #47 2x costs                 8.468  11.233   0.667    0.618  -28.883       83.319               -37.636         0.112             0.177
+   #47 neighbor 10%             7.678  10.084   0.658    0.607  -24.288       76.481               -34.163         0.103             0.214
+   #47 neighbor 15%             9.770  12.612   0.702    0.654  -33.936       90.007               -41.629         0.147             0.088
+#48 dual momentum SPY/EFA/TLT   5.121  15.243   0.321    0.295  -42.446       95.116               -48.724        -0.234             0.787
+   #48 2x costs                 4.830  15.252   0.303    0.278  -43.015       95.116               -48.747        -0.253             0.805
+   #48 neighbor 6 months        7.946  14.987   0.501    0.473  -30.000       95.957               -48.064        -0.055             0.570
+   #48 neighbor 9 months        5.405  15.292   0.338    0.317  -42.264       96.050               -48.851        -0.217             0.765
+
+== train 2020-2022 ==
+                               CAGR %   Vol %  Sharpe  Sortino  MaxDD %  In market %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                7.618  24.990   0.388    0.367  -33.717          NaN                   NaN           NaN               NaN
+#45 200-day trend               7.537  13.238   0.556    0.407  -18.185       65.476               -18.946         0.168             0.382
+   #45 2x costs                 7.010  13.244   0.519    0.379  -19.042       65.476               -18.954         0.131             0.408
+   #45 neighbor 150 days        8.175  13.451   0.593    0.445  -16.860       67.063               -19.232         0.205             0.356
+   #45 neighbor 250 days        4.272  14.526   0.307    0.220  -20.181       67.593               -20.662        -0.081             0.561
+#46 10-month trend              6.591  14.155   0.466    0.348  -22.506       69.048               -20.170         0.078             0.442
+   #46 2x costs                 6.442  14.154   0.456    0.341  -22.722       69.048               -20.168         0.069             0.449
+   #46 neighbor 8 months        6.591  14.155   0.466    0.348  -22.506       69.048               -20.170         0.078             0.442
+   #46 neighbor 12 months      10.895  14.365   0.737    0.556  -13.487       69.444               -20.448         0.349             0.256
+#47 vol target 12%              6.267  12.668   0.481    0.445  -15.113       68.588               -18.180         0.093             0.375
+   #47 2x costs                 5.967  12.669   0.459    0.424  -15.340       68.588               -18.180         0.071             0.404
+   #47 neighbor 10%             5.718  11.003   0.489    0.452  -12.717       60.530               -15.914         0.101             0.372
+   #47 neighbor 15%             6.219  14.947   0.426    0.394  -19.195       78.218               -21.216         0.038             0.444
+#48 dual momentum SPY/EFA/TLT   7.778  16.950   0.480    0.415  -15.728       77.778               -23.825         0.092             0.453
+   #48 2x costs                 7.501  16.957   0.465    0.402  -15.728       77.778               -23.833         0.077             0.461
+   #48 neighbor 6 months        1.205  16.870   0.109    0.090  -25.819       74.735               -23.722        -0.279             0.641
+   #48 neighbor 9 months        7.121  16.298   0.455    0.396  -15.728       77.778               -22.982         0.067             0.467
+
+== test 2023 on ==
+                               CAGR %   Vol %  Sharpe  Sortino  MaxDD %  In market %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold               17.679  15.419   0.844    0.827  -18.755          NaN                   NaN           NaN               NaN
+#45 200-day trend              10.586  12.329   0.516    0.464  -13.686       91.440               -15.132        -0.327             0.847
+   #45 2x costs                10.234  12.329   0.490    0.441  -13.868       91.440               -15.131        -0.353             0.865
+   #45 neighbor 150 days       16.453  11.848   0.969    0.877   -8.555       89.124               -14.556         0.125             0.357
+   #45 neighbor 250 days        8.660  13.291   0.356    0.315  -17.912       92.850               -16.272        -0.487             0.966
+#46 10-month trend              9.155  12.771   0.401    0.360  -11.619       89.527               -15.657        -0.443             0.932
+   #46 2x costs                 9.000  12.771   0.390    0.350  -11.619       89.527               -15.657        -0.454             0.937
+   #46 neighbor 8 months       10.993  12.613   0.537    0.483  -11.460       88.419               -15.469        -0.307             0.843
+   #46 neighbor 12 months      13.021  12.744   0.675    0.615  -11.619       91.339               -15.625        -0.169             0.715
+#47 vol target 12%             13.438  11.958   0.742    0.693  -13.581       87.454               -14.688        -0.102             0.736
+   #47 2x costs                13.143  11.957   0.720    0.673  -13.628       87.454               -14.687        -0.124             0.778
+   #47 neighbor 10%            12.007  10.669   0.698    0.648  -11.794       78.602               -13.134        -0.145             0.787
+   #47 neighbor 15%            15.077  13.173   0.794    0.748  -15.619       94.289               -16.133        -0.050             0.649
+#48 dual momentum SPY/EFA/TLT  10.385  15.027   0.436    0.408  -18.755       89.627               -18.302        -0.408             0.947
+   #48 2x costs                 9.973  15.031   0.411    0.384  -18.755       89.627               -18.308        -0.433             0.956
+   #48 neighbor 6 months       13.198  13.946   0.639    0.608  -11.460       94.562               -17.042        -0.205             0.724
+   #48 neighbor 9 months        8.432  14.996   0.317    0.303  -18.287       95.569               -18.267        -0.526             0.978
+
+#45 200-day trend: KILL; test p 0.8466 (multiple-testing bar 0.0011)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    FAIL  #45 neighbor 150 days same sign
+    pass  #45 neighbor 250 days same sign
+
+#46 10-month trend: KILL; test p 0.9324 (multiple-testing bar 0.0011)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  #46 neighbor 8 months same sign
+    pass  #46 neighbor 12 months same sign
+
+#47 vol target 12%: KILL; test p 0.7361 (multiple-testing bar 0.0011)
+    FAIL  test Sharpe above SPY
+    pass  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  #47 neighbor 10% same sign
+    pass  #47 neighbor 15% same sign
+
+#48 dual momentum SPY/EFA/TLT: KILL; test p 0.9467 (multiple-testing bar 0.0010)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  #48 neighbor 6 months same sign
+    pass  #48 neighbor 9 months same sign
