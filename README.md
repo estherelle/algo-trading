@@ -4,7 +4,7 @@ Backtests and, later, signal code for a small long-only Robinhood agentic (MCP) 
 The edge is meant to be the strategy; everything else uses standard tools
 (see [docs/RESEARCH.md](docs/RESEARCH.md)).
 
-**Status (2026-12-16): one provisional pass in 59 trials (Lazy Prices, trial #60, in progress)** (#35, walk-forward optimized earnings drift,
+**Status (2026-12-16): one provisional pass in 60 trials** (#35, walk-forward optimized earnings drift,
 [backtest/RESULTS_run19.md](backtest/RESULTS_run19.md)): not yet tradable with free data and could be luck (p 0.37), though it also held, weakly, on unseen 2013-2019
 ([backtest/RESULTS_run21.md](backtest/RESULTS_run21.md)); with EPS read from press releases (tradable) it fails 2020-2022
 and only just beats SPY after 2023 ([backtest/RESULTS_run22.md](backtest/RESULTS_run22.md)); small/mid-cap surprise drift (#37) was killed
@@ -18,8 +18,9 @@ SPY core (#45-#48: trend filters, volatility target, dual momentum) was killed (
 on 2023-on Sharpe, 1.18 vs 1.24 ([backtest/RESULTS_run32.md](backtest/RESULTS_run32.md)); quality with a volatility
 target (#55) and SPY with a market-neutral factor sleeve (#56) were killed ([backtest/RESULTS_run33.md](backtest/RESULTS_run33.md),
 [backtest/RESULTS_run34.md](backtest/RESULTS_run34.md)); microcap earnings drift (#57) and FRED credit-spread and yield-curve filters (#58-#59) were killed
-([backtest/RESULTS_run35.md](backtest/RESULTS_run35.md))
-([backtest/RESULTS_run36.md](backtest/RESULTS_run36.md)); its tradable 10-Q-date version (#36) was killed
+([backtest/RESULTS_run35.md](backtest/RESULTS_run35.md),
+[backtest/RESULTS_run36.md](backtest/RESULTS_run36.md)); Lazy Prices, long-only 10-K text similarity (#60), was killed
+([backtest/RESULTS_run37.md](backtest/RESULTS_run37.md)); its tradable 10-Q-date version (#36) was killed
 ([backtest/RESULTS_run20.md](backtest/RESULTS_run20.md)); paper trading
 of the tradable version is running ([forward/PEAD_STATUS.md](forward/PEAD_STATUS.md)). Earlier: Run 1 (plan strategies):
 [backtest/RESULTS.md](backtest/RESULTS.md). Run 2 (published "beat SPY" strategies, including

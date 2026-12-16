@@ -1,0 +1,30 @@
+10-Ks parsed: 8849 (612 companies, filed 2011-01-27 to 2026-12-14); similarity values: 8237; median 0.999
+month ends 2013-01-31 to 2026-11-30; stocks ranked per month: median 417, min 321, max 496
+
+== history 2013-2019 (not gated) ==
+                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                 14.606  12.815   1.069    1.002  -19.349                   NaN           NaN               NaN
+#60 top quintile (most similar)  14.621  13.578   1.017    0.955  -18.781               -20.431        -0.052             0.521
+neighbor top tercile             13.760  13.280   0.980    0.920  -19.288               -20.010        -0.089             0.669
+neighbor top decile              16.174  14.253   1.070    0.996  -20.506               -21.381         0.001             0.379
+
+== train 2020-2022 ==
+                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                  7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#60 top quintile (most similar)  10.433  26.900   0.475    0.444  -40.098               -35.933         0.087             0.314
+neighbor top tercile             10.059  26.405   0.466    0.438  -39.674               -35.363         0.078             0.312
+neighbor top decile               8.255  28.486   0.395    0.371  -44.254               -37.733         0.007             0.486
+
+== test 2023 on ==
+                                 CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                 17.869  15.428   0.854    0.837  -18.755                   NaN           NaN               NaN
+#60 top quintile (most similar)  12.281  14.329   0.569    0.579  -17.901               -17.482        -0.285             0.811
+neighbor top tercile             12.384  14.075   0.583    0.591  -17.123               -17.184        -0.271             0.813
+neighbor top decile              13.596  14.600   0.641    0.643  -17.036               -17.797        -0.213             0.741
+
+60 Lazy Prices: KILL; test p 0.8107 (multiple-testing bar 0.0008)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor top tercile same sign
+    pass  neighbor top decile same sign

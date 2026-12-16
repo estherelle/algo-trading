@@ -848,3 +848,8 @@ read the changes. Long only, so the trade is the non-changers.
   gated. p against 0.05/60.
 - **Known before running:** in the paper much of the long-short return comes from the changers'
   underperformance (the short side), so the long-only side may be weak.
+
+**Result (run 37): killed.** Test Sharpe 0.57 vs SPY 0.85 (p 0.81); train 0.48 vs 0.39; neighbors
+0.58 and 0.64, same sign. The long side lagged SPY by 5-6 points a year from 2023 at every cutoff,
+as warned above. Owner's third plan is complete: 4a and 4d already tested, 4b (#58-#59) and 4c (#60)
+killed. See backtest/RESULTS_run37.md.
