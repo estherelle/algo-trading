@@ -1242,3 +1242,6 @@ Not tested before: run 30 (#49-#50) used short interest to pick stocks.
   per switch.
 - **Neighbors (gate):** 6-month and 24-month means. **Pass rule:** the owner's full rule; p against
   0.05/80.
+
+**Update after trial #80:** the FOMC cycle (#79) and aggregate short interest (#80) were killed
+(backtest/RESULTS_run56.md).

@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #78)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #80)
 
-**No strategy has passed the owner's full rule in 78 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 80 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -73,6 +73,8 @@ neighbors. Like #47 it reduces risk rather than adding return; it trailed SPY's 
 It is tradable in a cash account (SPY and a T-bill ETF; VIX and VIX3M are published daily).
 
 **#78 aggregate insider buying (killed).**
+
+**#79-#80 (killed):** the FOMC cycle (test Sharpe 0.09) and aggregate short interest (-0.05).
 
 ## Data sources that would open genuinely new trials (none bought)
 

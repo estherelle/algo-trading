@@ -25,6 +25,8 @@ def judge(name, rets, main, spy, cash, hist, daily=True):
                           "test 2023 on": (TEST, str(spy.index[-1].date()))}.items():
         rows = {"SPY buy and hold": st_(spy[a:z], cash)}
         for k, r in rets.items():
+            if r[a:z].dropna().shape[0] < 20:
+                continue                                     # no data in this window (run 57 fix)
             st = st_(r[a:z], cash)
             s_ = spy[a:z].dropna()
             kk = (st["Vol %"] / 100) / (s_.std() * np.sqrt(ann))

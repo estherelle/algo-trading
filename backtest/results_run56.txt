@@ -1,0 +1,63 @@
+############################## run 56: FOMC cycle (#79) ##############################
+announcements used: 232, 1998-02-04 to 2026-12-16
+share of days held 53%; switches a year 49
+SPY mean daily excess 1994-2019: even-week days 8.05 bp, other days -3.21 bp
+
+== 79 FOMC cycle: history 1994-2019 (not gated) ==
+                                CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                 7.393  19.089   0.370    0.356  -55.189                   NaN           NaN               NaN
+#79 even weeks                   8.629  14.344   0.517    0.449  -27.263               -43.939         0.147             0.165
+neighbor shifted 1 day earlier   5.272  14.426   0.297    0.253  -32.051               -44.149        -0.073             0.686
+neighbor shifted 1 day later     5.986  13.903   0.352    0.303  -27.492               -42.796        -0.018             0.546
+
+== 79 FOMC cycle: train 2020-2022 ==
+                                CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                 7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#79 even weeks                  -4.296  18.054  -0.195   -0.150  -23.740               -25.237        -0.583             0.912
+neighbor shifted 1 day earlier  -9.360  18.027  -0.497   -0.375  -31.904               -25.202        -0.885             0.980
+neighbor shifted 1 day later    -0.605  18.148   0.015    0.011  -20.602               -25.357        -0.373             0.808
+
+== 79 FOMC cycle: test 2023 on ==
+                                CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#79 even weeks                   4.979  10.598   0.091    0.072  -14.885               -13.043        -0.760             0.971
+neighbor shifted 1 day earlier  12.898  10.388   0.791    0.644  -14.178               -12.787        -0.060             0.559
+neighbor shifted 1 day later     3.822  10.741  -0.012   -0.009  -15.984               -13.216        -0.863             0.985
+
+79 FOMC cycle: KILL; test p 0.9714 (multiple-testing bar 0.0006)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor shifted 1 day earlier same sign
+    pass  neighbor shifted 1 day later same sign
+
+############################## run 57: aggregate short interest (#80) ##############################
+settlement dates with an index: 107, 2018-01-12 to 2026-11-13; stocks per date >= 300
+first signal day 2019-01-28; share of days in SPY 33%
+
+== 80 aggregate short interest: history 2019-2019 (not gated) ==
+                       CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold       25.284  11.903   1.784    1.632   -6.618                   NaN           NaN               NaN
+#80 12-month mean       8.267   4.566   1.321    0.623   -2.125                -2.460        -0.464             0.655
+neighbor 6-month mean  12.560   5.990   1.668    0.983   -3.212                -3.276        -0.117             0.545
+
+== 80 aggregate short interest: train 2020-2022 ==
+                        CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold         7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#80 12-month mean        2.914  20.229   0.205    0.146  -33.717               -27.970        -0.183             0.696
+neighbor 6-month mean   -0.950  20.698   0.020    0.015  -33.717               -28.550        -0.367             0.861
+neighbor 24-month mean   4.317  21.652   0.269    0.210  -28.319               -29.721        -0.119             0.648
+
+== 80 aggregate short interest: test 2023 on ==
+                        CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold        17.821  15.425   0.851    0.834  -18.755                   NaN           NaN               NaN
+#80 12-month mean        4.181   4.863  -0.050   -0.018   -7.539                -5.864        -0.902             0.937
+neighbor 6-month mean    2.346   7.989  -0.228   -0.110  -11.619                -9.831        -1.079             0.985
+neighbor 24-month mean   3.381   3.913  -0.270   -0.065   -7.539                -4.632        -1.122             0.966
+
+80 aggregate short interest: KILL; test p 0.9369 (multiple-testing bar 0.0006)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    FAIL  train Sharpe not below SPY
+    pass  neighbor 6-month mean same sign
+    pass  neighbor 24-month mean same sign
