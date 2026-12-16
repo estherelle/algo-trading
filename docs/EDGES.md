@@ -733,3 +733,22 @@ Sharpe 1.42 vs 0.86, but it fails 2020-2022) and large-cap profitability (#53, w
 Further variants of these families would be tuning on seen results. New trials need a new data
 source or idea from the owner. The forward paper ledgers of the earnings-drift rules run daily
 with a 60-closed-trade gate.
+
+## Run 33 pre-registration: quality with a volatility-target overlay (trial #55), before the daily data was downloaded
+
+Owner's plan (2026-12-16, second): combine the two best near-misses with fixed settings and no
+tuning.
+- **Base:** #53's portfolio, French BIG HiOP (big, high operating profitability, value-weighted),
+  daily returns, less 0.3% a year in costs.
+- **Overlay:** #47's rule applied to the base itself. Weight = min(1, 12% / annualized 20-day
+  realized volatility of the base), decided at each close and traded at the next; the rest
+  earns the T-bill rate (French RF). 0.07% per side on weight changes.
+- **Neighbors (gate):** 10% and 15% targets; same sign of test Sharpe minus SPY's.
+- **Pass rule:** the owner's full rule on daily returns vs SPY: test (2023 to the latest French
+  date) Sharpe above SPY's; test drawdown smaller than SPY's at the same volatility; train
+  (2020-2022) Sharpe not below SPY's; neighbors agree. Plus 1963-2019 Sharpe not below the
+  French market's. p against 0.05/55.
+- **Known before running:** each part alone failed only the 2023-on Sharpe test (#53 monthly 1.18
+  vs 1.24; #47 daily 0.74 vs 0.84), so this was chosen with that in view. Combining two
+  near-misses is a selection on seen results, and a pass would need the paper ledger to
+  confirm it.
