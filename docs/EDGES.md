@@ -1245,3 +1245,21 @@ Not tested before: run 30 (#49-#50) used short interest to pick stocks.
 
 **Update after trial #80:** the FOMC cycle (#79) and aggregate short interest (#80) were killed
 (backtest/RESULTS_run56.md).
+
+## Run 58 pre-registration: Russell 1000-to-2000 movers (trial #81), before running
+
+Research: Chang, Hong and Liskovich (2015, "Regression discontinuity and the price effects of stock
+market indexing", RFS): stocks just below the Russell 1000/2000 cutoff, which become the largest
+Russell 2000 names, beat those just above it, because Russell 2000 funds hold far more of them.
+Who loses: index funds that must buy at reconstitution. Not tested before.
+- **Ranks:** run 15's method (SEC shares outstanding x close at the end of May, listed companies
+  only) as a proxy for Russell's ranks, 2018-2026.
+- **Cohort:** stocks ranked 1,001-1,250 this May that ranked 1-1,000 the May before (movers down
+  into the small-cap index).
+- **Rule:** buy at the last close of June, equal weight, and hold to the last close of December;
+  T-bills otherwise. 0.25% per side.
+- **Neighbors (gate):** hold 3 months (to the end of September); hold 12 months (to the next June).
+- **Pass rule:** the owner's full rule; p against 0.05/81.
+- **Known before running:** only 2018-2026 (9 cohorts), survivors only (dead companies are
+  missing), and a proxy rank, not Russell's own list. Russell adopted banding in 2007, which
+  weakens the cutoff effect.
