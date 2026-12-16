@@ -1,0 +1,45 @@
+French data through 2026-10-31; SPY monthly from 1993-02-28
+
+== history 1963-2019 (gate: vs French market) ==
+                              CAGR %   Vol %  Sharpe  MaxDD %  Months  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+French market                 10.380  15.135   0.430  -50.312   678.0                     NaN             NaN                 NaN
+#51 small high profitability  13.441  20.345   0.502  -62.717   678.0                 -62.084           0.072               0.134
+   #51 neighbor 5x5 corner    11.543  22.871   0.396  -75.204   678.0                 -66.897          -0.034               0.666
+   #51 before costs           14.005  20.345   0.526  -61.977   678.0                 -62.084           0.096               0.069
+#52 small high momentum       15.042  20.929   0.562  -55.568   678.0                 -63.244           0.132               0.030
+   #52 neighbor 5x5 corner    16.375  22.878   0.584  -59.862   678.0                 -66.909           0.154               0.036
+   #52 before costs           17.341  20.929   0.658  -54.301   678.0                 -63.244           0.228               0.001
+
+== train 2020-2022 ==
+                              CAGR %   Vol %  Sharpe  MaxDD %  Months  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+SPY                            7.618  21.129   0.421  -23.927    36.0                     NaN             NaN                 NaN
+#51 small high profitability  10.689  33.679   0.454  -37.377    36.0                 -36.814           0.033               0.451
+   #51 neighbor 5x5 corner     7.946  35.947   0.379  -38.122    36.0                 -39.002          -0.042               0.551
+   #51 before costs           11.242  33.679   0.469  -37.310    36.0                 -36.814           0.048               0.430
+#52 small high momentum       12.235  28.340   0.526  -28.634    36.0                 -31.492           0.105               0.378
+   #52 neighbor 5x5 corner    13.818  30.334   0.555  -28.216    36.0                 -33.508           0.134               0.380
+   #52 before costs           14.487  28.340   0.596  -28.351    36.0                 -31.492           0.175               0.302
+
+== test 2023 on ==
+                              CAGR %   Vol %  Sharpe  MaxDD %  Months  bench same vol MaxDD %  Sharpe - bench  p (Sharpe > bench)
+SPY                           20.927  12.436   1.241   -8.326    46.0                     NaN             NaN                 NaN
+#51 small high profitability  12.629  20.218   0.467  -23.173    46.0                 -14.086          -0.774               0.961
+   #51 neighbor 5x5 corner     7.747  22.131   0.242  -23.717    46.0                 -15.468          -0.999               0.985
+   #51 before costs           13.189  20.218   0.492  -23.004    46.0                 -14.086          -0.749               0.956
+#52 small high momentum       14.396  19.759   0.553  -20.628    46.0                 -13.753          -0.688               0.967
+   #52 neighbor 5x5 corner    -0.472  22.347  -0.114  -23.531    46.0                 -15.623          -1.355               0.999
+   #52 before costs           16.683  19.759   0.654  -19.933    46.0                 -13.753          -0.587               0.942
+
+#51 small high profitability: KILL; test p 0.9607 (multiple-testing bar 0.0010)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor same sign
+    pass  1963-2019 Sharpe not below market
+
+#52 small high momentum: KILL; test p 0.9671 (multiple-testing bar 0.0010)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor same sign
+    pass  1963-2019 Sharpe not below market

@@ -686,3 +686,12 @@ survivorship-free since 1963. "Small" = below the NYSE median market value.
   market portfolio's. p against 0.05/51 and 0.05/52.
 - **Tradability note:** a $1,000 account would hold such a portfolio through an ETF.
   Fund-specific results are not part of this test.
+
+**Phase 2d status:** complete. #51-#52 were killed on the test window (backtest/RESULTS_run31.md).
+
+**Phase 2 status:** complete. 2a killed (#49-#50); 2b had no free history to test honestly; 2c
+was already tested in run 1 and fails the full rule on re-check; 2d killed (#51-#52).
+
+**Phase 3 status:** nothing has passed the owner's full rule, so no new paper ledger has been
+opened. The existing paper ledgers (run 12 rule, #35 walk-forward, run 13 rule; release-day and
+10-Q earnings drift) keep running daily with a 60-closed-trade gate.
