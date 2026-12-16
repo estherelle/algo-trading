@@ -711,3 +711,25 @@ portfolios, monthly, since 1963. "Big" = above the NYSE median market value.
   quintile x highest profitability or lowest investment). The owner's full rule on monthly returns
   vs SPY (train 2020-2022, test 2023 on), plus 1963-2019 Sharpe not below the French market's.
   p against 0.05/53 and 0.05/54.
+
+## Search status (2026-12-16, after trial #54)
+
+Every free-data, long-only family with published evidence that this project could test honestly has
+been tested:
+- calendar effects, pre-FOMC drift, intraday and overnight
+- momentum, value, low variance, small value, profitability and investment, in big and small stocks
+- earnings drift (large and small, release day and 10-Q)
+- the earnings announcement premium
+- insider buying (large and small)
+- buybacks, short interest
+- trend and volatility timing, dual momentum
+- VIX and gap timing
+- option selling and spreads
+
+No trial passes the owner's full rule. The closest are run 12's release-day earnings rule (test
+Sharpe 1.42 vs 0.86, but it fails 2020-2022) and large-cap profitability (#53, which fails only the
+2023-on Sharpe, 1.18 vs 1.24).
+
+Further variants of these families would be tuning on seen results. New trials need a new data
+source or idea from the owner. The forward paper ledgers of the earnings-drift rules run daily
+with a 60-closed-trade gate.
