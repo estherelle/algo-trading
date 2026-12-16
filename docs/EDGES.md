@@ -695,3 +695,19 @@ was already tested in run 1 and fails the full rule on re-check; 2d killed (#51-
 **Phase 3 status:** nothing has passed the owner's full rule, so no new paper ledger has been
 opened. The existing paper ledgers (run 12 rule, #35 walk-forward, run 13 rule; release-day and
 10-Q earnings drift) keep running daily with a 60-closed-trade gate.
+
+## Run 32 pre-registration: large-cap profitability and conservative investment (trials #53-#54), before running
+
+Not yet tested in large caps (runs 6-7 covered momentum, low variance and value). Research: profitable
+firms and firms that invest conservatively earn more, in big stocks as well as small (Novy-Marx 2013;
+Fama and French 2015; Hou, Xue and Zhang 2015). Data: Ken French's survivorship-free value-weighted
+portfolios, monthly, since 1963. "Big" = above the NYSE median market value.
+
+- **#53 big, high profitability:** 6 portfolios on size x operating profitability, BIG HiOP. Annual
+  rebalance; 0.3% a year in costs.
+- **#54 big, conservative investment:** 6 portfolios on size x investment (asset growth), BIG LoINV.
+  Annual rebalance; 0.3% a year in costs.
+- **Neighbors, pass rule and history check:** as run 31. The neighbor is the 5x5 corner (biggest
+  quintile x highest profitability or lowest investment). The owner's full rule on monthly returns
+  vs SPY (train 2020-2022, test 2023 on), plus 1963-2019 Sharpe not below the French market's.
+  p against 0.05/53 and 0.05/54.
