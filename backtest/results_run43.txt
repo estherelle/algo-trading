@@ -1,0 +1,50 @@
+rank day 2018-05-31: 2271 companies with market value; universe 1271; cap range $0M-$2,834M
+rank day 2019-05-31: 2390 companies with market value; universe 1390; cap range $0M-$2,687M
+rank day 2020-05-29: 2498 companies with market value; universe 1498; cap range $0M-$2,678M
+rank day 2021-05-28: 2689 companies with market value; universe 1689; cap range $5M-$5,127M
+rank day 2022-05-31: 2930 companies with market value; universe 1930; cap range $0M-$4,527M
+rank day 2023-05-31: 3047 companies with market value; universe 2000; cap range $16M-$3,752M
+rank day 2024-05-31: 3188 companies with market value; universe 2000; cap range $37M-$4,103M
+rank day 2025-05-30: 3320 companies with market value; universe 2000; cap range $49M-$3,894M
+rank day 2026-05-29: 3466 companies with market value; universe 2000; cap range $73M-$4,435M
+13F rows kept: 40023704; periods used: 34
+    period  cusips mapped  tickers  members  managers (>=20)  distinct best ideas
+2018-09-30           1766     1209     1271              745                  307
+2019-09-30           1955     1328     1390              804                  298
+2020-09-30           1969     1430     1498              615                  303
+2021-09-30           2367     1644     1689             1004                  434
+2022-09-30           2702     1893     1930             1081                  476
+2023-09-30           2821     1964     2000             1124                  460
+2024-09-30           2811     1977     2000             1232                  511
+2025-09-30           2815     1984     2000             1210                  550
+2026-09-30           2858     1991     2000             1031                  524
+formations: 33, 2018-11-15 to 2026-11-16
+largest weights, period 2026-06-30: SNDK 12.4%, MP 1.1%, IAUM 1.0%, INUV 0.9%, WULF 0.9%, GTX 0.9%, AGX 0.9%, CORZ 0.9%, VSAT 0.9%, DOCN 0.9%
+
+== history Aug 2018 to 2019 (not gated) ==
+                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                     18.487  14.731   1.085    0.995  -15.607                   NaN           NaN               NaN
+#66 best idea, weighted by managers  18.226  16.336   0.980    0.916  -16.509               -17.186        -0.105             0.606
+neighbor best idea, equal weight     11.602  16.789   0.614    0.572  -17.461               -17.626        -0.470             0.857
+neighbor top 3 per manager           18.263  16.768   0.961    0.880  -17.305               -17.606        -0.124             0.627
+
+== train 2020-2022 ==
+                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                      7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+#66 best idea, weighted by managers  19.831  31.729   0.706    0.664  -41.002               -41.307         0.318             0.103
+neighbor best idea, equal weight      8.959  31.244   0.407    0.391  -41.882               -40.782         0.019             0.473
+neighbor top 3 per manager           17.436  31.656   0.643    0.605  -42.047               -41.228         0.255             0.151
+
+== test 2023 on ==
+                                     CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                     17.855  15.427   0.853    0.836  -18.755                   NaN           NaN               NaN
+#66 best idea, weighted by managers  13.040  21.167   0.474    0.480  -29.407               -25.171        -0.379             0.882
+neighbor best idea, equal weight     13.846  21.735   0.499    0.535  -27.275               -25.784        -0.354             0.844
+neighbor top 3 per manager           11.773  20.467   0.428    0.426  -26.074               -24.409        -0.425             0.919
+
+66 13F best ideas, small/mid: KILL; test p 0.8821 (multiple-testing bar 0.0008)
+    FAIL  test Sharpe above SPY
+    FAIL  test MaxDD smaller than SPY at same vol
+    pass  train Sharpe not below SPY
+    pass  neighbor best idea, equal weight same sign
+    pass  neighbor top 3 per manager same sign

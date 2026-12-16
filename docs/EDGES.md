@@ -1040,3 +1040,6 @@ is disclosed here. The owner's goal allows smaller stocks with history and data.
 - **Pass rule:** the owner's full rule against SPY (train 2020-2022, test 2023 on). p against
   0.05/66. The first formation is in August 2018, so there is little history before the train
   window.
+
+**Update after trial #66:** the small/mid-cap version of best ideas (#66) was also killed. It beat
+SPY in 2020-2022 and trailed it from 2023 on, like every other small-cap trial.

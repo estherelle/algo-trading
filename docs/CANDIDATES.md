@@ -1,6 +1,6 @@
-# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #65)
+# Candidates ranked by robustness, and data that would open new trials (2026-12-16, after trial #66)
 
-**No strategy has passed the owner's full rule in 65 trials.** These are the near-misses,
+**No strategy has passed the owner's full rule in 66 trials.** These are the near-misses,
 ranked by how consistently they held across all the evidence: the long history, 2020-2022,
 2023 on, neighbors, statistical strength and whether a $1,000 cash account can trade them.
 Nothing here is a recommendation to trade.
@@ -48,6 +48,9 @@ volatility, and the equal-weight version trailed (0.64). It holds mostly mega-ca
 mid-2026), so it behaves like a more concentrated index rather than a source of stock-picking skill.
 
 **#65 sector seasonality (killed):** test Sharpe 0.33; it trailed SPY in every window from 2009.
+
+**#66 13F best ideas in small/mid caps (killed):** beat SPY in 2020-2022 (0.71 vs 0.39), then trailed it
+from 2023 on (0.47), with a deeper worst loss.
 
 ## Data sources that would open genuinely new trials (none bought)
 

@@ -60,15 +60,32 @@ def sp500_names():
     return exact, prefix
 
 
+def smallmid_names():
+    """Run 43: normalized name -> set of CIKs for run 15's listed companies."""
+    L = pd.read_csv(os.path.join(ROOT, "data", "smallmid", "listed.csv"))
+    ciks = set(L.cik)
+    c = pd.read_csv(os.path.join(ROOT, "data", "sec", "companies.csv"))
+    c = c[c.cik.isin(ciks)]
+    exact, prefix = {}, {}
+    for r in c.itertuples():
+        for nm in [r.name] + (str(r.former_names).split("|") if isinstance(r.former_names, str) else []):
+            e, p = keys(nm)
+            if e:
+                exact.setdefault(e, set()).add(r.cik)
+            if p:
+                prefix.setdefault(p, set()).add(r.cik)
+    return exact, prefix
+
+
 def urls():
     req = urllib.request.Request(PAGE, headers=ua())
     html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
     return sorted(set("https://www.sec.gov" + u for u in re.findall(r'href="(/files/[^"]*form13f\.zip)"', html)))
 
 
-def process(url, exact, prefix):
+def process(url, exact, prefix, stem="rows_"):
     tag = url.rsplit("/", 1)[1].replace("_form13f.zip", "")
-    out = os.path.join(OUT, f"rows_{tag}.csv.gz")
+    out = os.path.join(OUT, f"{stem}{tag}.csv.gz")
     if os.path.exists(out):
         return tag, "cached"
     zp = os.path.join(OUT, f"{tag}.zip")
@@ -125,12 +142,16 @@ def process(url, exact, prefix):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    exact, prefix = sp500_names()
-    print(f"S&P 500 name keys: {len(exact)} exact, {len(prefix)} prefix", flush=True)
+    sm = "--smallmid" in sys.argv                     # run 43
+    exact, prefix = smallmid_names() if sm else sp500_names()
+    stem = "rows_sm_" if sm else "rows_"
+    print(f"{'small/mid' if sm else 'S&P 500'} name keys: {len(exact)} exact, {len(prefix)} prefix", flush=True)
     us = urls()
+    if sm:
+        us = [u for u in us if not re.search(r"/(2013|2014|2015|2016|2017|2018q1|2018q2)", u)]
     print(f"files: {len(us)}", flush=True)
     with cf.ThreadPoolExecutor(2) as ex:
-        for tag, msg in ex.map(lambda u: process(u, exact, prefix), us):
+        for tag, msg in ex.map(lambda u: process(u, exact, prefix, stem), us):
             print(tag, msg, flush=True)
 
 
