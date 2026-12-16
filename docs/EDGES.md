@@ -353,3 +353,45 @@ Pedersen and Poteshman (2009); Ungar and Moran (2009) on the PUT index; Israelov
 - **Prior stated now:** the research finds put-writing matches the S&P 500's return with about
   two-thirds of its volatility over long periods, but trails in strong rising markets, because
   the upside is capped at the premium. 2023 on has been one, so a test-window fail is likely.
+
+## Run 19 pre-registration (2026-12-16): looser pass rule, walk-forward optimization, paper trading of run 12
+
+Owner's decision (2026-12-16): "do both, keep going and optimizing". That means paper-trade
+run 12 (the near-miss), loosen the pass rule, and optimize. CLAUDE.md's rule against tuning
+parameters to results still holds in this form: any optimization is walk-forward, choosing
+settings only from data before the period traded, and the whole procedure is one trial.
+
+### Rule B (looser), fixed now
+
+PASS-B = in the test window (2023 on): Sharpe above SPY's, **and** max drawdown smaller than
+SPY's at the same volatility. These are the owner's two original kill conditions ("If it
+can't beat SPY on Sharpe with lower drawdown, kill it"). The train-window and neighbor checks
+are dropped. Rule B is applied (a) to every earlier trial with a 2023-on test window, after
+the fact, and (b) to trial #35.
+
+What this costs: applying a looser rule to results already seen is a selection after the
+fact. A rule-B pass on an earlier trial makes it a **candidate for paper trading only**, not a
+winner. A winner still needs at least 60 paper trades that keep beating SPY. The p-value
+against the Bonferroni bar is reported unchanged.
+
+### Trial #35: walk-forward optimized earnings drift
+
+- **Base:** run 12's rules (S&P 500 members, seasonal-random-walk EPS surprise, 8-K item 2.02
+  dates, 20 slots, 0.07% per side).
+- **Settings searched:** hold 30, 60 or 90 trading days x entry threshold above the 80th, 90th
+  or 95th percentile of the past year's surprises (9 combinations).
+- **Walk-forward:** each combination is simulated from 2019. On each January 1 from 2020, the
+  combination with the highest Sharpe on all daily returns before that date is used for the
+  coming year. 2020 uses 2019 only. On a switch, a full round trip (2 x 0.07%) is charged.
+- **Judged:** the stitched series, with the owner's rule (train 2020-2022 not below SPY; test
+  2023 on Sharpe above SPY with a smaller drawdown than SPY at the same volatility) and with
+  Rule B. There are no neighbors: the search covers them.
+
+### Paper trading run 12
+
+Run 12 used EPS that appears in structured (XBRL) data only at the 10-Q filing. The same EPS
+figure is in the earnings press release (8-K exhibit 99.1) on release day. Before any paper
+trade, a parser reads basic EPS from the press release. It is validated on past releases
+against the XBRL value; it must match on at least 90% of the releases it parses, or paper
+trading uses run 13's 10-Q-date rule instead. Paper trades are logged in
+forward/pead_ledger.csv at the next close after the release, with no orders placed.
