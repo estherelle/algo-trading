@@ -27,6 +27,7 @@ Every run counts as a trial (for the Deflated Sharpe test). Never delete rows.
 | 20 (trial 36) | 2026-12-16 | edges/run19.py --at-10q | as run 13 | walk-forward optimized earnings drift at the 10-Q date (docs/EDGES.md run 20) | Killed: test Sharpe 0.55 vs 0.86, train 0.13 vs 0.39. See backtest/RESULTS_run20.md |
 | 21 (check of #35) | 2026-12-16 | edges/run21.py | as run 12, plus 2010-2017 8-K dates | #35 unchanged on 2013-2019 (docs/EDGES.md run 21) | Confirms weakly: Sharpe 1.12 vs 1.07, worst loss -9.1% vs -12.0% at same vol, p 0.44. See backtest/RESULTS_run21.md |
 | 22 (check of #35) | 2026-12-16 | edges/run22.py | as run 12, EPS read from 8-K press releases | #35 with release-day EPS (docs/EDGES.md run 22) | Owner's rule KILL (train 0.05 vs 0.39); rule B PASS (test 0.88 vs 0.86). Run 12's fixed rule on the same data: test 1.42 vs 0.86, train 0.21. See backtest/RESULTS_run22.md |
+| 23 (trial 37) | 2026-12-16 | edges/run23.py | run 15 universe; XBRL EPS; 8-K dates | small/mid-cap earnings-surprise drift (docs/EDGES.md run 23) | Killed at stage 1 (upper bound): test Sharpe 0.39 vs 0.86 at hold 60; all holds trail SPY. See backtest/RESULTS_run23.md |
 
 Note on run 1: an earlier attempt the same day gave all-NaN results for 5 strategies because
 of the engine bug described in RESULTS.md. It produced no usable numbers and is not counted

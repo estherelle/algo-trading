@@ -1,0 +1,42 @@
+rank day 2018-05-31: 2271 companies with market value; universe 1271; cap range $0M-$2,834M
+rank day 2019-05-31: 2390 companies with market value; universe 1390; cap range $0M-$2,687M
+rank day 2020-05-29: 2498 companies with market value; universe 1498; cap range $0M-$2,678M
+rank day 2021-05-28: 2689 companies with market value; universe 1689; cap range $5M-$5,127M
+rank day 2022-05-31: 2930 companies with market value; universe 1930; cap range $0M-$4,527M
+rank day 2023-05-31: 3047 companies with market value; universe 2000; cap range $16M-$3,752M
+rank day 2024-05-31: 3188 companies with market value; universe 2000; cap range $37M-$4,103M
+rank day 2025-05-30: 3320 companies with market value; universe 2000; cap range $49M-$3,894M
+rank day 2026-05-29: 3466 companies with market value; universe 2000; cap range $73M-$4,435M
+stage 1: XBRL EPS (upper bound): 68281 surprises from mid-2018 ({'8-K 2.02': 63441, '10-Q/10-K filed': 4840})
+hold 60: 2446 signals
+hold 30: 2446 signals
+hold 90: 2446 signals
+
+== train 2020-2022 ==
+                                                   CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                    7.618  24.990   0.388    0.367  -33.717                   NaN           NaN               NaN
+IWM buy and hold                                    3.014  31.138   0.227    0.217  -41.072                   NaN           NaN               NaN
+37 Small/mid surprise drift, hold 60                3.417  31.140   0.240    0.231  -43.058               -40.669        -0.148             0.674
+37 Small/mid surprise drift, hold 60 [0.07%/side]   4.807  31.162   0.283    0.272  -42.916               -40.693        -0.105             0.626
+37 Small/mid surprise drift, hold 30                6.196  24.340   0.337    0.337  -34.200               -32.952        -0.051             0.551
+37 Small/mid surprise drift, hold 30 [0.07%/side]   8.184  24.337   0.413    0.414  -33.924               -32.947         0.025             0.475
+37 Small/mid surprise drift, hold 90               10.537  27.691   0.473    0.462  -40.053               -36.834         0.085             0.407
+37 Small/mid surprise drift, hold 90 [0.07%/side]  11.396  27.705   0.500    0.490  -39.978               -36.851         0.112             0.378
+
+== test 2023 on ==
+                                                   CAGR %   Vol %  Sharpe  Sortino  MaxDD %  SPY same vol MaxDD %  Sharpe - SPY  p (Sharpe > SPY)
+SPY buy and hold                                   17.917  15.417   0.857    0.840  -18.755                   NaN           NaN               NaN
+IWM buy and hold                                   12.053  20.795   0.437    0.440  -27.503                   NaN           NaN               NaN
+37 Small/mid surprise drift, hold 60               11.305  22.042   0.393    0.414  -25.290               -26.128        -0.463             0.863
+37 Small/mid surprise drift, hold 60 [0.07%/side]  12.822  22.044   0.455    0.477  -25.044               -26.131        -0.402             0.828
+37 Small/mid surprise drift, hold 30                6.004  17.825   0.166    0.175  -20.551               -21.498        -0.691             0.921
+37 Small/mid surprise drift, hold 30 [0.07%/side]   8.010  17.830   0.271    0.286  -19.087               -21.503        -0.586             0.885
+37 Small/mid surprise drift, hold 90                3.366  26.681   0.089    0.096  -41.172               -30.979        -0.768             0.953
+37 Small/mid surprise drift, hold 90 [0.07%/side]   4.241  26.683   0.120    0.131  -40.213               -30.981        -0.737             0.946
+
+37 Small/mid surprise drift, stage 1: XBRL EPS (upper bound): KILL; test p 0.8628 (multiple-testing bar 0.0014)
+    FAIL  test Sharpe above SPY, hold 30
+    FAIL  test Sharpe above SPY, hold 60
+    FAIL  test Sharpe above SPY, hold 90
+    pass  test MaxDD (hold 60) smaller than SPY at same vol
+    FAIL  train Sharpe (hold 60) not below SPY
