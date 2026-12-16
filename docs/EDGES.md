@@ -419,3 +419,24 @@ SEC submissions data.
   release-day route is not pursued further.
 - **Known bias:** free prices cover 86% of member-months in 2012 rising to 94% in 2018. The
   missing names are mostly companies later acquired or delisted, which flatters results.
+
+## Run 22 pre-registration: #35 with EPS read from the press release (a check of #35's tradability)
+
+Owner's decision (2026-12-16): SEC archive requests may carry a contact email (kept in an untracked
+local file, not in the repo).
+
+**Reader validation (run 19's 90% bar).**
+- First sample (300 releases, seed 7): basic EPS was read from 64% of releases, and 94.3% of
+  those equal the later XBRL value, so the bar was passed.
+- To read more releases, two fallbacks were added: reported (GAAP, never "adjusted") diluted EPS
+  when no basic row is shown, and the filing's other exhibits after 99.1.
+- These were re-validated on a fresh sample (300 releases, seed 11), and must again match on 90%
+  of what is read (basic: equal to XBRL; diluted fallback: within 2 cents).
+
+**The check.** #35 is re-run unchanged (nine settings, yearly walk-forward choice, costs,
+windows), except that each event's surprise uses the EPS read from its press release on release
+day instead of the later XBRL value. A release that cannot be read gives no trade. Past
+quarters' EPS (the surprise's history) are XBRL values already filed by then.
+
+- **Confirms #35's tradability:** it passes the same rules as #35 (owner's rule and rule B).
+- **Fails:** #35's edge depended on data a trader would not have had on the day.
