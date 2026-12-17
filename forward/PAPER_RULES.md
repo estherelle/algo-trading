@@ -1,7 +1,7 @@
 # Forward paper-trading rules (fixed 2026-12-16, before the first fill)
 
 Paper only. Nothing here connects to Robinhood or any broker, and no order is ever placed, changed
-or cancelled. The owner places any real order himself in the Robinhood app. The engine is
+or cancelled. The owner places any real order in the Robinhood app. The engine is
 forward/paper_engine.py, run once per weekday after the close by forward/run_all.sh. No new
 backtest trials: the trial counter stays at 85, plus the three technical overlays below (#86-#88).
 
