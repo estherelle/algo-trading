@@ -1321,3 +1321,28 @@ forward/bestideas_paper.py, run by the daily scheduled task through forward/pead
 - The basket is held on days after VIX / VIX3M closed below 1, BIL otherwise.
 - Gate: 252 trading days. Then Sharpe above SPY's and a smaller worst loss than SPY's at the same
   volatility. Nothing is traded before that, and only by the owner.
+
+## Forward paper trading (owner's direction, 2026-12-16): no new backtests; trials #86-#88 are forward-only
+
+The owner chose forward paper trading of the best strategies with realistic parameters, allowing
+restricted trading windows and technical analysis. No new backtest trials will be run. All live
+ledgers move to one engine (forward/paper_engine.py, run by forward/run_all.sh) under
+forward/PAPER_RULES.md, written before the first fill:
+- $1,000 each, cash account, fractional shares;
+- signals at the close, fills at 9:45 ET the next full session (no fills in the first 15 minutes,
+  none on half days);
+- 5 bps slippage for ETFs, 15 bps for single stocks;
+- SEC and FINRA TAF fees on sells;
+- dividends on the ex-date;
+- cash in BIL.
+
+The superseded close-fill files are in forward/archive_v1/.
+
+**Pre-registered technical overlays (forward-only trials, no backtest), each a separate ledger on
+the run 12 signals, fixed before the first forward fill:**
+- **#86** enter only if the signal close is above the 50-day simple moving average.
+- **#87** skip the entry if 14-day Wilder RSI at the signal close is above 75.
+- **#88** enter only if the signal day's volume is above the previous 20 days' average.
+
+Each is judged after 60 closed trades against e12_run12 (the same signals without the overlay)
+and SPY. Counting them brings the trial total to 88; the multiple-testing bar is now 0.05/88.

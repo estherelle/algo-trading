@@ -14,9 +14,9 @@ Rule (as run 41 + run 61, adapted to live data):
     otherwise BIL (1-3 month T-bill ETF). 0.07% per side on switches and on rebuild turnover.
   - Gate: judged after 252 trading days against SPY: Sharpe above SPY's, worst loss smaller than
     SPY's scaled to the same volatility. Nothing is traded before that, and only by the owner.
-Run daily after the close (forward/pead_paper.py calls it):
-
-  python forward/bestideas_paper.py
+Since 2026-12-16 the ledger itself is kept by forward/paper_engine.py (realistic 9:45 fills,
+forward/PAPER_RULES.md). This file supplies the quarterly 13F rebuild (update_holdings, build).
+main() is the superseded close-fill version, kept for reference.
 """
 import io, json, os, re, sys, time, zipfile, urllib.request
 import concurrent.futures as cf

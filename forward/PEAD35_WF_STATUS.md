@@ -1,5 +1,6 @@
-# Release-day earnings drift paper trading, variant 'wf', data through 2026-12-14
+# Release-day earnings drift signals, variant 'wf', data through 2026-12-16
 
-Paper only. No orders are placed. Releases from 2026-12-16; settings {2026: (60, 0.8)}. Goal: at least 60 closed trades before any real money.
+Signal log only. Releases from 2026-12-16; settings {2026: (60, 0.8)}. Fills and the ledger's
+equity are in forward/PAPER_STATUS.md (forward/paper_engine.py, rules in forward/PAPER_RULES.md).
 
-Releases checked: 0 (EPS not read: 0). Buy signals: 0. Closed: 0 of 60. Open: 0 of 20.
+Releases checked: 0 (EPS not read: 0). Buy signals: 0.

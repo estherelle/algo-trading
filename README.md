@@ -4,7 +4,7 @@ Backtests and, later, signal code for a small long-only Robinhood agentic (MCP) 
 The edge is meant to be the strategy; everything else uses standard tools
 (see [docs/RESEARCH.md](docs/RESEARCH.md)).
 
-**Status (2026-12-16): one provisional pass in 85 trials (and one Rule B pass, #84)** (#35, walk-forward optimized earnings drift,
+**Status (2026-12-16): no backtest passes the owner's full rule in 85 trials (one provisional pass, #35, and one Rule B pass, #84). Backtesting has stopped; the best strategies are now paper traded forward with realistic fills (forward/PAPER_RULES.md, forward/PAPER_STATUS.md), plus three pre-registered technical overlays (#86-#88).** (#35, walk-forward optimized earnings drift,
 [backtest/RESULTS_run19.md](backtest/RESULTS_run19.md)): not yet tradable with free data and could be luck (p 0.37), though it also held, weakly, on unseen 2013-2019
 ([backtest/RESULTS_run21.md](backtest/RESULTS_run21.md)); with EPS read from press releases (tradable) it fails 2020-2022
 and only just beats SPY after 2023 ([backtest/RESULTS_run22.md](backtest/RESULTS_run22.md)); small/mid-cap surprise drift (#37) was killed

@@ -4,7 +4,9 @@ to a broker. Rules: docs/EDGES.md (runs 19 and 22); results: backtest/RESULTS_ru
 
   python forward/pead35_paper.py --variant wf      # #35 walk-forward settings
   python forward/pead35_paper.py --variant run12   # run 12's fixed settings
-Idempotent; updates pead35_<variant>_ledger.csv and PEAD35_<VARIANT>_STATUS.md.
+Idempotent; updates pead35_<variant>_ledger.csv (the signal log) and PEAD35_<VARIANT>_STATUS.md.
+Since 2026-12-16 this script only logs signals ("BUY" rows). Fills, exits and costs are done by
+forward/paper_engine.py under forward/PAPER_RULES.md (next-session 9:45 fills).
 
 Settings (hold, percentile) are the walk-forward choice for the calendar year (run19.py output);
 add next year's choice to SETTINGS each January after re-running edges/run19.py.
@@ -89,61 +91,25 @@ def main():
         th = float(np.quantile(past, q))
         x = float(s.sue.iloc[0])
         row |= {"period_end": end, "eps_release": v, "sue": round(x, 3), "threshold": round(th, 3)}
-        if x <= th:
-            row["note"] = "below threshold"
-        elif led["entry_date"].notna().sum() - led["exit_date"].notna().sum() >= SLOTS:
-            row["note"] = "skipped: slots full"
-        else:
-            row["note"] = "BUY"
+        row["note"] = "below threshold" if x <= th else "BUY"
         led.loc[len(led)] = row
     for c in ("release_date", "period_end", "entry_date", "exit_date"):
         led[c] = pd.to_datetime(led[c])
-    for c in ("entry_price", "exit_price", "return", "hold"):
-        led[c] = pd.to_numeric(led[c])
     spy = b._yahoo_chart("SPY")["Close"]
-    days, close = spy.index, {}
-    for i, r in led[led.note == "BUY"].iterrows():
-        if pd.notna(r.exit_date):
-            continue
-        if r.ticker not in close:
-            close[r.ticker] = b._yahoo_chart(r.ticker.replace(".", "-"))["Close"]
-        c = close[r.ticker]
-        k = days.searchsorted(r.release_date, side="right") - 1     # decision day
-        if pd.isna(r.entry_date) and k + 1 < len(days) and days[k + 1] in c.index:
-            led.loc[i, ["entry_date", "entry_price"]] = [days[k + 1], round(float(c[days[k + 1]]), 4)]
-        r = led.loc[i]
-        if pd.notna(r.entry_date):
-            j = days.get_indexer([r.entry_date])[0] + int(r.hold)
-            if j < len(days) and days[j] in c.index:
-                led.loc[i, ["exit_date", "exit_price"]] = [days[j], round(float(c[days[j]]), 4)]
-                led.loc[i, "return"] = round(float(c[days[j]] / r.entry_price - 1 - 2 * COST), 5)
     led.to_csv(LEDGER, index=False)
-    status(led, spy, close)
+    status(led, spy)
 
 
-def status(led, spy, close):
+def status(led, spy):
     buys = led[led.note == "BUY"]
-    done, open_ = buys[buys.exit_date.notna()], buys[buys.entry_date.notna() & buys.exit_date.isna()]
-    L = [f"# Release-day earnings drift paper trading, variant '{VARIANT}', data through {spy.index[-1].date()}", "",
-         f"Paper only. No orders are placed. Releases from {START.date()}; settings {SETTINGS}. "
-         "Goal: at least 60 closed trades before any real money.", "",
+    L = [f"# Release-day earnings drift signals, variant '{VARIANT}', data through {spy.index[-1].date()}", "",
+         f"Signal log only. Releases from {START.date()}; settings {SETTINGS}. Fills and the ledger's",
+         "equity are in forward/PAPER_STATUS.md (forward/paper_engine.py, rules in forward/PAPER_RULES.md).", "",
          f"Releases checked: {len(led)} (EPS not read: {(led.note == 'basic EPS not found in release').sum()}). "
-         f"Buy signals: {len(buys)}. Closed: {len(done)} of 60. Open: {len(open_)} of {SLOTS}.", ""]
-    if len(done):
-        r = done["return"].astype(float)
-        spy_r = [spy[x.exit_date] / spy[x.entry_date] - 1 for x in done.itertuples()]
-        L += [f"Average closed trade {r.mean():+.2%} (after costs) vs SPY over the same days {np.mean(spy_r):+.2%}; "
-              f"win rate {(r > 0).mean():.0%}.", ""]
-    if len(open_):
-        L += ["| Ticker | Release | Entry | Entry price | Surprise | Now |", "|---|---|---|---|---|---|"]
-        for x in open_.itertuples():
-            c = close.get(x.ticker)
-            now = f"{c.iloc[-1] / x.entry_price - 1:+.1%}" if c is not None else "?"
-            L.append(f"| {x.ticker} | {x.release_date.date()} | {x.entry_date.date()} | {x.entry_price} | {x.sue} | {now} |")
-        L.append("")
-    pend = buys[buys.entry_date.isna()]
-    if len(pend):
-        L += ["Buy signals waiting for the next close: " + ", ".join(f"{x.ticker} ({x.release_date.date()})" for x in pend.itertuples()), ""]
+         f"Buy signals: {len(buys)}.", ""]
+    if len(buys):
+        L += ["Latest buy signals: " + ", ".join(f"{x.ticker} ({x.release_date.date()}, surprise {x.sue})"
+                                                 for x in buys.tail(10).itertuples()), ""]
     open(STATUS, "w").write("\n".join(L))
     print("\n".join(L))
 
