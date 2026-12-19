@@ -1,785 +1,125 @@
 {
- "cash": 1000.0,
+ "cash": 0.024699559671785977,
  "closed": 0,
  "extra": {
   "in": true,
   "period": "2026-09-30 00:00:00"
  },
- "last_day": "2026-12-16",
+ "last_day": "2026-12-18",
  "name": "b84_bestideas_vix",
- "pending": [
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "AAPL",
-   "value": 202.30163537250402
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "ABBV",
-   "value": 8.479709267110907
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "ADI",
-   "value": 4.441752473248555
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "ADP",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "AMAT",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "AMD",
-   "value": 13.123359580052563
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "AMGN",
-   "value": 2.826569755703635
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "AMZN",
-   "value": 15.546133656369994
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "ANET",
-   "value": 4.6436503129416575
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "APH",
-   "value": 5.047445992327862
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "APO",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "AVGO",
-   "value": 11.306279022814543
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "BAC",
-   "value": 1.8170805572380226
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "BEN",
-   "value": 11.306279022814541
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "BLK",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "BMY",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "BNY",
-   "value": 7.066424389259088
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "BRK.B",
-   "value": 53.90672319806237
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "C",
-   "value": 2.8265697557036353
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "CAT",
-   "value": 7.26832222895219
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "CB",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "COST",
-   "value": 4.6436503129416575
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "CRM",
-   "value": 1.8170805572380226
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "CRWD",
-   "value": 6.662628709872883
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "CSCO",
-   "value": 2.4227740763173298
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "CTAS",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "CVX",
-   "value": 5.855037351100373
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "DE",
-   "value": 3.23036543508984
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "DELL",
-   "value": 8.681607106804007
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "ETN",
-   "value": 3.0284675953967377
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "FCX",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "FTNT",
-   "value": 2.6246719160104326
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "GE",
-   "value": 1.8170805572380224
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "GEV",
-   "value": 1.8170805572380226
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "GILD",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "GLW",
-   "value": 4.03795679386235
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "GOOG",
-   "value": 33.515041389057515
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "GOOGL",
-   "value": 43.20613769432713
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "GS",
-   "value": 30.890369473046984
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "HCA",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "HD",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "HPE",
-   "value": 1.8170805572380226
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "IBKR",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "IBM",
-   "value": 1.4132848778518177
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "INTC",
-   "value": 4.239854633555454
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "JCI",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "JNJ",
-   "value": 7.470220068645293
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "JPM",
-   "value": 19.584090450232342
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "KEYS",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "KLAC",
-   "value": 3.0284675953967377
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "KMI",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "KO",
-   "value": 5.65313951140727
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "LITE",
-   "value": 2.220876236624228
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "LLY",
-   "value": 16.757520694528708
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "LRCX",
-   "value": 7.066424389259087
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MA",
-   "value": 2.6246719160104326
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MCK",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MDT",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "META",
-   "value": 9.085402786190214
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MMM",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MRK",
-   "value": 4.6436503129416575
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MRNA",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MRVL",
-   "value": 3.2303654350898396
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MS",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MSFT",
-   "value": 38.56248738138548
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "MU",
-   "value": 18.978396931153036
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "NEE",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "NEM",
-   "value": 2.018978396931125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "NOW",
-   "value": 2.220876236624228
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "NTAP",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "NVDA",
-   "value": 63.39592166363899
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "OKE",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "ORCL",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "PANW",
-   "value": 10.296789824348929
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "PCAR",
-   "value": 1.4132848778518177
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "PG",
-   "value": 6.46073087017968
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "PH",
-   "value": 1.4132848778518177
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "PLTR",
-   "value": 8.681607106804007
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "PM",
-   "value": 3.8360589541691477
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "PSX",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "QCOM",
-   "value": 2.6246719160104326
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "RDDT",
-   "value": 1.4132848778518179
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "RTX",
-   "value": 2.4227740763173298
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "SCHW",
-   "value": 1.4132848778518177
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "SNDK",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "SO",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "STT",
-   "value": 43.20613769432713
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "STX",
-   "value": 4.84554815263476
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "SW",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "SYK",
-   "value": 1.4132848778518177
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "TGT",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "TMO",
-   "value": 2.220876236624228
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "TPL",
-   "value": 1.8170805572380226
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "TROW",
-   "value": 9.69109630526962
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "TSLA",
-   "value": 9.085402786190214
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "TT",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "UPS",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "URI",
-   "value": 1.8170805572380226
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "USB",
-   "value": 2.6246719160104326
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "V",
-   "value": 5.047445992327862
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "VLO",
-   "value": 4.84554815263476
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "VRT",
-   "value": 1.61518271754492
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "VZ",
-   "value": 2.018978396931125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "WAB",
-   "value": 1.0094891984655125
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "WBD",
-   "value": 1.4132848778518177
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "WDC",
-   "value": 1.211387038158615
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "WELL",
-   "value": 2.6246719160104326
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "WFC",
-   "value": 1.4132848778518177
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "WMT",
-   "value": 7.26832222895219
-  },
-  {
-   "decided": "2026-12-16",
-   "reason": "best ideas 2026-09-30 00:00:00, VIX below VIX3M",
-   "side": "buy",
-   "ticker": "XOM",
-   "value": 12.11387038158705
-  }
- ],
- "pos": {},
+ "pending": [],
+ "pos": {
+  "AAPL": 0.6186598614890179,
+  "ABBV": 0.03005362731622804,
+  "ADI": 0.012615125668052863,
+  "ADP": 0.005301132412801696,
+  "AMAT": 0.003166055997976711,
+  "AMD": 0.02712518942835389,
+  "AMGN": 0.006041994093227798,
+  "AMZN": 0.06066100987953947,
+  "ANET": 0.022046956035672,
+  "APH": 0.06549559925873871,
+  "APO": 0.009165095488724956,
+  "AVGO": 0.030198333821678216,
+  "BAC": 0.040229691354669514,
+  "BEN": 0.3624187847049238,
+  "BIL": 0.9368474710249318,
+  "BLK": 0.0014779994985262754,
+  "BMY": 0.018904299294555924,
+  "BNY": 0.051317072467277035,
+  "BRK.B": 0.09651595686868174,
+  "C": 0.026490860025094223,
+  "CAT": 0.012962021358071674,
+  "CB": 0.002888186912941512,
+  "COST": 0.004589151725385511,
+  "CRM": 0.011521934366197348,
+  "CRWD": 0.027770286371132612,
+  "CSCO": 0.01979012925847666,
+  "CTAS": 0.005504813647016822,
+  "CVX": 0.029940940866778183,
+  "DE": 0.00534620697297903,
+  "DELL": 0.025053044582077435,
+  "ETN": 0.009215089910389784,
+  "FCX": 0.03249246754758069,
+  "FTNT": 0.014854281661844562,
+  "GE": 0.0056342180051191515,
+  "GEV": 0.0022749157375461415,
+  "GILD": 0.01044874317079736,
+  "GLW": 0.0366937480091831,
+  "GOOG": 0.12416920674662645,
+  "GOOGL": 0.1577238881954606,
+  "GS": 0.038191356708044764,
+  "HCA": 0.002534516603576908,
+  "HD": 0.004957316075222585,
+  "HPE": 0.03911099466655344,
+  "IBKR": 0.012848658659370071,
+  "IBM": 0.005300858873751094,
+  "INTC": 0.07466497918915538,
+  "JCI": 0.00717523678297627,
+  "JNJ": 0.029744512478689557,
+  "JPM": 0.06643369426629558,
+  "KEYS": 0.00371513216114538,
+  "KLAC": 0.02055139126269904,
+  "KMI": 0.051807376025220696,
+  "KO": 0.060931266621791706,
+  "LITE": 0.0033505325882854198,
+  "LLY": 0.012642842249414282,
+  "LRCX": 0.036200505339625474,
+  "MA": 0.004088583042997233,
+  "MCK": 0.0011838418929383243,
+  "MDT": 0.012845928548180858,
+  "META": 0.012939004958821061,
+  "MMM": 0.005648513588425235,
+  "MRK": 0.03375141407815348,
+  "MRNA": 0.00648321115854632,
+  "MRVL": 0.0193342151230071,
+  "MS": 0.009804629572181901,
+  "MSFT": 0.08841702714047182,
+  "MU": 0.023219020796763877,
+  "NEE": 0.012550689277716267,
+  "NEM": 0.019444005201576346,
+  "NOW": 0.02868943611214851,
+  "NTAP": 0.00533759022532222,
+  "NVDA": 0.47207824548533567,
+  "OKE": 0.013922337907213951,
+  "ORCL": 0.010204780997189852,
+  "PANW": 0.02241780926179317,
+  "PCAR": 0.013721977595436653,
+  "PG": 0.03763742426176877,
+  "PH": 0.0015311074623706234,
+  "PLTR": 0.04581956809894324,
+  "PM": 0.021490846522819025,
+  "PSX": 0.0050818110134781365,
+  "QCOM": 0.015911725665085988,
+  "RDDT": 0.014256383461755992,
+  "RTX": 0.012328739900265917,
+  "SCHW": 0.01552610996963041,
+  "SNDK": 0.012844565176372584,
+  "SO": 0.01110107047069173,
+  "STT": 0.2808320982114544,
+  "STX": 0.007840748471214874,
+  "SW": 0.026585182863698424,
+  "SYK": 0.004886908226681741,
+  "TGT": 0.006266371946096901,
+  "TMO": 0.0031514061500612952,
+  "TPL": 0.006872572040568022,
+  "TROW": 0.10387055659869687,
+  "TSLA": 0.02417791450160784,
+  "TT": 0.0025686510726339843,
+  "UPS": 0.011071603470388146,
+  "URI": 0.0017205298637814623,
+  "USB": 0.051276477665946965,
+  "V": 0.012020908375927954,
+  "VLO": 0.014240314556612349,
+  "VRT": 0.008370600443834884,
+  "VZ": 0.042307542511586325,
+  "WAB": 0.0035803546229074613,
+  "WDC": 0.0032531134831730144,
+  "WELL": 0.01033557777914887,
+  "WFC": 0.01868107106910632,
+  "WMT": 0.06115645223578611,
+  "XOM": 0.08107055656037301
+ },
  "seen": [],
  "trades": []
 }

@@ -1,21 +1,15 @@
 {
- "cash": 1000.0,
+ "cash": 0.0,
  "closed": 0,
  "extra": {
   "bought": true
  },
- "last_day": "2026-12-16",
+ "last_day": "2026-12-18",
  "name": "q53_sphq",
- "pending": [
-  {
-   "decided": "2026-12-16",
-   "reason": "buy and hold",
-   "side": "buy",
-   "ticker": "SPHQ",
-   "value": 1000.0
-  }
- ],
- "pos": {},
+ "pending": [],
+ "pos": {
+  "SPHQ": 12.28189092661936
+ },
  "seen": [],
  "trades": []
 }

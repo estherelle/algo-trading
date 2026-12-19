@@ -1,0 +1,3 @@
+date,ticker,side,shares,price,fill_price,value,fees,reason
+2026-12-17,SPY,buy,1.411126,708.299988,708.654138,1000.000000,0,buy and hold
+2026-12-18,SPY,dividend,1.411126,2.337000,,3.297801,0,ex-date credit

@@ -1,0 +1,4 @@
+date,ticker,side,shares,price,fill_price,value,fees,reason
+2026-12-17,BIL,buy,10.918131,91.544998,91.590771,1000.000000,0,sweep cash
+2026-12-18,BIL,sell,0.546125,91.574997,91.529209,49.986435,0.020000,fund buys
+2026-12-18,MU,buy,0.062898,793.210022,794.399837,49.966435,0,earnings signal 2026-12-17

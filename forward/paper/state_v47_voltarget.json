@@ -1,21 +1,24 @@
 {
- "cash": 1000.0,
+ "cash": 1.422321396876528,
  "closed": 0,
  "extra": {
-  "weight": 0.4312939423018167
+  "weight": 0.3984136153241097
  },
- "last_day": "2026-12-16",
+ "last_day": "2026-12-18",
  "name": "v47_voltarget",
  "pending": [
   {
-   "decided": "2026-12-16",
-   "reason": "vol target weight 0.431",
+   "decided": "2026-12-18",
+   "reason": "vol target weight 0.398",
    "side": "buy",
    "ticker": "SPY",
-   "value": 431.29394230181674
+   "value": 3.194122547637619
   }
  ],
- "pos": {},
+ "pos": {
+  "BIL": 6.668452980866733,
+  "SPY": 0.549960211747984
+ },
  "seen": [],
  "trades": []
 }

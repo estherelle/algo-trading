@@ -1,1 +1,11 @@
 release_date,ticker,period_end,eps_release,sue,threshold,hold,entry_date,entry_price,exit_date,exit_price,return,note
+2026-12-16,JBL,2026-11-30,3.92,0.765,1.717,60,,,,,,below threshold
+2026-12-16,LEN,,,,,60,,,,,,no surprise (prior-year quarter missing)
+2026-12-17,GIS,2026-11-23,1.57,0.484,1.717,60,,,,,,below threshold
+2026-12-17,NKE,2026-11-30,0.37,-1.703,1.717,60,,,,,,below threshold
+2026-12-17,MU,2026-11-27,41.64,4.784,1.717,60,,,,,,BUY
+2026-12-17,CTAS,2026-11-30,1.38,0.099,1.717,60,,,,,,below threshold
+2026-12-17,FDS,2026-11-30,4.79,2.173,1.717,60,,,,,,BUY
+2026-12-17,ACN,2026-11-30,4.12,1.275,1.717,60,,,,,,below threshold
+2026-12-18,CCL,,,,,60,,,,,,no surprise (prior-year quarter missing)
+2026-12-18,DRI,,,,,60,,,,,,basic EPS not found in release
